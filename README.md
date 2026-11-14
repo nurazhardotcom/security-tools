@@ -1,6 +1,6 @@
 # security-tools
 
-> **Status:** Active — maintained toolkit. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
+> **Status:** Active — maintained toolkit.
 
 Six security automation assistants in Clojure/babashka. Zero external
 dependencies, pure functions, deterministic output, fully tested.
