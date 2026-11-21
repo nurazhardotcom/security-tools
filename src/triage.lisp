@@ -1,0 +1,43 @@
+;;;; src/triage.lisp
+(in-package :security.triage)
+
+(defun triage-row (finding)
+  "Apply the ordered finding rule table to one row."
+  (let* ((severity (lower-case (row-get finding :severity)))
+         (criticality (lower-case (row-get finding :asset_criticality)))
+         (cvss (or (to-double (row-get finding :cvss)) 0d0))
+         (age (or (to-double (row-get finding :age_days)) 0d0))
+         (resolved (string= (lower-case (row-get finding :status)) "resolved"))
+         (critical (string= severity "critical"))
+         (high-cvss (>= cvss 9d0))
+         (high-critical (and (string= severity "high")
+                             (string= criticality "critical")))
+         (high (string= severity "high"))
+         (aging-medium (and (string= severity "medium") (>= age 60d0)))
+         (medium (string= severity "medium"))
+         (low (string= severity "low")))
+    (row-assoc
+     finding
+     :action (cond (resolved "auto-close") ((or critical high-cvss) "escalate")
+                   (high-critical "escalate") (high "assign")
+                   (aging-medium "reassign") (medium "assign") (low "snooze")
+                   (t "review"))
+     :priority (cond (resolved "P5") ((or critical high-cvss) "P1")
+                     (high-critical "P1") (high "P2")
+                     (aging-medium "P3") (medium "P3") (low "P5") (t "P4"))
+     :due_hours (cond (resolved 0) ((or critical high-cvss) 24)
+                      (high-critical 48) (high 72) (aging-medium 168)
+                      (medium 336) (low 0) (t 720))
+     :reason (cond (resolved "Finding already resolved")
+                   (critical "Critical severity requires immediate escalation")
+                   (high-cvss (format nil "CVSS ~a meets critical threshold"
+                                      (text cvss)))
+                   (high-critical "High severity on critical asset")
+                   (high "High severity finding assigned for remediation")
+                   (aging-medium "Medium finding aging past 60 days")
+                   (medium "Medium severity finding")
+                   (low "Low severity, recheck on next cycle")
+                   (t "Manual review required")))))
+
+(defun triage (findings)
+  (mapcar #'triage-row findings))

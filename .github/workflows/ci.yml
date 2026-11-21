@@ -14,11 +14,64 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install Babashka
+      - name: Install SBCL
         run: |
-          curl -sLO https://raw.githubusercontent.com/babashka/babashka/master/install
-          chmod +x install
-          sudo ./install
+          sudo apt-get update
+          sudo apt-get install --yes sbcl
 
-      - name: Run test suite
-        run: bb test
+      - name: Run the Common Lisp test suite
+        run: sbcl --script test/run-tests.lisp
+
+      - name: Build the native SBCL executable
+        run: sbcl --noinform --non-interactive --load build.lisp
+
+      - name: Exercise all tools with the sample data
+        run: |
+          set -euo pipefail
+          tmpdir="$(mktemp -d)"
+          trap 'rm -rf "$tmpdir"' EXIT
+          bin/security-tools prioritize data/vulns.csv "$tmpdir/prioritized.csv"
+          bin/security-tools triage data/findings.csv "$tmpdir/triaged.csv"
+          bin/security-tools classify data/requests.csv "$tmpdir/classified.csv"
+          bin/security-tools tickets data/policies.csv "$tmpdir/tickets.csv"
+          bin/security-tools match data/roles.csv data/jobs.csv "$tmpdir/matched.csv"
+          bin/security-tools summarize data/access_reviews.csv "$tmpdir/flags.csv" > "$tmpdir/summary.edn"
+          for file in prioritized triaged classified tickets matched flags; do
+            test -s "$tmpdir/$file.csv"
+          done
+          grep -F ':input_rows 9' "$tmpdir/summary.edn"
+          grep -F 'user,system,permission,occurrences,owner,last_used_days,status' "$tmpdir/flags.csv"
+          if bin/security-tools > /dev/null 2>&1; then
+            echo 'A missing command must fail' >&2
+            exit 1
+          fi
+
+      - name: Verify multiline CSV round trips in the standalone output
+        run: |
+          set -euo pipefail
+          # Give the native output round-trip check its own temporary path.
+          output="$(mktemp)"
+          trap 'rm -f "$output"' EXIT
+          bin/security-tools tickets data/policies.csv "$output"
+          TICKETS_CSV="$output" sbcl --noinform --non-interactive \
+            --eval '(require :asdf)' \
+            --eval '(asdf:load-asd (merge-pathnames "security-tools.asd" (uiop:getcwd)))' \
+            --eval '(asdf:load-system "security-tools")' \
+            --eval '(let ((rows (security.core:csv->maps (uiop:read-file-string (uiop:getenv "TICKETS_CSV")))))
+                      (assert (= 5 (length rows)))
+                      (dolist (row rows)
+                        (let ((description (security.core:row-get row :description)))
+                          (assert (search "Acceptance criteria:" description))
+                          (assert (find #\Newline description)))))'
+
+      - name: Check for stale implementation files and documentation
+        run: |
+          test ! -e bb.edn
+          if find src test -type f ! -name '*.lisp' -print | grep -q .; then
+            echo 'Old implementation files remain' >&2
+            exit 1
+          fi
+          if grep -nEi 'babashka|clojure|clj-kondo|clojure-lsp' -- README.md; then
+            echo 'Old runtime references remain' >&2
+            exit 1
+          fi

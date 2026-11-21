@@ -1,2 +1,9 @@
-.clj-kondo/
-.lsp/
+# SBCL/ASDF outputs
+core
+*.fasl
+*.lx64fsl
+*.dfsl
+.cache/
+.common-lisp/
+bin/
+.archify/
