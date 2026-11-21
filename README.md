@@ -12,6 +12,41 @@ not require Quicklisp or a non-Lisp runtime.
 
 Release notes and migration history are recorded in [CHANGELOG.md](CHANGELOG.md).
 
+## One repository, one command registry
+
+Every analyzer is declared once, in `src/registry.lisp`: its name, category,
+arguments, bundled sample input, output kind, and one-line summary. The CLI
+dispatch, the help text, the `commands` report, the `demo` runner, the CI
+exercise loop, and the tests in `test/coherence-test.lisp` all read that table,
+so a command cannot exist in one place and be missing from another. The suite
+fails if the registry, the ASDF component list, `data/`, `README.md`, the
+workflow file, or the system version disagree.
+
+Current release: **2.2.0**.
+
+## Invocation index
+
+Every command takes its input paths from the repository root; an optional last
+argument writes a file instead of standard output.
+
+| Invocation | Purpose |
+|---|---|
+| `security-tools identities <in.csv> [out.csv]` | Identity lifecycle, ownership, dormancy, and MFA audit |
+| `security-tools federation <in.csv> [out.csv]` | SSO/OIDC/SAML trust, signing, domain, and MFA boundary audit |
+| `security-tools proofs <in.csv> [out.csv]` | Privacy-credential issuer, holder, audience, and replay audit |
+| `security-tools secrets <in.csv> [out.csv]` | Secret ownership, rotation, use, and lease-bound audit |
+| `security-tools tailnet <in.csv> [out.csv]` | Mesh identity and source/destination/port ACL boundary audit |
+| `security-tools pam <in.csv> [out.csv]` | Just-in-time privilege, approval, expiry, and session audit |
+| `security-tools prioritize <in.csv> [out.csv]` | Weighted vulnerability remediation prioritization |
+| `security-tools triage <in.csv> [out.csv]` | Ordered security finding triage |
+| `security-tools classify <in.csv> [out.csv]` | Privileged-access request classification |
+| `security-tools tickets <in.csv> [out.csv]` | Policy-to-ticket generation with acceptance criteria |
+| `security-tools match <roles.csv> <jobs.csv> [out.csv]` | Role matching with ranked alternatives |
+| `security-tools summarize <in.csv> [flags.csv]` | Access review rollups and flag rows |
+
+The same table is machine-readable: `security-tools commands` emits it as CSV
+with the arity, sample input, and output kind of every entry.
+
 ## Sovereignty invariant
 
 Sovereignty here means autonomy over time, location, and decision rights. Every
@@ -58,6 +93,9 @@ sbcl --script run.lisp classify data/requests.csv
 sbcl --script run.lisp tickets data/policies.csv
 sbcl --script run.lisp match data/roles.csv data/jobs.csv
 sbcl --script run.lisp summarize data/access_reviews.csv
+sbcl --script run.lisp version
+sbcl --script run.lisp commands
+sbcl --script run.lisp demo /tmp/security-tools-demo
 ```
 
 Every command writes CSV to standard output. Supply the optional output path to
@@ -72,6 +110,18 @@ sbcl --script run.lisp summarize data/access_reviews.csv flags.csv
 `summarize` writes a deterministic EDN report to standard output. Its optional
 path receives a CSV containing duplicate, orphaned, unused, and usage-unknown
 access rows. `match` takes two inputs before its optional output path.
+
+### Meta commands
+
+| Command | Behavior |
+|---|---|
+| `help` | Prints the registry-rendered usage text. Aliases: `--help`, `-h`. |
+| `version` | Prints the toolkit version and the SBCL runtime. Aliases: `--version`, `-V`. |
+| `commands` | Prints the registry as CSV: `name, category, kind, arity, usage, inputs, output, summary`. |
+| `demo <output-dir>` | Runs all twelve analyzers against their bundled samples and writes one report each. |
+
+The toolkit version is declared once, in `src/registry.lisp`; the ASDF system
+version, `README.md`, and `CHANGELOG.md` are checked against it by the tests.
 
 Fields containing commas, double quotes, or newlines are quoted according to
 RFC 4180. CRLF input, escaped quotes, embedded newlines, blank lines, and
@@ -253,9 +303,17 @@ sbcl --script test/run-tests.lisp
 A successful run exits with status 0. Unit and integration tests cover CSV
 quoting, every generic and IAM/PAM analyzer, sample-data expectations, boundary
 thresholds, deterministic ordering, identifier collisions, and output columns.
-CI runs the suite, builds the executable, exercises all twelve commands with
-sample data, verifies multiline CSV round trips, checks language metadata, and
-rejects stale non-Lisp implementation files or README runtime references.
+`test/coherence-test.lisp` additionally enforces the monorepo contract: every
+registry entry is complete and dispatchable, every declared sample exists and
+no orphan sample is left, the ASDF component list equals the files on disk,
+the README documents every command and module, the CHANGELOG records the
+running version, the workflow invokes only registered commands, and no foreign
+runtime scaffolding or reference remains.
+
+CI runs the suite, builds the executable, exercises every registered analyzer
+through `demo` with the sample data, verifies multiline CSV round trips, checks
+language metadata, and rejects stale non-Lisp implementation files or README
+runtime references.
 
 ASDF test-system usage:
 
@@ -271,7 +329,8 @@ sbcl --noinform --non-interactive \
 
 Another ASDF project can declare `:depends-on ("security-tools")` when the
 checkout is in ASDF's source registry. `security.core` handles CSV and ordered
-rows; `security.iam` holds shared fail-closed audit evidence helpers. Analyzers
+rows; `security.iam` holds shared fail-closed audit evidence helpers;
+`security.registry` holds the command table described above. Analyzers
 live in `security.prioritizer`, `security.summarizer`, `security.triage`,
 `security.classifier`, `security.tickets`, `security.matcher`,
 `security.identity`, `security.federation`, `security.proofs`,
@@ -305,8 +364,14 @@ src/
   classifier.lisp     Privileged-access request classification
   tickets.lisp        Policy ticket templates
   matcher.lisp        Role matching with ranked alternatives
-  cli.lisp            I/O and argument handling
-test/                 Native test framework and behavior tests
+  registry.lisp       Command registry: the single source of truth
+  cli.lisp            I/O, exit codes, and argument handling
+test/
+  framework.lisp       Native test runner and shared assertions
+  tools-test.lisp      CSV handling and generic analyzer behavior
+  iam-test.lisp        IAM/PAM analyzer behavior and risk thresholds
+  coherence-test.lisp  Registry, documentation, workflow, and module agreement
+  run-tests.lisp       Test entry point used by CI
 data/                 Sample CSV inputs for all twelve commands
 run.lisp              Development CLI entry point
 build.lisp            Standalone executable builder

@@ -1,23 +1,36 @@
 ;;;; src/cli.lisp
+;;;;
+;;;; The CLI is a thin adapter: the command table (src/registry.lisp) decides
+;;;; what exists, what it is called, how many arguments it takes, and where its
+;;;; sample data lives.  File I/O, exit codes, and error reporting live here.
 (in-package :security-tools)
 
-(defun usage (&optional (stream *standard-output*))
-  (format stream "Usage: security-tools <tool> <arguments>~%~%~
-Tools:~%~
-  prioritize <in.csv> [out.csv]       Vulnerability remediation prioritizer~%~
-  triage <in.csv> [out.csv]           Security findings triage~%~
-  classify <in.csv> [out.csv]         Privileged-access request classifier~%~
-  tickets <in.csv> [out.csv]          Policy-to-ticket generator~%~
-  match <roles.csv> <jobs.csv> [out.csv]~%~
-                                     IAM/PAM job-matching assistant~%~
-  summarize <in.csv> [flags.csv]      Access review summarizer~%~
-  identities <in.csv> [out.csv]       Identity lifecycle and MFA audit~%~
-  federation <in.csv> [out.csv]       SSO/OIDC/SAML trust-boundary audit~%~
-  proofs <in.csv> [out.csv]           Privacy-credential proof audit~%~
-  secrets <in.csv> [out.csv]          Secret rotation and lease audit~%~
-  tailnet <in.csv> [out.csv]          Mesh identity and ACL boundary audit~%~
-  pam <in.csv> [out.csv]             JIT privilege and session-evidence audit~%~
-  help                               Show this help~%"))
+(defun command-usage-line (command)
+  (let ((aliases (security.registry:command-aliases command)))
+    (if aliases
+        (format nil "~a (aliases: ~{~a~^, ~})"
+                (security.registry:command-usage command) aliases)
+        (security.registry:command-usage command))))
+
+(defun print-usage (&optional (stream *standard-output*))
+  "Render help from the registry, so help text can never drift from dispatch."
+  (format stream "~a ~a - deterministic IAM, PAM, and security analyzers for SBCL~2%~
+Usage: security-tools <command> <arguments>~%"
+          security.registry:+project+ security.registry:+version+)
+  (dolist (group (security.registry:categories))
+    (let ((members (remove-if-not
+                    (lambda (command)
+                      (eq (car group) (security.registry:command-category command)))
+                    (security.registry:commands))))
+      (when members
+        (format stream "~%~a:~%" (cdr group))
+        (dolist (command members)
+          (format stream "  ~34a  ~a~%"
+                  (command-usage-line command)
+                  (security.registry:command-summary command))))))
+  (format stream "~%Every analyzer writes CSV to standard output unless an output path is given.~%~
+Run 'security-tools commands' for the registry as CSV, or~%~
+'security-tools demo <output-dir>' to exercise every analyzer against data/.~%"))
 
 (defun write-csv-result (rows output)
   (let ((csv (security.core:maps->csv rows)))
@@ -26,68 +39,69 @@ Tools:~%~
         (write-line csv))
     0))
 
-(defun run-csv-tool (function arguments)
-  (unless (<= 1 (length arguments) 2)
-    (return-from run-csv-tool nil))
-  (write-csv-result
-   (funcall function (or (security.core:read-csv-file (first arguments)) nil))
-   (second arguments)))
+(defun wrong-arguments (command)
+  (format *error-output* "~a: wrong number of arguments~%Usage: security-tools ~a~%"
+          (security.registry:command-name command)
+          (security.registry:command-usage command))
+  1)
 
-(defun run-summary (arguments)
-  (unless (<= 1 (length arguments) 2) (return-from run-summary nil))
-  (let* ((summary (security.summarizer:summarize
-                   (or (security.core:read-csv-file (first arguments)) nil)))
-         (output (second arguments)))
-    (write-line (security.summarizer:summary->edn summary))
-    (when output
-      (security.core:write-text-file
-       output
-       (security.core:maps->csv
-        (append (security.core:row-get summary :duplicate_grants)
-                (security.core:row-get summary :orphaned_access)
-                (security.core:row-get summary :unused_access_over_90d)
-                (security.core:row-get summary :usage_unknown)))))
-    0))
+(defmacro with-arity (command arguments &body body)
+  "Run BODY when ARGUMENTS satisfies COMMAND's declared arity, else explain."
+  `(if (security.registry:command-arity-ok-p ,command ,arguments)
+       (progn ,@body)
+       (wrong-arguments ,command)))
+
+(defun run-rows (command arguments)
+  (with-arity command arguments
+    (write-csv-result
+     (funcall (security.registry:command-function command)
+              (security.core:read-csv-file (first arguments)))
+     (second arguments))))
+
+(defun run-match (command arguments)
+  (with-arity command arguments
+    (write-csv-result
+     (funcall (security.registry:command-function command)
+              (security.core:read-csv-file (first arguments))
+              (security.core:read-csv-file (second arguments)))
+     (third arguments))))
+
+(defun run-summary (command arguments)
+  (with-arity command arguments
+    (let ((summary (funcall (security.registry:command-function command)
+                            (security.core:read-csv-file (first arguments))))
+          (output (second arguments)))
+      (write-line (security.summarizer:summary->edn summary))
+      (when output
+        (security.core:write-text-file
+         output
+         (security.core:maps->csv (security.summarizer:summary-flags summary))))
+      0)))
+
+(defun run-command-object (command arguments)
+  (ecase (security.registry:command-kind command)
+    (:rows (run-rows command arguments))
+    (:match (run-match command arguments))
+    (:summary (run-summary command arguments))
+    (:meta (with-arity command arguments
+             (funcall (security.registry:command-function command) arguments)))))
 
 (defun dispatch (arguments)
+  "Run the command named by the first of ARGUMENTS; return an exit status."
   (if (null arguments)
-      (progn (usage *error-output*) 1)
-      (let ((tool (first arguments)) (args (rest arguments)))
-        (cond
-          ((member tool '("help" "--help" "-h") :test #'string=) (usage) 0)
-          ((string= tool "prioritize")
-           (run-csv-tool #'security.prioritizer:prioritize args))
-          ((string= tool "triage") (run-csv-tool #'security.triage:triage args))
-          ((string= tool "classify")
-           (run-csv-tool #'security.classifier:classify args))
-          ((string= tool "tickets")
-           (run-csv-tool #'security.tickets:generate-tickets args))
-          ((string= tool "match")
-           (let ((roles (first args)) (jobs (second args)) (output (third args)))
-             (unless (and roles jobs (null (fourth args)))
-               (return-from dispatch (progn (usage *error-output*) 1)))
-             (write-csv-result
-              (security.matcher:match-all
-               (or (security.core:read-csv-file roles) nil)
-               (or (security.core:read-csv-file jobs) nil)) output)))
-          ((string= tool "summarize") (run-summary args))
-          ((string= tool "identities")
-           (run-csv-tool #'security.identity:audit-identities args))
-          ((string= tool "federation")
-           (run-csv-tool #'security.federation:audit-federation args))
-          ((string= tool "proofs")
-           (run-csv-tool #'security.proofs:audit-proofs args))
-          ((string= tool "secrets")
-           (run-csv-tool #'security.secrets:audit-secrets args))
-          ((string= tool "tailnet")
-           (run-csv-tool #'security.tailnet:audit-tailnet args))
-          ((string= tool "pam") (run-csv-tool #'security.pam:audit-pam args))
-          (t (format *error-output* "Unknown tool: ~a~%" tool)
-             (usage *error-output*) 1)))))
+      (progn (print-usage *error-output*) 1)
+      (let ((command (security.registry:command-by-name (first arguments))))
+        (if command
+            (run-command-object command (rest arguments))
+            (progn
+              (format *error-output* "Unknown command: ~a~%" (first arguments))
+              (print-usage *error-output*)
+              1)))))
 
 (defun run-command (arguments)
+  "Entry point used by tests: DISPATCH, with a usage reminder on a nil status."
   (let ((result (dispatch arguments)))
-    (if result result (progn (usage *error-output*) 1))))
+    (or result (progn (print-usage *error-output*) 1))))
 
 (defun main ()
   "SBCL command-line and saved-executable entry point."

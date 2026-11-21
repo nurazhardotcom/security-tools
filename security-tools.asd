@@ -1,9 +1,19 @@
 ;;;; security-tools.asd
 (asdf:defsystem "security-tools"
-  :description "Deterministic security automation assistants for SBCL."
+  :description "Deterministic IAM, PAM, and security analyzers for SBCL."
+  :long-description "A single-repository, zero-dependency toolkit of twelve
+deterministic analyzers for IAM and PAM practitioners: identity lifecycle,
+federation trust, credential proofs, secret and lease hygiene, mesh ACL
+boundaries, just-in-time privilege, access review, vulnerability priority,
+finding triage, request classification, policy tickets, and role matching.  One
+command registry (src/registry.lisp) defines the CLI, the help text, the report
+catalog, and the bundled sample for every command."
   :author "security-tools contributors"
   :license "MIT"
-  :version "2.1.0"
+  :version "2.2.0"
+  :homepage "https://github.com/nurazhardotcom/security-tools"
+  :bug-tracker "https://github.com/nurazhardotcom/security-tools/issues"
+  :source-control (:git "https://github.com/nurazhardotcom/security-tools")
   :serial t
   :pathname "src"
   :components ((:file "packages")
@@ -21,6 +31,7 @@
                (:file "secrets")
                (:file "tailnet")
                (:file "pam")
+               (:file "registry")
                (:file "cli"))
   :build-operation "program-op"
   :build-pathname "bin/security-tools"
@@ -34,7 +45,8 @@
   :pathname "test"
   :components ((:file "framework")
                (:file "tools-test")
-               (:file "iam-test"))
+               (:file "iam-test")
+               (:file "coherence-test"))
   :perform (asdf:test-op (operation component)
              (declare (ignore operation component))
              (unless (uiop:symbol-call :security-tools/test :run-tests)

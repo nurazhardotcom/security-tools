@@ -1,4 +1,8 @@
 ;;;; src/packages.lisp
+;;;;
+;;;; Package boundaries mirror the module boundaries in src/: core is CSV and
+;;;; ordered rows, security.iam is shared evidence policy, one package per
+;;;; analyzer, security.registry is the command table, security-tools is the CLI.
 (defpackage :security.core
   (:use :cl)
   (:export :row :row-p :make-row :row-entries :row-get :row-assoc :row=
@@ -44,7 +48,7 @@
 (defpackage :security.summarizer
   (:use :cl :security.core)
   (:export :by-system :duplicates :orphaned :unused :per-owner
-           :summarize :summary->edn))
+           :summarize :summary->edn :summary-flags))
 
 (defpackage :security.triage
   (:use :cl :security.core)
@@ -52,15 +56,27 @@
 
 (defpackage :security.classifier
   (:use :cl :security.core)
-  (:export :tokens :classify-request :classify))
+  (:export :classify-request :classify))
 
 (defpackage :security.tickets
   (:use :cl :security.core)
   (:export :ticket :generate-tickets))
+
 (defpackage :security.matcher
   (:use :cl :security.core)
-  (:export :tokens :role-score :best-match :match-job :match-all))
+  (:export :role-score :best-match :match-job :match-all))
+
+(defpackage :security.registry
+  (:use :cl :security.core)
+  (:export :+version+ :+project+
+           :command :command-p :command-name :command-category :command-kind
+           :command-summary :command-usage :command-inputs :command-arity
+           :command-max-arity :command-output :command-function :command-aliases
+           :commands :analyzers :categories :category-label :command-by-name
+           :command-names :command-alias-p :command-input-paths
+           :command-output-path :command-flags-path :command-arity-ok-p
+           :commands->rows :commands->csv :run-demo :samples-root))
 
 (defpackage :security-tools
   (:use :cl)
-  (:export :main))
+  (:export :main :dispatch :run-command :print-usage))

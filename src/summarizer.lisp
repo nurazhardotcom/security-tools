@@ -117,3 +117,12 @@
 (defun summary->edn (summary)
   "Serialize a summary with deterministic keys, vectors, quoting, and EDN NIL."
   (with-output-to-string (out) (%write-edn summary out)))
+
+(defun summary-flags (summary)
+  "Flagged access rows in report order: duplicate grants, orphaned access,
+unused access over 90 days, and usage unknown.  This is the optional CSV that
+`summarize` writes beside its EDN report."
+  (append (row-get summary :duplicate_grants)
+            (row-get summary :orphaned_access)
+            (row-get summary :unused_access_over_90d)
+            (row-get summary :usage_unknown)))
