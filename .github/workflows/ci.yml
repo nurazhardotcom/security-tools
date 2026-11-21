@@ -64,6 +64,14 @@ jobs:
                           (assert (search "Acceptance criteria:" description))
                           (assert (find #\Newline description)))))'
 
+      - name: Verify Common Lisp language metadata
+        run: |
+          set -euo pipefail
+          for path in build.lisp security-tools.asd; do
+            language="$(git check-attr linguist-language -- "$path" | sed 's/^.*: //')"
+            test "$language" = Common-Lisp
+          done
+
       - name: Check for stale implementation files and documentation
         run: |
           test ! -e bb.edn

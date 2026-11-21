@@ -1,0 +1,3 @@
+# Keep GitHub language statistics and syntax highlighting aligned with SBCL.
+*.lisp linguist-language=Common-Lisp
+*.asd linguist-language=Common-Lisp
