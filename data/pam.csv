@@ -1,0 +1,7 @@
+request_id,principal,target,protocol,privilege,approver,requested_hours,approved_hours,expires_in_hours,mfa,session_recorded,status,ticket,justification
+PAM-01,alice,db-prod-01,ssh,read-only,dba-lead,4,4,3,required,yes,active,CHG-1,Quarterly reporting access
+PAM-02,svc-break,prod-db,postgres,root,,8,12,-1,no,no,active,,Emergency database takeover
+PAM-03,bob,prod-k8s,kubernetes,cluster-admin,secops,2,2,1,fido2,no,active,CHG-2,Incident response elevated rights
+PAM-04,carol,jumpbox,ssh,sudo,iam,1,1,2,no,unknown,pending,IAM-1,Maintenance window access
+PAM-05,dave,prod-db,postgres,read-only,db-lead,4,4,8,yes,yes,ended,CHG-3,Read-only incident triage
+PAM-06,eve,*,rdp,administrator,secops,30,30,480,no,no,active,,Vendor administration

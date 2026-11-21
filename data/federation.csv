@@ -1,0 +1,6 @@
+connection_id,name,protocol,domains,mfa,enforced,signing,certificate_days,break_glass,status,last_tested_days,owner
+SSO-01,Workforce OIDC,oidc,login.example.com,required,yes,RS256,180,no,active,7,iam
+SSO-02,Partner SAML,saml,partner.example.com,no,no,rsa-sha1,20,yes,active,130,integrations
+SSO-03,Legacy LDAP,ldap,legacy.example.com,no,yes,sha256,365,no,active,45,directory
+SSO-04,Break Glass,saml,login.example.com,no,no,none,-1,yes,active,200,secops
+SSO-05,Disabled IdP,oidc,old.example.com,required,yes,ES256,30,no,disabled,100,iam

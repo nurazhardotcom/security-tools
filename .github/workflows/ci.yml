@@ -36,11 +36,21 @@ jobs:
           bin/security-tools tickets data/policies.csv "$tmpdir/tickets.csv"
           bin/security-tools match data/roles.csv data/jobs.csv "$tmpdir/matched.csv"
           bin/security-tools summarize data/access_reviews.csv "$tmpdir/flags.csv" > "$tmpdir/summary.edn"
-          for file in prioritized triaged classified tickets matched flags; do
+          bin/security-tools identities data/identities.csv "$tmpdir/identities.csv"
+          bin/security-tools federation data/federation.csv "$tmpdir/federation.csv"
+          bin/security-tools proofs data/credentials.csv "$tmpdir/proofs.csv"
+          bin/security-tools secrets data/secrets.csv "$tmpdir/secrets.csv"
+          bin/security-tools tailnet data/tailnet.csv "$tmpdir/tailnet.csv"
+          bin/security-tools pam data/pam.csv "$tmpdir/pam.csv"
+          for file in prioritized triaged classified tickets matched flags identities federation proofs secrets tailnet pam; do
             test -s "$tmpdir/$file.csv"
           done
           grep -F ':input_rows 9' "$tmpdir/summary.edn"
           grep -F 'user,system,permission,occurrences,owner,last_used_days,status' "$tmpdir/flags.csv"
+          grep -F 'risk_level,action,reason' "$tmpdir/identities.csv"
+          grep -F 'critical,remediate-now' "$tmpdir/identities.csv" "$tmpdir/federation.csv"
+          grep -F 'remediate-now' "$tmpdir/proofs.csv" "$tmpdir/secrets.csv" "$tmpdir/tailnet.csv" "$tmpdir/pam.csv"
+          grep -F 'remediate' "$tmpdir/tailnet.csv"
           if bin/security-tools > /dev/null 2>&1; then
             echo 'A missing command must fail' >&2
             exit 1

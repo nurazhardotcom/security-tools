@@ -7,6 +7,36 @@
            :read-csv-file :write-text-file :string-join :tokens
            :frequency-alist :distinct-count :row-compare))
 
+(defpackage :security.iam
+  (:use :cl :security.core)
+  (:export :risk-rank :risk-max :truthy-p :wildcard-p :wildcard-selector-p :production-p
+           :numeric-at :list-items :repeated-values :add-finding
+           :highest-risk :action-for-risk :audit-row))
+
+(defpackage :security.identity
+  (:use :cl :security.core :security.iam)
+  (:export :audit-identity :audit-identities))
+
+(defpackage :security.federation
+  (:use :cl :security.core :security.iam)
+  (:export :audit-connection :audit-federation))
+
+(defpackage :security.proofs
+  (:use :cl :security.core :security.iam)
+  (:export :audit-credential :audit-proofs))
+
+(defpackage :security.secrets
+  (:use :cl :security.core :security.iam)
+  (:export :audit-secret :audit-secrets))
+
+(defpackage :security.tailnet
+  (:use :cl :security.core :security.iam)
+  (:export :audit-grant :audit-tailnet))
+
+(defpackage :security.pam
+  (:use :cl :security.core :security.iam)
+  (:export :audit-request :audit-pam))
+
 (defpackage :security.prioritizer
   (:use :cl :security.core)
   (:export :score-finding :priority-band :prioritize))

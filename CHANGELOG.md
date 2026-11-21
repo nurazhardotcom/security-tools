@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and uses the
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## [2.1.0] - 2026-11-21
+
+### Added
+
+- Six IAM/PAM analyzers: identity lifecycle, federation assurance, privacy-credential
+  proofs, secret and lease hygiene, mesh ACL boundaries, and JIT PAM sessions.
+- A shared fail-closed evidence layer with deterministic risk, action, and reason
+  output.
+- Cross-row collision and concurrent-grant checks.
+- Representative CSV fixtures and native tests for every new analyzer.
+- A documented sovereignty invariant and reference capability mapping.
+
+### Changed
+
+- Expanded the CLI, README, CI matrix, and ASDF system from six to twelve tools.
+- Raised the system version to 2.1.0.
+
+### Verified
+
+- 70 tests and 282 assertions pass under SBCL.
+
 ## [2.0.0] - 2026-11-21
 
 ### Changed

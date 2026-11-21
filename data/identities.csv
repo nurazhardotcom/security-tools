@@ -1,0 +1,7 @@
+identity_id,display_name,kind,status,mfa,privileged,owner,last_active_days,credential_age_days,source
+ID-1001,Alice Chen,human,active,fido2,no,alice.owner,4,120,zitadel
+ID-1002,svc-backup,service,active,no,yes,,35,400,zitadel
+ID-1003,Bob Singh,human,active,no,yes,bob.manager,120,200,authentik
+ID-1004,vendor-robot,service,disabled,no,no,,500,800,scim
+ID-1005,Alice Chen,human,active,passkey,no,alice.owner,2,30,authentik
+ID-1006,db-breakglass,human,active,no,yes,secops,200,500,zitadel

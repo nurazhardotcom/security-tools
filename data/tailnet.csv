@@ -1,0 +1,6 @@
+grant_id,src,dst,acl_action,ports,users,tags,mfa,expires_days,owner,justification,status
+ACL-01,group:eng,tag:staging,accept,443,,tag:staging,yes,90,platform,Deploy previews,active
+ACL-02,*,tag:prod-db,accept,5432,group:contractors,,no,0,db-team,Temporary vendor access,active
+ACL-03,group:ops,*,accept,22,group:ops,,yes,30,secops,Break glass SSH,active
+ACL-04,group:devs,tag:web,deny,3389,group:devs,,no,365,security,Shadow admin RDP deny,active
+ACL-05,*,*,accept,*,group:interns,,no,,,All access,expired

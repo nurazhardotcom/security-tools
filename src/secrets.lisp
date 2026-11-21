@@ -1,0 +1,85 @@
+;;;; src/secrets.lisp
+(in-package :security.secrets)
+
+(defun audit-secret (row &key duplicate-ids)
+  "Audit secret ownership, rotation, use, and bounded-lease evidence."
+  (let* ((status (lower-case (row-get row :status)))
+         (active (string= status "active"))
+         (compromised (member status '("compromised" "leaked") :test #'string=))
+         (kind (lower-case (row-get row :kind)))
+         (rotated (numeric-at row :rotated_days))
+         (used (numeric-at row :last_used_days))
+         (lease (numeric-at row :lease_hours))
+         (age (numeric-at row :age_days))
+         (secret-id (text (row-get row :secret_id)))
+         (production (production-p (row-get row :environment)))
+         (findings nil))
+    (flet ((finding (risk reason)
+             (setf findings (add-finding findings risk reason))))
+      (when (blank-p secret-id)
+        (finding "high" "Secret identifier is missing"))
+      (when (and (not (blank-p secret-id))
+                 (member secret-id duplicate-ids :test #'string=))
+        (finding "high" "Duplicate secret identifier indicates an inventory collision"))
+      (when compromised
+        (finding "critical" "Secret is marked compromised or leaked"))
+      (when (blank-p (row-get row :owner))
+        (finding "high" "Secret has no accountable owner"))
+      (when (blank-p (row-get row :consumers))
+        (finding "high" "Secret has no known consumer; orphaned credentials can remain valid"))
+      (when (blank-p (row-get row :scope))
+        (finding "high" "Secret access scope is missing"))
+      (if active
+          (progn
+            (unless used
+              (finding "medium" "Secret use evidence is unknown"))
+            (when (and used (minusp used))
+              (finding "medium" "Secret last-use age is invalid"))
+            (when (and used (>= used 181d0))
+              (finding "high" "Secret has not been used for over 180 days"))
+            (when (and used (>= used 91d0) (< used 181d0))
+              (finding "medium" "Secret has not been used for over 90 days"))
+            (cond
+              ((string= kind "dynamic")
+               (unless lease
+                 (finding "critical" "Dynamic secret has no bounded lease"))
+               (when (and lease (minusp lease))
+                 (finding "critical" "Dynamic secret lease is invalid"))
+               (when (and lease (> lease 24d0))
+                 (finding "high" "Dynamic secret lease exceeds 24 hours"))
+               (when (and lease (>= lease 0d0) (<= lease 8d0))
+                 (finding "low" "Dynamic secret has a short bounded lease")))
+              ((string= kind "certificate")
+               (unless lease
+                 (finding "high" "Certificate validity window is unknown"))
+               (when (and lease (minusp lease))
+                 (finding "high" "Certificate is expired"))
+               (when (and lease (>= lease 0d0) (<= lease 720d0))
+                 (finding "medium" "Certificate expires within 30 days")))
+              (t
+               (unless rotated
+                 (finding "high" "Static secret rotation age is unknown"))
+               (when (and rotated (minusp rotated))
+                 (finding "medium" "Static secret rotation age is invalid"))
+               (when (and rotated (>= rotated 366d0))
+                 (finding "critical" "Static secret has not rotated for over 365 days"))
+               (when (and rotated (>= rotated 91d0) (< rotated 366d0))
+                 (finding "high" "Static secret has not rotated for over 90 days"))
+               (when (and rotated (>= rotated 31d0) (< rotated 91d0)
+                          production)
+                 (finding "medium" "Production static secret rotates less frequently than 30 days"))))
+            (when (and age (minusp age))
+              (finding "medium" "Secret inventory age is invalid"))
+            (when (and age (>= age 731d0))
+              (finding "medium" "Secret has existed for over 730 days")))
+          (finding "low" "Secret is inactive; verify consumer-side revocation"))
+      (audit-row row findings
+                 :clean-reason "Secret ownership, rotation, and lease evidence is within policy"))))
+
+(defun audit-secrets (rows)
+  "Audit secret ROWS with deterministic identifier-collision evidence."
+  (let ((ids (remove-if #'blank-p
+                        (mapcar (lambda (row) (text (row-get row :secret_id))) rows))))
+    (let ((duplicates (mapcar #'car (repeated-values ids))))
+      (mapcar (lambda (row) (audit-secret row :duplicate-ids duplicates))
+              rows))))

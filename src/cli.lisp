@@ -11,6 +11,12 @@ Tools:~%~
   match <roles.csv> <jobs.csv> [out.csv]~%~
                                      IAM/PAM job-matching assistant~%~
   summarize <in.csv> [flags.csv]      Access review summarizer~%~
+  identities <in.csv> [out.csv]       Identity lifecycle and MFA audit~%~
+  federation <in.csv> [out.csv]       SSO/OIDC/SAML trust-boundary audit~%~
+  proofs <in.csv> [out.csv]           Privacy-credential proof audit~%~
+  secrets <in.csv> [out.csv]          Secret rotation and lease audit~%~
+  tailnet <in.csv> [out.csv]          Mesh identity and ACL boundary audit~%~
+  pam <in.csv> [out.csv]             JIT privilege and session-evidence audit~%~
   help                               Show this help~%"))
 
 (defun write-csv-result (rows output)
@@ -65,6 +71,17 @@ Tools:~%~
                (or (security.core:read-csv-file roles) nil)
                (or (security.core:read-csv-file jobs) nil)) output)))
           ((string= tool "summarize") (run-summary args))
+          ((string= tool "identities")
+           (run-csv-tool #'security.identity:audit-identities args))
+          ((string= tool "federation")
+           (run-csv-tool #'security.federation:audit-federation args))
+          ((string= tool "proofs")
+           (run-csv-tool #'security.proofs:audit-proofs args))
+          ((string= tool "secrets")
+           (run-csv-tool #'security.secrets:audit-secrets args))
+          ((string= tool "tailnet")
+           (run-csv-tool #'security.tailnet:audit-tailnet args))
+          ((string= tool "pam") (run-csv-tool #'security.pam:audit-pam args))
           (t (format *error-output* "Unknown tool: ~a~%" tool)
              (usage *error-output*) 1)))))
 
