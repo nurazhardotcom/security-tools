@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 248 508" width="248" height="508" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M123.57,95L123.57,136"/><path class="pele-marker" d="M123.57,143L120.21,135L126.93,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M123.57,230L123.57,271"/><path class="pele-marker" d="M123.57,278L120.21,270L126.93,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M123.57,365L123.57,406"/><path class="pele-marker" d="M123.57,413L120.21,405L126.93,405Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(123.57,51.5)"><rect x="-115.57" y="-43.5" width="231.14" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">LOCAL
+VERIFY</tspan><tspan x="0" y="5.6">bb validate-links → 0
+broken</tspan><tspan x="0" y="26.6">links ✅
+GREEN</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(123.57,186.5)"><rect x="-102.94" y="-43.5" width="205.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">PREVIEW
+VERIFY</tspan><tspan x="0" y="5.6">*.pages.dev returns
+200</tspan><tspan x="0" y="26.6">post IS in index ✅
+G…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(123.57,321.5)"><rect x="-109.59" y="-43.5" width="219.18" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">PRODUCTION
+VERIFY</tspan><tspan x="0" y="5.6">nurazhar.com returns
+200</tspan><tspan x="0" y="26.6">BUT: old
+deployment…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(123.57,456.5)"><rect x="-111.11" y="-43.5" width="222.22" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">ROOT
+CAUSE</tspan><tspan x="0" y="5.6">wrangler deploy →
+preview</tspan><tspan x="0" y="26.6">URL Production =
+G…</tspan></text></g></g>
+</svg>

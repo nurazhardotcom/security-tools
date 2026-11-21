@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1879 103" width="1879" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(58.02,51.5)"><rect x="-50.02" y="-33" width="100.03" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">User</tspan><tspan x="0" y="16.1">(no
+auth)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(251.59,51.5)"><rect x="-103.56" y="-43.5" width="207.12" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Cloudflare
+Edge</tspan><tspan x="0" y="5.6">(intercepts request)
+No</tspan><tspan x="0" y="26.6">CF_Authorization
+cook…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(501.2,51.5)"><rect x="-106.05" y="-33" width="212.1" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Cloudflare
+Access</tspan><tspan x="0" y="16.1">Login Page (choose
+IdP)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(746.17,51.5)"><rect x="-98.92" y="-43.5" width="197.84" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Google
+OAuth</tspan><tspan x="0" y="5.6">(free Gmail account
+no</tspan><tspan x="0" y="26.6">Workspace)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(989.79,51.5)"><rect x="-104.7" y="-43.5" width="209.41" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">GitHub
+OAuth</tspan><tspan x="0" y="5.6">(personal account or
+org</tspan><tspan x="0" y="26.6">member)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1250.74,51.5)"><rect x="-116.25" y="-43.5" width="232.5" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Access
+Policy</tspan><tspan x="0" y="5.6">Evaluate claims (email,
+org,</tspan><tspan x="0" y="26.6">username)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1512.14,51.5)"><rect x="-105.14" y="-43.5" width="210.29" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Issue
+JWT</tspan><tspan x="0" y="5.6">CF_Authorization
+cookie</tspan><tspan x="0" y="26.6">signed with
+RS256</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1763.76,51.5)"><rect x="-106.48" y="-43.5" width="212.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Your
+Site</tspan><tspan x="0" y="5.6">(Cloudflare Pages or
+any</tspan><tspan x="0" y="26.6">origin)</tspan></text></g></g>
+</svg>

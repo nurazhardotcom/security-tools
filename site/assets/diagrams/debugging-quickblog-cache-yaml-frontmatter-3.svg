@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2054 82" width="2054" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(110.94,41)"><rect x="-102.94" y="-24" width="205.87" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">YAML
+date:
+2026-06-19</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(353.24,41)"><rect x="-99.37" y="-33" width="198.74" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">SnakeYAML
+parses
+as</tspan><tspan x="0" y="16.1">java.u…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(585.3,41)"><rect x="-92.7" y="-24" width="185.39" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">sort-by
+:date
+crashes</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(818.7,41)"><rect x="-100.7" y="-33" width="201.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ClassCastException
+on</tspan><tspan x="0" y="16.1">Mixe…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1033.86,41)"><rect x="-74.46" y="-24" width="148.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">post-by-tag
+fails</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1240.14,41)"><rect x="-91.82" y="-24" width="183.63" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Tag
+pages
+corrupted</text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1470.89,41)"><rect x="-98.94" y="-24" width="197.87" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">index.html
+not
+updated</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1715.42,41)"><rect x="-105.6" y="-24" width="211.2" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">archive.html
+not
+updated</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1953.28,41)"><rect x="-92.26" y="-33" width="184.51" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Deploy
+succeeds but</tspan><tspan x="0" y="16.1">missin…</tspan></text></g></g>
+</svg>

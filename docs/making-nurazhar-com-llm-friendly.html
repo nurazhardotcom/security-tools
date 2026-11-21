@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>I Made My Blog Discoverable by AI Agents — llms.txt, Content-Type, and the Agent Discovery Flow — nurazhar.com</title><meta content="How I implemented the llmstxt.org standard on nurazhar.com — dynamic llms.txt generation, proper Content-Type headers, and an agent discovery flow that lets AI agents navigate the whole archive without scraping." name="description" /><link href="https://nurazhar.com/making-nurazhar-com-llm-friendly" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="I Made My Blog Discoverable by AI Agents — llms.txt, Content-Type, and the Agent Discovery Flow — nurazhar.com" property="og:title" /><meta content="How I implemented the llmstxt.org standard on nurazhar.com — dynamic llms.txt generation, proper Content-Type headers, and an agent discovery flow that lets AI agents navigate the whole archive without scraping." property="og:description" /><meta content="https://nurazhar.com/making-nurazhar-com-llm-friendly" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="I Made My Blog Discoverable by AI Agents — llms.txt, Content-Type, and the Agent Discovery Flow — nurazhar.com" name="twitter:title" /><meta content="How I implemented the llmstxt.org standard on nurazhar.com — dynamic llms.txt generation, proper Content-Type headers, and an agent discovery flow that lets AI agents navigate the whole archive without scraping." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"I Made My Blog Discoverable by AI Agents — llms.txt, Content-Type, and the Agent Discovery Flow","description":"How I implemented the llmstxt.org standard on nurazhar.com — dynamic llms.txt generation, proper Content-Type headers, and an agent discovery flow that lets AI agents navigate the whole archive without scraping.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/making-nurazhar-com-llm-friendly"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">I Made My Blog Discoverable by AI Agents — llms.txt, Content-Type, and the Agent Discovery Flow</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-llms">llms</a><a class="post-tag" href="tag-llmstxt">llmstxt</a><a class="post-tag" href="tag-ai-agents">ai-agents</a><a class="post-tag" href="tag-cloudflare">cloudflare</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-seo">seo</a><a class="post-tag" href="tag-architecture">architecture</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 243 508" width="243" height="508" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M121.11,95L121.11,136"/><path class="pele-marker" d="M121.11,143L117.75,135L124.47,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M121.11,230L121.11,271"/><path class="pele-marker" d="M121.11,278L117.75,270L124.47,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M121.11,365L121.11,406"/><path class="pele-marker" d="M121.11,413L117.75,405L124.47,405Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(121.11,51.5)"><rect x="-101.59" y="-43.5" width="203.18" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AI Agent</tspan><tspan x="0" y="5.6">(e.g. Claude, ChatGPT,</tspan><tspan x="0" y="26.6">Gemini, Perplexity)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(121.11,186.5)"><rect x="-105.14" y="-43.5" width="210.27" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">1. Agent checks</tspan><tspan x="0" y="5.6">/llms.txt (convention, like</tspan><tspan x="0" y="26.6">robots.txt)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(121.11,321.5)"><rect x="-113.11" y="-43.5" width="226.22" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">2. Reads index:</tspan><tspan x="0" y="5.6">→ project name + summary</tspan><tspan x="0" y="26.6">→ 10 recent posts →…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(121.11,456.5)"><rect x="-97.96" y="-43.5" width="195.92" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">3. Agent decides:</tspan><tspan x="0" y="5.6">→ Follow specific link →</tspan><tspan x="0" y="26.6">Fetch /llms-full.tx…</tspan></text></g></g> </svg></figure>
+<p>There’s a new standard gaining traction: <a href="https://llmstxt.org">llmstxt.org</a>. It’s what <code>robots.txt</code> was for search engine crawlers in 1994 — a convention that every website can follow to make itself machine-discoverable, but this time for AI agents. Instead of a disallow list, it’s a structured index with links and context.</p>
+<p>I implemented it on nurazhar.com. Here’s how it works, how I built it, and what it looks like to an AI agent.</p>
+<hr />
+<h2 id="the-problem-agents-cant-scrape-a-static-blog">The problem: agents can’t scrape a static blog</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 218 238" width="218" height="238" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M108.89,95L108.89,136"/><path class="pele-marker" d="M108.89,143L105.53,135L112.25,135Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(108.89,51.5)"><rect x="-100.89" y="-43.5" width="201.78" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Agent scraping HTML</tspan><tspan x="0" y="5.6">→ 642 pages to crawl →</tspan><tspan x="0" y="26.6">parse DOM, extract te…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(108.89,186.5)"><rect x="-98.86" y="-43.5" width="197.73" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Agent reads llms.txt</tspan><tspan x="0" y="5.6">→ 1 request, 5.5 KB →</tspan><tspan x="0" y="26.6">structured index → pic…</tspan></text></g></g> </svg></figure>
+<p>Static blogs are hard for AI agents. They’re a tree of HTML pages with navigation, footers, and boilerplate. An agent has to scrape every page, parse the DOM, extract meaningful text from <code>&lt;article&gt;</code> tags, and figure out what’s content vs chrome. It wastes tokens on <code>&lt;nav&gt;</code> bars and <code>&lt;footer&gt;</code> copyright notices.</p>
+<p>The llmstxt.org standard solves this with three conventions:</p>
+<ol>
+<li><strong><code>/llms.txt</code></strong> — a plain-text index file at the site root. Agents check it first, by convention, the same way they’d check <code>robots.txt</code>.</li>
+<li><strong><code>/llms-full.txt</code></strong> — the complete content in one response, for agents that want everything at once.</li>
+<li><strong><code>Content-Type: text/plain</code></strong> — agents use the Content-Type header to decide how to parse the response. Text is cheap; HTML is expensive.</li>
+</ol>
+<hr />
+<h2 id="the-implementation">The implementation</h2>
+<p>The blog is a Clojure/Babashka static site generator. Posts are markdown files with frontmatter, compiled to HTML via Pandoc, deployed to Cloudflare Pages. I added two functions to the build pipeline:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1253 103" width="1253" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(118.86,51.5)"><rect x="-110.86" y="-43.5" width="221.73" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">bb build</tspan><tspan x="0" y="5.6">(post discovery → render →</tspan><tspan x="0" y="26.6">output)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(349.1,51.5)"><rect x="-79.37" y="-43.5" width="158.74" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">191 parsed posts</tspan><tspan x="0" y="5.6">(title, date, tags,</tspan><tspan x="0" y="26.6">description, slug)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(585.83,51.5)"><rect x="-117.37" y="-43.5" width="234.74" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">generate-llms-txt</tspan><tspan x="0" y="5.6">→ 10 recent + topics + agent</tspan><tspan x="0" y="26.6">guide → /llms.tx…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(856.99,51.5)"><rect x="-113.79" y="-43.5" width="227.58" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">generate-llms-full-txt</tspan><tspan x="0" y="5.6">→ every post with metadata</tspan><tspan x="0" y="26.6">→ /llms-full.txt (…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1127.44,51.5)"><rect x="-116.66" y="-43.5" width="233.31" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">_headers file</tspan><tspan x="0" y="5.6">→ Content-Type: text/plain →</tspan><tspan x="0" y="26.6">Cache-Control: 1…</tspan></text></g></g> </svg></figure>
+<p>The generation lives in <code>sitemap.clj</code> alongside the sitemap and robots.txt generators — it’s the same category of machine-readable output:</p>
+<pre class="clojure"><code>(defn generate-llms-txt [posts]
+  (let [featured (take 10 posts)
+        all-tags (-&gt;&gt; posts
+                      (mapcat #(str/split (:tags %) #","))
+                      frequencies
+                      (sort-by val &gt;)
+                      (take 12))]
+    (str
+     "# Nur Azhar — Technical Blog\n"
+     "&gt; Systems automation, AI agents...\n"
+     "A personal technical blog...\n"
+     "## Getting Started\n"
+     "- [Homepage](https://nurazhar.com/)...\n"
+     "- [Full Index](https://nurazhar.com/llms-full.txt)...\n"
+     "## Recent Posts\n"
+     (str/join "\n" (map post-&gt;link featured))
+     "## Topics\n"
+     (str/join "\n" (map tag-&gt;link all-tags))
+     "## For AI Agents\n"
+     "- This file is at `/llms.txt`...\n")))</code></pre>
+<p>The <code>generate-llms-full-txt</code> function does the same but iterates over all 191 posts, including title, date, URL, tags, and description for each one. Both files are regenerated on every <code>bb build</code> — they’re never stale.</p>
+<hr />
+<h2 id="what-an-agent-sees">What an agent sees</h2>
+<p>When an AI agent visits <code>nurazhar.com</code> for the first time, the discovery flow is:</p>
+<pre class="bash"><code># Step 1: Convention-based discovery
+curl -sI https://nurazhar.com/llms.txt
+# → HTTP/2 200
+# → content-type: text/plain; charset=utf-8
+# → cache-control: public, max-age=3600
+
+# Step 2: Read the index (5.5 KB)
+curl -s https://nurazhar.com/llms.txt</code></pre>
+<p>And the agent gets a structured Markdown document:</p>
+<pre><code># Nur Azhar — Technical Blog
+
+&gt; Systems automation, AI agents, decentralized infrastructure,
+  and Linux engineering. Articles since 2025.
+
+A personal technical blog by Nur Azhar covering Clojure,
+Babashka, AI/LLM agents, Bitcoin/BSV, CachyOS/Arch Linux,
+CI/CD pipelines, and PDPA Singapore compliance.
+
+## Getting Started
+- [Homepage](https://nurazhar.com/)...
+- [Full Index](https://nurazhar.com/llms-full.txt)...
+- [RSS Feed](https://nurazhar.com/feed.xml)...
+
+## Recent Posts
+- [How I Made My Blog PDPA SG Compliant](https://nurazhar.com/...)
+- [The 2026 nurazhar.com Architecture](https://nurazhar.com/...)
+... (10 posts with descriptions)
+
+## Topics
+- [architecture (37 posts)](https://nurazhar.com/tag-architecture)
+- [clojure (34 posts)](https://nurazhar.com/tag-clojure)
+... (12 topics with post counts)
+
+## For AI Agents
+- This file is at `/llms.txt` per the llmstxt.org standard.
+- All links are absolute URLs.
+- Content-Type: `text/plain; charset=utf-8`
+- `/llms-full.txt` contains every post with descriptions.
+- `/sitemap.xml` lists all URLs for crawling.</code></pre>
+<p>The agent now has a complete map of the site — no HTML parsing, no guessing, no wasted tokens on navigation bars.</p>
+<hr />
+<h2 id="why-dynamic-generation-matters">Why dynamic generation matters</h2>
+<p>The old approach was a hand-maintained static <code>llms.txt</code>. It had three problems:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 978 82" width="978" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(73.12,41)"><rect x="-65.12" y="-33" width="130.24" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Static llms.txt</tspan><tspan x="0" y="16.1">(manual)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(266.49,41)"><rect x="-88.25" y="-33" width="176.5" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Goes stale</tspan><tspan x="0" y="16.1">with every new post</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(479.43,41)"><rect x="-84.7" y="-33" width="169.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Wrong post counts</tspan><tspan x="0" y="16.1">(manual updates)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(696.38,41)"><rect x="-92.26" y="-33" width="184.51" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Dynamic llms.txt</tspan><tspan x="0" y="16.1">(generated per build)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(899.1,41)"><rect x="-70.46" y="-33" width="140.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Always current</tspan><tspan x="0" y="16.1">191 articles</tspan></text></g></g> </svg></figure>
+<p>The static version was 766 bytes — a bare link list, manually written, that didn’t update when I published new posts. It said “171 articles” when there were actually 185. The dynamic version is 5,478 bytes and always accurate because it’s generated from the same post data that builds the HTML.</p>
+<hr />
+<h2 id="the-content-type-header">The Content-Type header</h2>
+<p>This detail matters more than you’d think:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 246 238" width="246" height="238" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M122.89,95L122.89,136"/><path class="pele-marker" d="M122.89,143L119.53,135L126.25,135Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(122.89,51.5)"><rect x="-106.04" y="-43.5" width="212.08" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">No Content-Type header</tspan><tspan x="0" y="5.6">→ agent receives bytes →</tspan><tspan x="0" y="26.6">guesses text vs bin…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(122.89,186.5)"><rect x="-114.89" y="-43.5" width="229.78" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Content-Type: text/plain</tspan><tspan x="0" y="5.6">→ agent parses as text → no</tspan><tspan x="0" y="26.6">DOM overhead → ~…</tspan></text></g></g> </svg></figure>
+<p>Cloudflare Pages serves <code>.txt</code> files as <code>text/plain</code> by default, which is correct. But I added explicit headers via the <code>_headers</code> file to guarantee it and set a 1-hour cache:</p>
+<pre><code>/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600</code></pre>
+<p>The <code>charset=utf-8</code> is important — without it, agents might interpret the response as ASCII and mangle Unicode characters in post titles. The cache header means agents that check multiple times in an hour don’t re-download the same 5.5 KB file.</p>
+<hr />
+<h2 id="the-full-index-llms-fulltxt">The full index: /llms-full.txt</h2>
+<p>Some agents prefer to load everything in one request. <code>llms-full.txt</code> serves this need — it’s ~80 KB containing every post with structured metadata:</p>
+<pre><code>## How I Made My Blog PDPA SG Compliant
+- **URL:** https://nurazhar.com/how-i-made-blog-pdpa-compliant
+- **Tags:** pdpa, singapore, compliance, clojure, babashka, devops
+- **Summary:** A step-by-step builder's journal of integrating
+  pdpa-sg-clj into a static blog publishing pipeline.</code></pre>
+<p>An agent that fetches this gets:
+- <strong>Title</strong> — for deciding relevance
+- <strong>URL</strong> — ready to follow, no path reconstruction (extensionless — no <code>.html</code>)
+- <strong>Tags</strong> — for topic filtering
+- <strong>Summary</strong> — for relevance scoring, extracted from frontmatter</p>
+<p>This is essentially a machine-readable sitemap with semantic metadata. It’s Markdown-heavy because Markdown is the closest thing we have to a universal structured text format that both humans and machines can parse.</p>
+<hr />
+<h2 id="the-agent-friendly-apis-skill">The agent-friendly-apis skill</h2>
+<p>I used the <a href="https://www.skills.sh/vercel-labs/academy-skills/agent-friendly-apis">agent-friendly-apis skill</a> from Vercel Academy as a reference for the implementation. It covers seven documentation patterns for making APIs consumable by AI agents, but the llms.txt section was the most directly applicable to a static blog:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Applied?</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endpoint signatures in code blocks</td>
+<td>N/A</td>
+<td>No API endpoints</td>
+</tr>
+<tr>
+<td>Parameters as markdown tables</td>
+<td>N/A</td>
+<td>No API parameters</td>
+</tr>
+<tr>
+<td>Curl examples with real values</td>
+<td>N/A</td>
+<td>No API calls</td>
+</tr>
+<tr>
+<td>Complete response bodies</td>
+<td>✅</td>
+<td><code>/llms-full.txt</code> contains every post</td>
+</tr>
+<tr>
+<td>Schema + errors</td>
+<td>✅ / N/A</td>
+<td>Frontmatter schema in AGENTS.md; HTTP only</td>
+</tr>
+<tr>
+<td>Workflow examples</td>
+<td>✅</td>
+<td>Agent guidance section in <code>/llms.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>The skill also emphasizes <strong>progressive disclosure</strong> — splitting content so agents can load what they need without wasting context window. This maps directly to the <code>/llms.txt</code> (index) → follow links (specific content) or <code>/llms-full.txt</code> (everything) pattern.</p>
+<hr />
+<h2 id="the-result">The result</h2>
+<p>Before this change, an AI agent encountering nurazhar.com had to scrape HTML and guess. After:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery mechanism</td>
+<td>Agent must crawl HTML</td>
+<td>Convention-based <code>/llms.txt</code></td>
+</tr>
+<tr>
+<td>Content format + token cost</td>
+<td>HTML DOM (~thousands of tokens)</td>
+<td><code>text/plain</code> Markdown (~1,400 tokens)</td>
+</tr>
+<tr>
+<td>Full content access</td>
+<td>642 HTML pages to crawl</td>
+<td>Single 80 KB <code>/llms-full.txt</code></td>
+</tr>
+<tr>
+<td>Freshness guarantee</td>
+<td>None (static file)</td>
+<td>Every build regenerates</td>
+</tr>
+<tr>
+<td>Post counts</td>
+<td>Stale (said 171, was 185)</td>
+<td>Always accurate (191)</td>
+</tr>
+<tr>
+<td>Content-Type</td>
+<td>Implicit</td>
+<td>Explicit <code>text/plain; charset=utf-8</code></td>
+</tr>
+</tbody>
+</table>
+<p>The implementation took two Clojure functions, one <code>_headers</code> file, and zero new dependencies. It’s generated on every build, costs nothing to serve, and makes the blog discoverable by any AI agent that follows the llmstxt.org convention.</p>
+<hr />
+<p><em>Built with Babashka 1.4, Clojure, Cloudflare Pages. Follows <a href="https://llmstxt.org">llmstxt.org</a> standard. Agent-friendly-apis skill from <a href="https://vercel.com/academy/agent-friendly-apis">Vercel Academy</a>. Check it yourself: <code>curl https://nurazhar.com/llms.txt</code>.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

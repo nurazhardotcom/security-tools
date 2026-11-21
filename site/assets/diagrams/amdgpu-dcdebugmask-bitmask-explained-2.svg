@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1203 103" width="1203" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(101.14,51.5)"><rect x="-93.14" y="-33" width="186.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">amdgpu
+kernel driver</tspan><tspan x="0" y="16.1">(open
+source)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(348.74,51.5)"><rect x="-114.47" y="-43.5" width="228.94" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">DMCUB
+firmware</tspan><tspan x="0" y="5.6">(proprietary binary) runs
+on</tspan><tspan x="0" y="26.6">a RISC-V core
+in…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(608.81,51.5)"><rect x="-105.59" y="-43.5" width="211.18" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">PSR
+/ PSR-SU</tspan><tspan x="0" y="5.6">Panel Self Refresh
+static</tspan><tspan x="0" y="26.6">screen → panel
+cach…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(871.55,51.5)"><rect x="-117.15" y="-43.5" width="234.3" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Panel
+Replay</tspan><tspan x="0" y="5.6">newer version of PSR
+panel</tspan><tspan x="0" y="26.6">replays
+locally</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1111.63,51.5)"><rect x="-82.93" y="-33" width="165.86" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">eDP
+Laptop
+Panel</tspan><tspan x="0" y="16.1">1920×1080</tspan></text></g></g>
+</svg>

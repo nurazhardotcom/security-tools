@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Hardware Bottlenecks — Why Your Wi-Fi Caps Your Speed, Not Your Plan — nurazhar.com</title><meta content="Why upgrading to 10Gbps won&apos;t make your laptop any faster and what actually limits your throughput." name="description" /><link href="https://nurazhar.com/hardware-bottlenecks-wifi-vs-plan" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Hardware Bottlenecks — Why Your Wi-Fi Caps Your Speed, Not Your Plan — nurazhar.com" property="og:title" /><meta content="Why upgrading to 10Gbps won&apos;t make your laptop any faster and what actually limits your throughput." property="og:description" /><meta content="https://nurazhar.com/hardware-bottlenecks-wifi-vs-plan" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Hardware Bottlenecks — Why Your Wi-Fi Caps Your Speed, Not Your Plan — nurazhar.com" name="twitter:title" /><meta content="Why upgrading to 10Gbps won&apos;t make your laptop any faster and what actually limits your throughput." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Hardware Bottlenecks — Why Your Wi-Fi Caps Your Speed, Not Your Plan","description":"Why upgrading to 10Gbps won't make your laptop any faster and what actually limits your throughput.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/hardware-bottlenecks-wifi-vs-plan"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Hardware Bottlenecks — Why Your Wi-Fi Caps Your Speed, Not Your Plan</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-networking">networking</a><a class="post-tag" href="tag-wifi">wifi</a><a class="post-tag" href="tag-hardware">hardware</a><a class="post-tag" href="tag-bottleneck">bottleneck</a><a class="post-tag" href="tag-speed">speed</a><a class="post-tag" href="tag-infrastructure">infrastructure</a><a class="post-tag" href="tag-d-two">d-two</a></span></div></header><div class="post-content"><p>This is the most important networking lesson I’ve learned: <strong>your internet plan is never the bottleneck if you’re on Wi-Fi.</strong></p>
+<p>I proved this to myself by switching from Simba 10Gbps to Singtel 2Gbps. The speed was identical — ~270 Mbps in both cases. Not because the plans are the same, but because my laptop’s Wi-Fi card hit its ceiling at that speed and couldn’t go higher regardless of what the ISP was offering.</p>
+<h2 id="the-throughput-chain">The Throughput Chain</h2>
+<p>Every byte you download travels through a chain of links. Your connection is only as fast as the <strong>slowest link</strong> in that chain.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 182 538" width="182" height="538" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M90.93,74L90.93,115"/><path class="pele-marker" d="M90.93,122L87.57,114L94.29,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M90.93,188L90.93,229"/><path class="pele-marker" d="M90.93,236L87.57,228L94.29,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M90.93,302L90.93,343"/><path class="pele-marker" d="M90.93,350L87.57,342L94.29,342Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M90.93,416L90.93,457"/><path class="pele-marker" d="M90.93,464L87.57,456L94.29,456Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(90.93,41)"><rect x="-79.36" y="-33" width="158.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Remote Server</tspan><tspan x="0" y="16.1">YouTube / Netflix</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(90.93,155)"><rect x="-82.93" y="-33" width="165.86" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Internet Backbone</tspan><tspan x="0" y="16.1">10 Gbps+</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(90.93,269)"><rect x="-51.78" y="-33" width="103.57" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ONT Port</tspan><tspan x="0" y="16.1">1 Gbps</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(90.93,383)"><rect x="-76.47" y="-33" width="152.94" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Wi-Fi Link</tspan><tspan x="0" y="16.1">~288 Mbps PHY</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(90.93,497)"><rect x="-73.36" y="-33" width="146.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Your Laptop</tspan><tspan x="0" y="16.1">~270 Mbps real</tspan></text></g></g> </svg></figure>
+<p>The slowest link determines your speed. If that’s your Wi-Fi (288 Mbps PHY), you’ll get ~270 Mbps regardless of whether your plan is 2 Gbps or 10 Gbps.</p>
+<h2 id="why-wi-fi-is-always-the-bottleneck">Why Wi-Fi Is Always the Bottleneck</h2>
+<p>Wi-Fi is shared, half-duplex, and susceptible to interference. Even with Wi-Fi 6:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Wi-Fi Generation</th>
+<th>PHY Rate (2 streams)</th>
+<th>Real Throughput</th>
+<th>Bottleneck vs 1 Gbps Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fi 4 (802.11n)</td>
+<td>300 Mbps</td>
+<td>~150 Mbps</td>
+<td>Severe</td>
+</tr>
+<tr>
+<td>Wi-Fi 5 (802.11ac)</td>
+<td>867 Mbps</td>
+<td>~400 Mbps</td>
+<td>Significant</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi 6 (802.11ax)</strong></td>
+<td><strong>1.2 Gbps</strong></td>
+<td><strong>~600 Mbps</strong></td>
+<td><strong>Moderate</strong></td>
+</tr>
+<tr>
+<td>Wi-Fi 6E</td>
+<td>2.4 Gbps</td>
+<td>~900 Mbps</td>
+<td>Mild</td>
+</tr>
+<tr>
+<td>Wi-Fi 7</td>
+<td>2.9+ Gbps</td>
+<td>~1.5+ Gbps</td>
+<td>None (for now)</td>
+</tr>
+</tbody>
+</table>
+<p>My laptop has a Realtek RTL8852BE (Wi-Fi 6, 2×2 MIMO, 80 MHz channel). At -65 dBm signal:
+- Theoretical PHY: 288 Mbps
+- Real throughput: ~270 Mbps</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 239 445" width="239" height="445" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M119.38,74L119.38,115"/><path class="pele-marker" d="M119.38,122L116.02,114L122.74,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M119.38,209L119.38,250"/><path class="pele-marker" d="M119.38,257L116.02,249L122.74,249Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M119.38,323L119.38,364"/><path class="pele-marker" d="M119.38,371L116.02,363L122.74,363Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(119.38,41)"><rect x="-53.57" y="-33" width="107.14" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">PHY Rate</tspan><tspan x="0" y="16.1">288 Mbps</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(119.38,165.5)"><rect x="-84.7" y="-43.5" width="169.39" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Protocol Overhead</tspan><tspan x="0" y="5.6">TCP/IP, 802.11,</tspan><tspan x="0" y="26.6">retransmissions</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(119.38,290)"><rect x="-111.38" y="-33" width="222.75" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Air Contention</tspan><tspan x="0" y="16.1">Other devices, neighbours</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(119.38,404)"><rect x="-77.58" y="-33" width="155.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Real Throughput</tspan><tspan x="0" y="16.1">~270 Mbps</tspan></text></g></g> </svg></figure>
+<h2 id="ethernet-the-forgotten-option">Ethernet — The Forgotten Option</h2>
+<p>Plug in a cable and the picture changes completely.</p>
+<p>I ran a test on my machine:
+- <strong>Single-stream Wi-Fi</strong>: ~147 Mbps
+- <strong>Multi-stream Wi-Fi (3 streams)</strong>: ~273 Mbps
+- <strong>Gigabit Ethernet</strong>: ~940 Mbps (theoretical, if I had a cable)</p>
+<p>The difference isn’t the plan — it’s the medium.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 324 178" width="324" height="178" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n2_0"><path d="M142.58,56C142.58,73.5 65.8,73.5 65.8,91L65.8,97"/><path class="pele-marker" d="M65.8,104L62.44,96L69.16,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n1_0"><path d="M162.63,56C162.63,73.5 239.41,73.5 239.41,91L239.41,97"/><path class="pele-marker" d="M239.41,104L236.05,96L242.77,96Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(152.6,32)"><rect x="-62.02" y="-24" width="124.05" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">2 Gbps Plan</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(239.41,137)"><rect x="-75.81" y="-33" width="151.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Gigabit Ethernet</tspan><tspan x="0" y="16.1">~940 Mbps</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(65.8,137)"><rect x="-57.8" y="-33" width="115.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Wi-Fi 6</tspan><tspan x="0" y="16.1">~270 Mbps</tspan></text></g></g> </svg></figure>
+<h2 id="the-real-test-saturation">The Real Test: Saturation</h2>
+<p>To find your true max, run parallel downloads. A single TCP stream might not saturate the link:</p>
+<pre class="bash"><code># Run 3 parallel downloads from a fast server
+for i in 1 2 3; do
+  curl -o /dev/null -s \
+    http://speedtest.singapore.linode.com/100MB-singapore.bin &amp;
+done
+wait</code></pre>
+<p>On my machine, this hit ~273 Mbps total — the Wi-Fi link was fully saturated. No single-stream test could achieve this because TCP overhead and Wi-Fi’s half-duplex nature limited each stream.</p>
+<h2 id="what-this-means">What This Means</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>If you’re on…</th>
+<th>Your max real speed</th>
+<th>Upgrade to 10Gbps?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fi 5</td>
+<td>~200-400 Mbps</td>
+<td>Won’t help</td>
+</tr>
+<tr>
+<td>Wi-Fi 6 (2 streams)</td>
+<td>~500-600 Mbps</td>
+<td>Won’t help</td>
+</tr>
+<tr>
+<td>Wi-Fi 6E</td>
+<td>~800-900 Mbps</td>
+<td>Would help slightly</td>
+</tr>
+<tr>
+<td>Wi-Fi 7</td>
+<td>~1.5+ Gbps</td>
+<td>Would help</td>
+</tr>
+<tr>
+<td>Gigabit Ethernet</td>
+<td>~940 Mbps</td>
+<td>Would help</td>
+</tr>
+<tr>
+<td>2.5 GbE Ethernet</td>
+<td>~2.3 Gbps</td>
+<td>Would help</td>
+</tr>
+</tbody>
+</table>
+<p>If you’re on Wi-Fi 6 or older, <strong>switching to a faster plan changes nothing</strong>. The bottleneck is the wireless link, not the subscription.</p>
+<p>The only practical ways to get more speed:
+1. Get closer to the router (better signal = higher PHY rate)
+2. Use Ethernet (USB-C adapter is ~$15)
+3. Upgrade to Wi-Fi 7 (requires new laptop and new router)</p>
+<p>For most people on Wi-Fi, the cheapest 10 Gbps plan is as fast (and as slow) as the most expensive one. Don’t let the marketing fool you.</p>
+<p><em>Related: <a href="./oversubscription-and-unlimited-marketing">Oversubscription and “Unlimited” Marketing — The Hidden Math</a></em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

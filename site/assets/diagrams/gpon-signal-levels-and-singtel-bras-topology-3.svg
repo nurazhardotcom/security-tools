@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2715 82" width="2715" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(105.58,41)"><rect x="-97.58" y="-24" width="195.17" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ZTE
+F660 / F620
+ONT</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(340.74,41)"><rect x="-97.57" y="-24" width="195.14" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Nokia
+XGS-PON
+ONR</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(563.87,41)"><rect x="-85.57" y="-24" width="171.14" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ZTE
+C600
+(GPON)</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(769.68,41)"><rect x="-80.24" y="-33" width="160.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Nokia
+ISAM /
+IXR</tspan><tspan x="0" y="16.1">(XGS-PON)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(966.61,41)"><rect x="-76.69" y="-33" width="153.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Huawei
+MA5800</tspan><tspan x="0" y="16.1">(GPON/XGS)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1179.99,41)"><rect x="-96.7" y="-24" width="193.39" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Metro
+Ethernet
+Switch</text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1417.84,41)"><rect x="-101.15" y="-24" width="202.3" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Cisco
+ASR 9000 /
+9900</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1630.79,41)"><rect x="-71.8" y="-24" width="143.6" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Nokia
+7750
+SR</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1857.52,41)"><rect x="-114.93" y="-24" width="229.86" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PPPoE
+session
+termination</text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2126.27,41)"><rect x="-113.82" y="-24" width="227.65" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">RADIUS
+auth +
+accounting</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2383.46,41)"><rect x="-103.37" y="-24" width="206.74" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">QoS
+policy
+enforcement</text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2616.87,41)"><rect x="-90.04" y="-24" width="180.08" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Singtel
+IP Backbone</text></g></g>
+</svg>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Cloudflare Access With Free OAuth — Protect Your Site Without Google Workspace — nurazhar.com</title><meta content="Step-by-step guide to putting Cloudflare Access in front of any site using free Google OAuth (no Workspace needed) or GitHub OAuth. Zero-cost authentication for up to 50 users." name="description" /><link href="https://nurazhar.com/cloudflare-access-free-oauth" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Cloudflare Access With Free OAuth — Protect Your Site Without Google Workspace — nurazhar.com" property="og:title" /><meta content="Step-by-step guide to putting Cloudflare Access in front of any site using free Google OAuth (no Workspace needed) or GitHub OAuth. Zero-cost authentication for up to 50 users." property="og:description" /><meta content="https://nurazhar.com/cloudflare-access-free-oauth" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Cloudflare Access With Free OAuth — Protect Your Site Without Google Workspace — nurazhar.com" name="twitter:title" /><meta content="Step-by-step guide to putting Cloudflare Access in front of any site using free Google OAuth (no Workspace needed) or GitHub OAuth. Zero-cost authentication for up to 50 users." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cloudflare Access With Free OAuth — Protect Your Site Without Google Workspace","description":"Step-by-step guide to putting Cloudflare Access in front of any site using free Google OAuth (no Workspace needed) or GitHub OAuth. Zero-cost authentication for up to 50 users.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/cloudflare-access-free-oauth"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Cloudflare Access With Free OAuth — Protect Your Site Without Google Workspace</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-cloudflare">cloudflare</a><a class="post-tag" href="tag-zero-trust">zero-trust</a><a class="post-tag" href="tag-oauth">oauth</a><a class="post-tag" href="tag-google">google</a><a class="post-tag" href="tag-github">github</a><a class="post-tag" href="tag-security">security</a><a class="post-tag" href="tag-access">access</a><a class="post-tag" href="tag-authentication">authentication</a><a class="post-tag" href="tag-pages">pages</a><a class="post-tag" href="tag-static-site">static-site</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1879 103" width="1879" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(58.02,51.5)"><rect x="-50.02" y="-33" width="100.03" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">User</tspan><tspan x="0" y="16.1">(no auth)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(251.59,51.5)"><rect x="-103.56" y="-43.5" width="207.12" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Cloudflare Edge</tspan><tspan x="0" y="5.6">(intercepts request) No</tspan><tspan x="0" y="26.6">CF_Authorization cook…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(501.2,51.5)"><rect x="-106.05" y="-33" width="212.1" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Cloudflare Access</tspan><tspan x="0" y="16.1">Login Page (choose IdP)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(746.17,51.5)"><rect x="-98.92" y="-43.5" width="197.84" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Google OAuth</tspan><tspan x="0" y="5.6">(free Gmail account no</tspan><tspan x="0" y="26.6">Workspace)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(989.79,51.5)"><rect x="-104.7" y="-43.5" width="209.41" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">GitHub OAuth</tspan><tspan x="0" y="5.6">(personal account or org</tspan><tspan x="0" y="26.6">member)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1250.74,51.5)"><rect x="-116.25" y="-43.5" width="232.5" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Access Policy</tspan><tspan x="0" y="5.6">Evaluate claims (email, org,</tspan><tspan x="0" y="26.6">username)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1512.14,51.5)"><rect x="-105.14" y="-43.5" width="210.29" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Issue JWT</tspan><tspan x="0" y="5.6">CF_Authorization cookie</tspan><tspan x="0" y="26.6">signed with RS256</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1763.76,51.5)"><rect x="-106.48" y="-43.5" width="212.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Your Site</tspan><tspan x="0" y="5.6">(Cloudflare Pages or any</tspan><tspan x="0" y="26.6">origin)</tspan></text></g></g> </svg></figure>
+<p>I run this blog on Cloudflare Pages — static HTML, no server, no backend. But there are things I want to put behind authentication: admin dashboards, internal tools, staging previews. The conventional answer is “set up Google Workspace SSO.” That costs money, requires domain verification, and ties you to a paid Google tenant.</p>
+<p>It turns out you do not need any of that. Cloudflare Access works with <strong>free Google OAuth</strong> — a standard Google Cloud Console OAuth Client ID, connected to a plain Gmail account. No Workspace. No domain verification. No cost. You can also use GitHub OAuth, which is even simpler.</p>
+<p>Here is how to set it up, end to end.</p>
+<h2 id="part-1-the-architecture">Part 1: The Architecture</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 894 103" width="894" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(83.36,51.5)"><rect x="-75.36" y="-33" width="150.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Cloudflare Edge</tspan><tspan x="0" y="16.1">(reverse proxy)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(281.18,51.5)"><rect x="-82.46" y="-33" width="164.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Cloudflare Access</tspan><tspan x="0" y="16.1">(policy engine)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(520.8,51.5)"><rect x="-117.15" y="-43.5" width="234.3" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Identity Providers</tspan><tspan x="0" y="5.6">Google OAuth (free) GitHub</tspan><tspan x="0" y="26.6">OAuth (free)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(781.77,51.5)"><rect x="-103.82" y="-43.5" width="207.63" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Your Origin</tspan><tspan x="0" y="5.6">Cloudflare Pages or any</tspan><tspan x="0" y="26.6">backend</tspan></text></g></g> </svg></figure>
+<p>Three things happen:</p>
+<ol>
+<li><strong>Cloudflare intercepts</strong> the request before it reaches your origin. If there is no valid <code>CF_Authorization</code> cookie, the user sees the Cloudflare Access login page instead of your site.</li>
+</ol>
+<ol>
+<li><strong>The user authenticates</strong> against Google or GitHub. Cloudflare never sees their password — it just receives an OAuth authorization code and exchanges it for an identity token. The IdP handles all the credential verification.</li>
+</ol>
+<ol>
+<li><strong>Cloudflare evaluates your Access policy.</strong> If the user’s email domain matches, or they belong to the right GitHub organization, Cloudflare mints a signed JWT, sets it as a cookie, and forwards the request to your origin. The origin receives a <code>Cf-Access-Jwt-Assertion</code> header with the validated user identity.</li>
+</ol>
+<p>Your origin does not need to implement authentication. Cloudflare does it at the edge, before any byte of your application is served.</p>
+<h2 id="part-2-google-oauth-free-no-workspace">Part 2: Google OAuth — Free, No Workspace</h2>
+<p>This is the path that surprises people. You do not need Google Workspace. You do not need a verified domain. You just need a Google Cloud project with an OAuth consent screen configured for <strong>External</strong> audience.</p>
+<h3 id="step-1-create-a-google-cloud-project">Step 1: Create a Google Cloud Project</h3>
+<p>Go to the <a href="https://console.cloud.google.com">Google Cloud Console</a>. Create a new project. Name it whatever you want — it is just an internal label.</p>
+<h3 id="step-2-configure-the-oauth-consent-screen">Step 2: Configure the OAuth Consent Screen</h3>
+<p>Navigate to <strong>APIs &amp; Services → OAuth consent screen</strong>. Choose <strong>External</strong> as the user type. This is the critical setting — “External” means any Google account can authenticate, not just accounts in your Workspace organization.</p>
+<p>Fill in the required fields:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App name</td>
+<td>Your site name (visible to users on the consent screen)</td>
+</tr>
+<tr>
+<td>User support email</td>
+<td>Your Gmail address</td>
+</tr>
+<tr>
+<td>Developer contact</td>
+<td>Your Gmail address</td>
+</tr>
+<tr>
+<td>Scopes</td>
+<td><code>email</code>, <code>profile</code>, <code>openid</code> (default)</td>
+</tr>
+</tbody>
+</table>
+<p>Do not add sensitive scopes. The default <code>email</code>/<code>profile</code>/<code>openid</code> scopes do not require Google verification. If you add scopes like <code>calendar.readonly</code> or <code>drive.file</code>, Google will require you to verify your app — a process that can take weeks.</p>
+<p>Save and continue. On the “Test users” step, add your own Gmail address as a test user while the app is in testing mode. You can publish it later, but testing mode is sufficient for your own use.</p>
+<h3 id="step-3-create-the-oauth-client-id">Step 3: Create the OAuth Client ID</h3>
+<p>Go to <strong>APIs &amp; Services → Credentials → Create Credentials → OAuth client ID</strong>. Choose <strong>Web application</strong>.</p>
+<p>Two fields matter:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authorized JavaScript origins</strong></td>
+<td><code>https://&lt;your-team-name&gt;.cloudflareaccess.com</code></td>
+</tr>
+<tr>
+<td><strong>Authorized redirect URIs</strong></td>
+<td><code>https://&lt;your-team-name&gt;.cloudflareaccess.com/cdn-cgi/access/callback</code></td>
+</tr>
+</tbody>
+</table>
+<p>Your team name is visible in the Cloudflare Edge Security &amp; WAF dashboard under <strong>Settings → Team Domain</strong>. It looks like <code>myteam.cloudflareaccess.com</code>.</p>
+<p>Copy the <strong>Client ID</strong> and <strong>Client Secret</strong>. You will paste them into Cloudflare.</p>
+<h3 id="step-4-add-google-as-an-identity-provider-in-cloudflare">Step 4: Add Google as an Identity Provider in Cloudflare</h3>
+<p>In the Cloudflare dashboard, go to <strong>Zero Trust → Settings → Authentication → Identity Providers → Add new → Google</strong>.</p>
+<p>Paste your Client ID and Client Secret. Click Save. That is it.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 243 466" width="243" height="466" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M121.14,74L121.14,115"/><path class="pele-marker" d="M121.14,122L117.78,114L124.5,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M121.14,209L121.14,250"/><path class="pele-marker" d="M121.14,257L117.78,249L124.5,249Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M121.14,323L121.14,364"/><path class="pele-marker" d="M121.14,371L117.78,363L124.5,363Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(121.14,41)"><rect x="-78.92" y="-33" width="157.84" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">1. Create Google</tspan><tspan x="0" y="16.1">Cloud Project</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(121.14,165.5)"><rect x="-94.92" y="-43.5" width="189.84" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">2. OAuth Consent</tspan><tspan x="0" y="5.6">Screen: External (any</tspan><tspan x="0" y="26.6">Google account)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(121.14,290)"><rect x="-113.14" y="-33" width="226.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">3. Create OAuth</tspan><tspan x="0" y="16.1">Client ID (Web application)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(121.14,414.5)"><rect x="-112.04" y="-43.5" width="224.08" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">4. Paste Client</tspan><tspan x="0" y="5.6">ID + Secret into Cloudflare</tspan><tspan x="0" y="26.6">Access</tspan></text></g></g> </svg></figure>
+<h3 id="common-pitfall-access-blocked-app-not-verified">Common Pitfall: “Access blocked: app not verified”</h3>
+<p>If you see this during login, your OAuth consent screen is in testing mode and the Google account you are logging in with is not on the test users list. Go back to <strong>OAuth consent screen → Test users</strong> and add the email address.</p>
+<p>Alternatively, click <strong>Publish App</strong> on the consent screen to make it available to all Google users. Publishing does not require verification as long as you only use the default scopes.</p>
+<h2 id="part-3-github-oauth-even-simpler">Part 3: GitHub OAuth — Even Simpler</h2>
+<p>If your audience is developers, GitHub OAuth is the path of least resistance. No cloud console, no consent screen, no test users. Just an OAuth App registration.</p>
+<h3 id="step-1-register-a-github-oauth-app">Step 1: Register a GitHub OAuth App</h3>
+<p>Go to <strong>GitHub → Settings → Developer settings → OAuth Apps → New OAuth App</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application name</td>
+<td>Your site name</td>
+</tr>
+<tr>
+<td>Homepage URL</td>
+<td><code>https://&lt;your-team-name&gt;.cloudflareaccess.com</code></td>
+</tr>
+<tr>
+<td>Authorization callback URL</td>
+<td><code>https://&lt;your-team-name&gt;.cloudflareaccess.com/cdn-cgi/access/callback</code></td>
+</tr>
+</tbody>
+</table>
+<p>Register the app. Copy the <strong>Client ID</strong>. Click <strong>Generate a new client secret</strong> and copy it.</p>
+<h3 id="step-2-add-github-as-an-identity-provider-in-cloudflare">Step 2: Add GitHub as an Identity Provider in Cloudflare</h3>
+<p><strong>Zero Trust → Settings → Authentication → Identity Providers → Add new → GitHub</strong>. Paste the Client ID and Client Secret. Save.</p>
+<p>That is the entire setup. GitHub OAuth has zero configuration beyond those two fields.</p>
+<h3 id="what-github-claims-are-available">What GitHub Claims Are Available</h3>
+<p>When a user authenticates via GitHub, Cloudflare Access receives these claims from the GitHub OAuth token:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Example</th>
+<th>Use In Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td><code>nurazhardotcom</code></td>
+<td>Allow specific users</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td><code>user@example.com</code></td>
+<td>Allow by email</td>
+</tr>
+<tr>
+<td><code>organizations</code></td>
+<td><code>my-org</code></td>
+<td>Allow org members</td>
+</tr>
+<tr>
+<td><code>teams</code></td>
+<td><code>my-org/engineering</code></td>
+<td>Allow team members</td>
+</tr>
+</tbody>
+</table>
+<p>These claims become available as Access policy selectors. You can write a policy that says “Allow if GitHub organization is <code>my-company</code>” — and only members of that GitHub org get through.</p>
+<h2 id="part-4-writing-access-policies">Part 4: Writing Access Policies</h2>
+<p>An Access policy is a set of rules that determine who gets in. Every policy has an <strong>Action</strong> (Allow, Block, or Bypass), one or more <strong>Rules</strong> (Include, Require, Exclude), and <strong>Selectors</strong> that match against identity provider claims.</p>
+<h3 id="policy-examples">Policy Examples</h3>
+<p><strong>Allow specific email addresses:</strong></p>
+<pre><code>Action: Allow
+Include → Selector: Emails → Value: alice@gmail.com, bob@gmail.com</code></pre>
+<p><strong>Allow an entire email domain (free Gmail):</strong></p>
+<pre><code>Action: Allow
+Include → Selector: Emails ending in → Value: @gmail.com</code></pre>
+<p><strong>Allow a GitHub organization:</strong></p>
+<pre><code>Action: Allow
+Include → Selector: GitHub Organization → Value: my-company</code></pre>
+<p><strong>Allow GitHub org members OR specific email:</strong></p>
+<pre><code>Action: Allow
+Include → Selector: GitHub Organization → Value: my-company
+--- OR ---
+Include → Selector: Emails → Value: contractor@gmail.com</code></pre>
+<p><strong>Require both a specific email domain AND a specific GitHub org (defense in depth):</strong></p>
+<pre><code>Action: Allow
+Include → Selector: Emails ending in → Value: @my-company.com
+Require → Selector: GitHub Organization → Value: my-company</code></pre>
+<p>The difference between <strong>Include</strong> and <strong>Require</strong>:
+- <strong>Include</strong> rules are OR’d — satisfy any one to pass
+- <strong>Require</strong> rules are AND’d — must satisfy ALL Require rules in addition to at least one Include rule</p>
+<h3 id="multiple-identity-providers">Multiple Identity Providers</h3>
+<p>You can enable both Google and GitHub simultaneously. When a user hits the login page, they see both options:</p>
+<pre><code>┌─────────────────────────────┐
+│       Cloudflare Access      │
+│                              │
+│   [Login with Google]       │
+│   [Login with GitHub]       │
+│                              │
+└─────────────────────────────┘</code></pre>
+<p>Policies can reference claims from either IdP. A user who logs in via Google must satisfy the Google-based rules. A user who logs in via GitHub must satisfy the GitHub-based rules. You can mix and match freely.</p>
+<h2 id="part-5-protecting-your-site">Part 5: Protecting Your Site</h2>
+<h3 id="for-cloudflare-pages">For Cloudflare Pages</h3>
+<p>If your site is hosted on Cloudflare Pages (like <code>nurazhar.com</code>):</p>
+<ol>
+<li>Go to <strong>Zero Trust → Access → Applications → Add an application</strong></li>
+<li>Choose <strong>Self-hosted</strong></li>
+<li>Set the application domain to your Pages custom domain (e.g., <code>admin.nurazhar.com</code>)</li>
+<li>Attach your Access policy</li>
+<li>Done</li>
+</ol>
+<p>The first visitor to <code>admin.nurazhar.com</code> sees the Cloudflare Access login page instead of your site content. After authentication, they get the <code>CF_Authorization</code> cookie and subsequent requests pass through transparently.</p>
+<p><strong>Important:</strong> Cloudflare Pages serves your site from the edge. There is no origin server to validate JWTs against. The Access policy enforcement happens entirely at the Cloudflare edge — your static HTML files never know authentication is happening. This means you cannot use the <code>Cf-Access-Jwt-Assertion</code> header for per-user customization, since there is no backend to read it. If you need per-user content on a static site, use Cloudflare Workers or Pages Functions as a middleware layer.</p>
+<h3 id="for-self-hosted-applications-docker-vps-homelab">For Self-Hosted Applications (Docker, VPS, Homelab)</h3>
+<p>If you are protecting a backend service:</p>
+<ol>
+<li>Create a <strong>Cloudflare Tunnel</strong> (<code>cloudflared</code>) pointing to your service</li>
+<li>Create a Self-hosted Access application with the tunnel’s public hostname</li>
+<li>Enable <strong>Protect with Access</strong> on the tunnel configuration</li>
+</ol>
+<p>The tunnel daemon validates the JWT before forwarding traffic to your origin. Requests without a valid token never reach your server — they are rejected at the tunnel level.</p>
+<h3 id="verifying-the-jwt-on-your-backend">Verifying the JWT on Your Backend</h3>
+<p>If your backend needs to know who is authenticated, it can validate the JWT locally. Cloudflare publishes its public signing keys at:</p>
+<pre><code>https://&lt;your-team-name&gt;.cloudflareaccess.com/cdn-cgi/access/certs</code></pre>
+<p>A minimal Node.js verifier:</p>
+<pre class="javascript"><code>const jwt = require('jsonwebtoken');
+const jwksClient = require('jwks-rsa');
+
+const client = jwksClient({
+  jwksUri: `https://${TEAM_DOMAIN}/cdn-cgi/access/certs`
+});
+
+function getKey(header, callback) {
+  client.getSigningKey(header.kid, (err, key) =&gt; {
+    callback(null, key.getPublicKey());
+  });
+}
+
+function verifyToken(req) {
+  const token = req.cookies['CF_Authorization'] ||
+                req.headers['cf-access-jwt-assertion'];
+  return new Promise((resolve, reject) =&gt; {
+    jwt.verify(token, getKey, {
+      issuer: `https://${TEAM_DOMAIN}`,
+      audience: APP_AUD
+    }, (err, decoded) =&gt; {
+      if (err) reject(err);
+      else resolve(decoded);
+    });
+  });
+}
+
+// Usage:
+const claims = await verifyToken(req);
+console.log(claims.email); // user@gmail.com</code></pre>
+<p>The decoded JWT contains:</p>
+<pre class="json"><code>{
+  "email": "user@gmail.com",
+  "name": "User Name",
+  "sub": "abc123",
+  "iss": "https://myteam.cloudflareaccess.com",
+  "aud": "abc123def456",
+  "exp": 1690000000,
+  "iat": 1689900000,
+  "identity_provider": "google",
+  "identity_provider_id": "abc-def-ghi"
+}</code></pre>
+<h2 id="part-6-free-tier-what-you-get">Part 6: Free Tier — What You Get</h2>
+<p>Cloudflare Edge Security &amp; WAF’s free tier is genuinely generous:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Free Tier</th>
+<th>Paid (Pay-as-you-go)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Users</strong></td>
+<td>Up to 50</td>
+<td>Unlimited ($7/user/month)</td>
+</tr>
+<tr>
+<td><strong>Identity providers</strong></td>
+<td>Unlimited</td>
+<td>Unlimited</td>
+</tr>
+<tr>
+<td><strong>Applications</strong></td>
+<td>Unlimited</td>
+<td>Unlimited</td>
+</tr>
+<tr>
+<td><strong>Access policies</strong></td>
+<td>Unlimited</td>
+<td>Unlimited</td>
+</tr>
+<tr>
+<td><strong>JWT signing</strong></td>
+<td>RS256</td>
+<td>RS256</td>
+</tr>
+<tr>
+<td><strong>Log retention</strong></td>
+<td>24 hours</td>
+<td>30 days</td>
+</tr>
+<tr>
+<td><strong>Device posture</strong></td>
+<td>Basic</td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><strong>mTLS</strong></td>
+<td>No</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td><strong>Browser isolation</strong></td>
+<td>No</td>
+<td>Enterprise</td>
+</tr>
+</tbody>
+</table>
+<p>For a personal blog, a small team internal tool, or a homelab dashboard, the free tier covers everything you need. Fifty users is more than enough for most small-scale deployments.</p>
+<p>The main limitation is log retention — 24 hours is tight for security auditing. If you need longer retention, you can stream Access logs to external storage via Logpush.</p>
+<h2 id="part-7-security-considerations">Part 7: Security Considerations</h2>
+<p><strong>What this protects against:</strong>
+- Random internet users accessing your internal tools
+- Search engine indexing of private pages
+- Unauthenticated API calls to protected endpoints
+- Credential-stuffing attacks (Google/GitHub handle that)</p>
+<p><strong>What this does NOT protect against:</strong>
+- A compromised Google or GitHub account (enable 2FA on your IdP)
+- Token replay if the JWT cookie is stolen via XSS (the cookie is <code>HttpOnly</code> by default, mitigating this)
+- Attacks that bypass Cloudflare entirely by hitting your origin IP directly (use Cloudflare Tunnel or IP allowlisting)</p>
+<p><strong>Hardening recommendations:</strong></p>
+<ol>
+<li><strong>Enable the Binding Cookie</strong> (<code>CF_Binding</code>). This ties the <code>CF_Authorization</code> JWT to the specific browser session, preventing stolen cookies from being reused from a different device.</li>
+</ol>
+<ol>
+<li><strong>Set session duration</strong> appropriately. The default is 24 hours. For sensitive tools, reduce to 15 minutes or less. Cloudflare Access supports configurable session durations per application.</li>
+</ol>
+<ol>
+<li><strong>Use <code>Require</code> rules for defense in depth.</strong> A policy that requires BOTH a specific email domain AND GitHub org membership is harder to bypass than either alone.</li>
+</ol>
+<ol>
+<li><strong>Monitor Access logs</strong> in the Zero Trust dashboard. Look for unusual authentication patterns, repeated failures, or access from unexpected countries.</li>
+</ol>
+<h2 id="the-bottom-line">The Bottom Line</h2>
+<p>You can put enterprise-grade authentication in front of any site — static JAMstack, Docker container, homelab dashboard, internal wiki — without paying a cent. Google OAuth works with a plain Gmail account. GitHub OAuth works with a personal GitHub account. Cloudflare Access handles the JWT minting, cookie management, and policy evaluation at the edge.</p>
+<p>The entire setup takes about 10 minutes:
+- 5 minutes to create the Google Cloud OAuth client or GitHub OAuth app
+- 2 minutes to paste credentials into Cloudflare
+- 3 minutes to write an Access policy</p>
+<p>And then your site is behind authentication. For free. For up to 50 users. Forever.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

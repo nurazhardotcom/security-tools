@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Why "Same Version" Pipewire Consumes More Disk on CachyOS — Compiler Optimization Explained — nurazhar.com</title><meta content="CachyOS rebuilds Pipewire with aggressive compiler flags (-O3, -march=x86-64-v3, LTO). Same upstream version, 1.4MB more disk. Here&apos;s why the size difference exists and whether it matters." name="description" /><link href="https://nurazhar.com/cachyos-pipewire-compiler-optimization-size" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Why &quot;Same Version&quot; Pipewire Consumes More Disk on CachyOS — Compiler Optimization Explained — nurazhar.com" property="og:title" /><meta content="CachyOS rebuilds Pipewire with aggressive compiler flags (-O3, -march=x86-64-v3, LTO). Same upstream version, 1.4MB more disk. Here&apos;s why the size difference exists and whether it matters." property="og:description" /><meta content="https://nurazhar.com/cachyos-pipewire-compiler-optimization-size" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Why &quot;Same Version&quot; Pipewire Consumes More Disk on CachyOS — Compiler Optimization Explained — nurazhar.com" name="twitter:title" /><meta content="CachyOS rebuilds Pipewire with aggressive compiler flags (-O3, -march=x86-64-v3, LTO). Same upstream version, 1.4MB more disk. Here&apos;s why the size difference exists and whether it matters." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why \\"Same Version\\" Pipewire Consumes More Disk on CachyOS — Compiler Optimization Explained","description":"CachyOS rebuilds Pipewire with aggressive compiler flags (-O3, -march=x86-64-v3, LTO). Same upstream version, 1.4MB more disk. Here's why the size difference exists and whether it matters.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/cachyos-pipewire-compiler-optimization-size"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Why "Same Version" Pipewire Consumes More Disk on CachyOS — Compiler Optimization Explained</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-cachyos">cachyos</a><a class="post-tag" href="tag-archlinux">archlinux</a><a class="post-tag" href="tag-pipewire">pipewire</a><a class="post-tag" href="tag-compiler-optimization">compiler-optimization</a><a class="post-tag" href="tag-performance">performance</a><a class="post-tag" href="tag-packages">packages</a></span></div></header><div class="post-content"><p>I ran <code>sudo pacman -Syu</code> on my CachyOS system and noticed something odd. Pacman was warning me that my local Pipewire packages were <strong>newer</strong> than the repos.</p>
+<p>I hadn’t manually installed anything — these came pre-optimized from CachyOS. When I downgraded to Arch’s standard packages, I saved <strong>1.38MB</strong> across 8 packages.</p>
+<p>Same version number. Same upstream code. Different compiler settings.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 525 331" width="525" height="331" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M219.14,74C219.14,96.75 125.81,96.75 125.81,119.5L125.81,125.5"/><path class="pele-marker" d="M125.81,132.5L122.45,124.5L129.17,124.5Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n2_0"><path d="M306.76,74C306.76,91.5 400.09,91.5 400.09,109L400.09,115"/><path class="pele-marker" d="M400.09,122L396.73,114L403.45,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n3_0"><path d="M125.81,198.5L125.81,250"/><path class="pele-marker" d="M125.81,257L122.45,249L129.17,249Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n4_0"><path d="M400.09,209L400.09,250"/><path class="pele-marker" d="M400.09,257L396.73,249L403.45,249Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(262.95,41)"><rect x="-95.81" y="-33" width="191.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Pipewire 1.6.8</tspan><tspan x="0" y="16.1">Source Code (GitLab)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(125.81,165.5)"><rect x="-117.81" y="-33" width="235.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Arch Extra Build</tspan><tspan x="0" y="16.1">-O2 -march=x86-64 No LTO</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(400.09,165.5)"><rect x="-116.47" y="-43.5" width="232.94" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CachyOS Build</tspan><tspan x="0" y="5.6">-O3 -march=x86-64-v3 LTO</tspan><tspan x="0" y="26.6">+ PGO</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(125.81,290)"><rect x="-75.34" y="-33" width="150.69" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">1:1.6.8-1</tspan><tspan x="0" y="16.1">Smaller binaries</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(400.09,290)"><rect x="-71.35" y="-33" width="142.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">1:1.6.8-1.1</tspan><tspan x="0" y="16.1">Larger binaries</tspan></text></g></g> </svg></figure>
+<hr />
+<h2 id="the-version-number-illusion">The Version Number Illusion</h2>
+<p>The version strings look nearly identical:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Package</th>
+<th>CachyOS (local)</th>
+<th>Arch Extra</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pipewire</td>
+<td><code>1:1.6.8-**1.1**</code></td>
+<td><code>1:1.6.8-**1**</code></td>
+<td>pkgrel bump</td>
+</tr>
+<tr>
+<td>libpipewire</td>
+<td><code>1:1.6.8-1.1</code></td>
+<td><code>1:1.6.8-1</code></td>
+<td>Same</td>
+</tr>
+<tr>
+<td>pipewire-audio</td>
+<td><code>1:1.6.8-1.1</code></td>
+<td><code>1:1.6.8-1</code></td>
+<td>Same</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>upstream version</strong> (1.6.8) is identical. The <strong>pkgrel</strong> (release number) differs: <code>-1</code> vs <code>-1.1</code>. That <code>.1</code> suffix means CachyOS rebuilt the package with modified build settings — not a code change, a <strong>compiler change</strong>.</p>
+<hr />
+<h2 id="what-cachyos-changes-in-the-build">What CachyOS Changes in the Build</h2>
+<p>CachyOS maintains its own <code>CachyOS-PKGBUILDS</code> repository. When they rebuild Pipewire, they inject <strong>three categories of compiler optimizations</strong>:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 234 82" width="234" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(116.69,41)"><rect x="-108.69" y="-33" width="217.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Compiler Flag Categories</tspan><tspan x="0" y="16.1">Applied to Pipewire</tspan></text></g></g> </svg></figure>
+<p><strong>Why <code>-O3</code> produces larger binaries:</strong> The <code>-O3</code> flag enables aggressive inlining, loop unrolling, and function cloning. The compiler trades disk space for speed by generating more specialized code paths.</p>
+<p><strong>Why <code>-march=x86-64-v3</code> matters:</strong> Standard Arch targets generic <code>x86-64</code> (compatible with CPUs from 2003). CachyOS targets <code>x86-64-v3</code> which requires <strong>AVX2</strong> (2013+). This unlocks SIMD instructions for parallel audio processing.</p>
+<p><strong>Why LTO increases size:</strong> Link-Time Optimization analyzes the entire program at link time. It can inline functions across module boundaries, creating specialized versions.</p>
+<hr />
+<h2 id="real-disk-impact-package-by-package">Real Disk Impact: Package-by-Package</h2>
+<p>Here’s the actual size difference when I downgraded from CachyOS to Arch packages:</p>
+<p><strong>High-impact packages (audio processing):</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Package</th>
+<th>CachyOS</th>
+<th>Arch</th>
+<th>Delta</th>
+<th>Why Larger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>pipewire-audio</strong></td>
+<td>2.53 MB</td>
+<td>1.72 MB</td>
+<td><strong>+0.81 MB</strong></td>
+<td>LTO inlined audio pipelines</td>
+</tr>
+<tr>
+<td><strong>pipewire</strong></td>
+<td>0.90 MB</td>
+<td>0.69 MB</td>
+<td><strong>+0.21 MB</strong></td>
+<td>-O3 unrolled DSP loops</td>
+</tr>
+<tr>
+<td><strong>libpipewire</strong></td>
+<td>0.66 MB</td>
+<td>0.50 MB</td>
+<td><strong>+0.16 MB</strong></td>
+<td>x86-64-v3 SIMD variants</td>
+</tr>
+<tr>
+<td><strong>pipewire-jack</strong></td>
+<td>0.29 MB</td>
+<td>0.17 MB</td>
+<td><strong>+0.12 MB</strong></td>
+<td>LTO cross-module inlining</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Low-impact packages (thin wrappers):</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Package</th>
+<th>CachyOS</th>
+<th>Arch</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pipewire-pulse</td>
+<td>0.27 MB</td>
+<td>0.21 MB</td>
+<td>+0.06 MB</td>
+</tr>
+<tr>
+<td>alsa-card-profiles</td>
+<td>0.03 MB</td>
+<td>0.03 MB</td>
+<td>0.00 MB</td>
+</tr>
+<tr>
+<td>gst-plugin-pipewire</td>
+<td>0.08 MB</td>
+<td>0.07 MB</td>
+<td>+0.01 MB</td>
+</tr>
+<tr>
+<td>pipewire-alsa</td>
+<td>0.01 MB</td>
+<td>0.01 MB</td>
+<td>0.00 MB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total delta: +1.38 MB.</strong> pipewire-audio alone accounts for 59% — it contains the audio routing and processing logic.</p>
+<p>Exactly the kind of DSP code that benefits most from <code>-O3</code> loop unrolling and LTO inlining.</p>
+<hr />
+<h2 id="the-performance-tradeoff">The Performance Tradeoff</h2>
+<p>Does the extra 1.38MB actually buy you anything?</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 214 103" width="214" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(106.93,51.5)"><rect x="-98.93" y="-43.5" width="197.86" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Audio Processing Path</tspan><tspan x="0" y="5.6">(Pipewire → ALSA →</tspan><tspan x="0" y="26.6">Hardware)</tspan></text></g></g> </svg></figure>
+<p>For <strong>desktop audio</strong> (music, video calls, system sounds): the difference is negligible. Both builds handle the 16.6ms frame budget easily on a Ryzen 7 7730U.</p>
+<p>For <strong>pro audio</strong> (real-time monitoring, low-latency recording, many tracks): CachyOS builds can mean 5-15% less CPU usage per stream. On 32+ channels at 96kHz, this headroom matters.</p>
+<hr />
+<h2 id="why-pacman-shows-newer-than-repo">Why Pacman Shows “Newer Than Repo”</h2>
+<p>The warning appears because Pacman compares <strong>full version strings</strong> including pkgrel:</p>
+<pre><code>warning: pipewire: local (1:1.6.8-1.1) is newer than extra (1:1.6.8-1)</code></pre>
+<p><code>1.1 &gt; 1</code> in Pacman’s version comparison. Your local packages are from CachyOS’s optimized repo, but you’re syncing against Arch’s standard <code>extra</code> repo.</p>
+<p>This is <strong>harmless</strong> — it just means you have better-optimized packages than what Arch ships. The warning persists until either:
+1. You downgrade to Arch’s versions (what I did)
+2. You add CachyOS packages to <code>IgnorePkg</code> in <code>/etc/pacman.conf</code></p>
+<hr />
+<h2 id="decision-matrix-keep-or-downgrade">Decision Matrix: Keep or Downgrade?</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Recommendation</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desktop audio only</strong></td>
+<td>Downgrade or ignore warning</td>
+<td>1.38MB saved, no perceptible difference</td>
+</tr>
+<tr>
+<td><strong>Pro audio / DAW work</strong></td>
+<td>Keep CachyOS builds</td>
+<td>CPU headmatter matters at low latency</td>
+</tr>
+<tr>
+<td><strong>Disk-constrained system</strong></td>
+<td>Downgrade</td>
+<td>Every megabyte counts on small SSDs</td>
+</tr>
+<tr>
+<td><strong>Battery life priority</strong></td>
+<td>Keep CachyOS builds</td>
+<td>Less CPU work = less power draw</td>
+</tr>
+<tr>
+<td><strong>Reproducibility matters</strong></td>
+<td>Downgrade</td>
+<td>Arch packages are more widely tested</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="how-to-downgrade-if-you-want">How to Downgrade (If You Want)</h2>
+<pre class="bash"><code># Downgrade all Pipewire packages to Arch standard
+sudo pacman -Syy
+sudo pacman -S \
+  alsa-card-profiles gst-plugin-pipewire libpipewire \
+  pipewire pipewire-alsa pipewire-audio \
+  pipewire-jack pipewire-pulse --overwrite '*'</code></pre>
+<p>Or suppress the warning if you want to keep CachyOS builds:</p>
+<pre class="bash"><code># Add to /etc/pacman.conf
+IgnorePkg = alsa-card-profiles gst-plugin-pipewire libpipewire pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-pulse</code></pre>
+<hr />
+<h2 id="the-bigger-picture">The Bigger Picture</h2>
+<p>CachyOS’s approach is <strong>compile once, optimize for your hardware</strong>. Standard Arch takes <strong>compile once, run everywhere</strong>. Neither is wrong — they’re different points on the compatibility-performance spectrum.</p>
+<p>The 1.38MB difference is the cost of aggressive compiler optimization on audio DSP code. For most users, it’s irrelevant. For the 1% pushing real-time audio to the edge, it’s the difference between underruns and clean monitoring.</p>
+<hr />
+<p><em>Tested on AMD Ryzen 7 7730U (Barcelo, Vega 7 iGPU), 16GB DDR5. CachyOS July 2026. linux-cachyos 7.1.4-1. Kernel 7.1.4-1-cachyos. KDE Plasma 6.7.3. Pipewire 1:1.6.8-1.1 (CachyOS) vs 1:1.6.8-1 (Arch Extra).</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

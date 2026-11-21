@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2405 103" width="2405" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(80.25,51.5)"><rect x="-72.25" y="-33" width="144.5" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">1.
+PO Presents</tspan><tspan x="0" y="16.1">User
+Story</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(279.4,51.5)"><rect x="-86.9" y="-33" width="173.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">2.
+Devs Discuss</tspan><tspan x="0" y="16.1">&amp; Ask
+Clarifications</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(487.42,51.5)"><rect x="-81.12" y="-33" width="162.24" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">3.
+Private Vote</tspan><tspan x="0" y="16.1">(Fibonacci
+Cards)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(691.89,51.5)"><rect x="-83.34" y="-33" width="166.69" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">4.
+Reveal Cards</tspan><tspan x="0" y="16.1">&amp; Discuss
+Outliers</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(873.25,51.5)"><rect x="-58.02" y="-33" width="116.03" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">5.
+Reach</tspan><tspan x="0" y="16.1">Consensus</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1084.9,51.5)"><rect x="-113.63" y="-43.5" width="227.26" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Fibonacci
+Deck:</tspan><tspan x="0" y="5.6">1, 2, 3, 5, 8, 13, 21, 34,
+55,</tspan><tspan x="0" y="26.6">?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1311.66,51.5)"><rect x="-73.14" y="-33" width="146.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">↺
+Repeat 3-4</tspan><tspan x="0" y="16.1">until
+consensus</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1529.25,51.5)"><rect x="-104.45" y="-33" width="208.9" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Feeds
+Velocity</tspan><tspan x="0" y="16.1">→ Forecast future
+sprints</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1780.38,51.5)"><rect x="-106.68" y="-33" width="213.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Don’t
+round up
+estimates</tspan><tspan x="0" y="16.1">—…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2030.86,51.5)"><rect x="-103.8" y="-24" width="207.6" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">If
+&gt; 13, the story is too
+…</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2285.58,51.5)"><rect x="-110.93" y="-33" width="221.86" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Watch
+for anchoring
+when</tspan><tspan x="0" y="16.1">o…</tspan></text></g></g>
+</svg>

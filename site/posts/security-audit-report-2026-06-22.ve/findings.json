@@ -1,0 +1,149 @@
+{
+  "title": "Security audit — findings and remediation at a glance",
+  "subtitle": "18 repositories, ~2,775 files, ~438K LOC. No PII leaks, no committed credentials, no API keys in git history.",
+  "summary": "Low severity overall. The only material exposure was a local .env holding a private key in a repository with no .gitignore. Every finding was remediated the same day.",
+  "sections": [
+    {
+      "title": "Scan verdict by severity",
+      "subtitle": "PII and secret scan across all 18 repositories",
+      "tone": "positive",
+      "table": {
+        "caption": "pdpa-sg-clj findings",
+        "columns": ["Severity", "Count", "What was searched for"],
+        "rows": [
+          ["Critical", "0", "NRIC/FIN, Singapore phone numbers, live email addresses"],
+          ["High", "0", "AWS keys, Stripe keys, GitHub tokens, PEM private keys"],
+          ["Medium", "0", "Hardcoded passwords, generic API secrets"],
+          ["Low", "0", "Real email addresses outside example domains"]
+        ]
+      }
+    },
+    {
+      "title": "Findings that needed action",
+      "subtitle": "Everything below was remediated on the day of the scan",
+      "risks": [
+        {
+          "title": "Private key in an untracked .env, with no .gitignore",
+          "body": "president-dao held a PRIVATE_KEY in a local .env that was correctly untracked, but the repository had no .gitignore at all. Untracked is not protected — one git add . would have committed the key.",
+          "severity": "high"
+        },
+        {
+          "title": "20 npm vulnerabilities in president-dao",
+          "body": "Seven were fixable and were fixed immediately. Thirteen remain in scrypt-ts framework dependencies with no upstream fix available, so they are tracked rather than forced.",
+          "severity": "medium"
+        },
+        {
+          "title": "3 npm vulnerabilities in lithan_smartshop",
+          "body": "The form-data CRLF injection was fixed. Two vite/esbuild advisances remain and need a forced major upgrade to clear.",
+          "severity": "medium"
+        },
+        {
+          "title": "Scanning silently skipped where locks were missing",
+          "body": "lagu-lagu had no package-lock.json so npm audit could not run at all. lithan-dev-sandbox used unpinned >= ranges across 62 dependencies, which disables reliable CVE matching. lithan_smartshop's backend had no root-level requirements.txt.",
+          "severity": "medium"
+        },
+        {
+          "title": "No CI security scanning anywhere in the estate",
+          "body": "No repository had a CI/CD security scan workflow or a pre-commit secret-detection hook. Scanning was manual, so it only ran when someone remembered to run it.",
+          "severity": "medium"
+        },
+        {
+          "title": "Version drift in the Clojure estate",
+          "body": "headhunter-agent sat on Clojure 1.11.1 while the rest were on 1.12.0. hiccup was at 2.0.0-RC3, a release candidate, in three projects.",
+          "severity": "low"
+        },
+        {
+          "title": "Single false positive in git-history scan",
+          "body": "trufflehog flagged a pinned git SHA in bb.edn. A commit hash is not a secret. No true positives across any history.",
+          "severity": "low"
+        },
+        {
+          "title": "Committed .env.example templates",
+          "body": "Two repositories ship .env.example files. These are templates with placeholder values, so the finding is informational only.",
+          "severity": "low"
+        }
+      ]
+    },
+    {
+      "title": "Repositories needing work",
+      "subtitle": "The other 13 of 18 came back clean",
+      "table": {
+        "columns": ["Repository", "Type", "Status"],
+        "rows": [
+          ["president-dao", "Node / TypeScript", "Actioned — .gitignore added, key rotated, 13 vulns accepted"],
+          ["lithan_smartshop", "Node + Docker", "Actioned — CRLF fixed, 2 vulns remain"],
+          ["lithan-dev-sandbox", "Python + Node", "Actioned — 11 deps pinned, lockfile now resolves"],
+          ["lagu-lagu", "Node.js", "Actioned — 65KB lockfile generated"],
+          ["headhunter-agent", "Clojure", "Actioned — upgraded to Clojure 1.12.0"],
+          ["pdpa-sg-clj", "Clojure", "Clean — self-audited with its own scanner"],
+          ["agent-bond, aur-audit, bsv-clj, bunker, ipso-agent, paperclip-clj", "Clojure", "Clean"],
+          ["bitcoin-wiki, original-bitcoin-awesome, lithan_assignments", "Documentation", "Clean"],
+          ["nurazhar.com", "Clojure (Babashka blog)", "Clean"],
+          ["nurazhardotcom", "Static site", "Clean"]
+        ]
+      }
+    },
+    {
+      "title": "What changed after the scan",
+      "subtitle": "Nine remediation actions, all pushed the same day",
+      "steps": [
+        {
+          "title": "Added .gitignore and rotated the exposed key",
+          "body": "president-dao got a .gitignore and its private key was rotated to a new testnet address. The old key is dead regardless of what any history still contains.",
+          "status": "done"
+        },
+        {
+          "title": "Applied every available dependency fix",
+          "body": "7 of 20 president-dao vulns and 1 of 3 lithan_smartshop vulns were fixed. The remaining 15 have no upstream patch.",
+          "status": "done"
+        },
+        {
+          "title": "Pinned the unpinned dependencies",
+          "body": "All 11 lithan-dev-sandbox deps moved to exact versions, and lagu-lagu gained a 65KB package-lock.json so npm audit can actually run.",
+          "status": "done"
+        },
+        {
+          "title": "Closed the Clojure version gap",
+          "body": "headhunter-agent moved from Clojure 1.11.1 to 1.12.0.",
+          "status": "done"
+        },
+        {
+          "title": "Turned manual scanning into automated scanning",
+          "body": "This is the change that matters most. gitleaks secret scanning now runs in CI across all 18 repositories, and a detect-secrets pre-commit hook blocks secrets before they are ever committed.",
+          "status": "done"
+        },
+        {
+          "title": "Added weekly CVE scanning for Clojure",
+          "body": "An nvd-clojure pipeline runs weekly across all 8 Clojure repositories, closing the OWASP NVD coverage gap that left Clojure projects unscanned.",
+          "status": "done"
+        },
+        {
+          "title": "Re-scanning on every push from here",
+          "body": "The three estate-wide CI controls mean the next audit is a diff against this baseline rather than another from-scratch sweep.",
+          "status": "current"
+        }
+      ]
+    },
+    {
+      "title": "The lesson worth keeping",
+      "tone": "info",
+      "callouts": [
+        {
+          "title": "Untracked is not the same as protected",
+          "body": "The key was never committed, and that was luck plus habit rather than a control. Nothing in that repository would have stopped a git add . from committing it. A .gitignore is a control; not-committing-so-far is a coincidence.",
+          "tone": "warning"
+        },
+        {
+          "title": "A scan that cannot run is not a clean result",
+          "body": "Three repositories reported no vulnerabilities, but two of those were skipped for want of a lockfile and one was skipped for want of a requirements.txt. Unpinned dependencies do not mean safe dependencies — they mean unknown.",
+          "tone": "warning"
+        },
+        {
+          "title": "Manual scanning decays",
+          "body": "The finding that mattered most was not any single vulnerability. It was that no repository had automated secret scanning, so the whole estate depended on someone choosing to run the tools. The CI and pre-commit work is what makes the next scan automatic.",
+          "tone": "info"
+        }
+      ]
+    }
+  ]
+}

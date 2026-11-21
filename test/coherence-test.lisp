@@ -184,14 +184,24 @@
     (is (find-package package-name))))
 
 (deftest no-foreign-scaffolding
-  (is-equal (sort (mapcar #'file-namestring (uiop:directory-files *project-root*))
-                   #'string<)
-            '(".gitattributes" ".gitignore" "CHANGELOG.md" "LICENSE"
-              "README.md" "SECURITY.md" "build.lisp" "run.lisp"
-              "security-tools.asd"))
-  (is-equal (length (directory (merge-pathnames "*.asd" *project-root*))) 1))
+  "The root holds exactly the deliberate files; the two source trees must
+exist as directories; and nothing from another runtime is left behind."
+  (let* ((entries (mapcar (lambda (p) (file-namestring p))
+                          (uiop:directory-files *project-root*)))
+         (kept (sort entries #'string<))
+         (expected (sort (copy-list '(".gitattributes" ".gitignore" "CHANGELOG.md"
+                                      "CNAME" "LICENSE" "README.md" "SECURITY.md"
+                                      "build.lisp" "run.lisp" "security-tools.asd"))
+                         #'string<)))
+    (is-equal kept expected)
+    (is-equal (length (directory (merge-pathnames "*.asd" *project-root*))) 1)
+    (is (uiop:directory-exists-p (merge-pathnames "site/" *project-root*)))
+    (is (uiop:directory-exists-p (merge-pathnames "docs/" *project-root*)))
+    (dolist (banned '("package.json" "package-lock.json" "wrangler.jsonc"
+                      "_headers" "_redirects" "node_modules" "public"
+                      "llms-full.txt" "index.html" "archive.html"))
+      (is (null (probe-file (merge-pathnames banned *project-root*)))))))
 
-;;; Documentation -------------------------------------------------------------
 (deftest readme-covers-every-command
   (let ((readme (file-text "README.md")))
     (dolist (command (security.registry:analyzers))

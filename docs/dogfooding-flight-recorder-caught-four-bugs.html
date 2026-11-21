@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Case Study: Implementing Deterministic Telemetry & Flight Recorders for Agentic Execution Pipelines — nurazhar.com</title><meta content="Case study on implementing deterministic telemetry and flight recorders for agentic execution pipelines: immutable DAG evidence, SHA-256-chained runs, and four failure modes caught by dogfooding before production." name="description" /><link href="https://nurazhar.com/dogfooding-flight-recorder-caught-four-bugs" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Case Study: Implementing Deterministic Telemetry &amp; Flight Recorders for Agentic Execution Pipelines — nurazhar.com" property="og:title" /><meta content="Case study on implementing deterministic telemetry and flight recorders for agentic execution pipelines: immutable DAG evidence, SHA-256-chained runs, and four failure modes caught by dogfooding before production." property="og:description" /><meta content="https://nurazhar.com/dogfooding-flight-recorder-caught-four-bugs" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Case Study: Implementing Deterministic Telemetry &amp; Flight Recorders for Agentic Execution Pipelines — nurazhar.com" name="twitter:title" /><meta content="Case study on implementing deterministic telemetry and flight recorders for agentic execution pipelines: immutable DAG evidence, SHA-256-chained runs, and four failure modes caught by dogfooding before production." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Case Study: Implementing Deterministic Telemetry & Flight Recorders for Agentic Execution Pipelines","description":"Case study on implementing deterministic telemetry and flight recorders for agentic execution pipelines: immutable DAG evidence, SHA-256-chained runs, and four failure modes caught by dogfooding before production.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/dogfooding-flight-recorder-caught-four-bugs"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Case Study: Implementing Deterministic Telemetry & Flight Recorders for Agentic Execution Pipelines</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-dogfooding">dogfooding</a><a class="post-tag" href="tag-daglog">daglog</a><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-agents">agents</a><a class="post-tag" href="tag-debugging">debugging</a></span></div></header><div class="post-content"><p>Yesterday I published a post about <strong>immutable DAG engines</strong> and shipped v0 of my flight recorder for agent runs. Tonight an agentic execution pipeline attached it for its first real run.</p>
+<p>The recorder failed before the pipeline did — four separate faults, each one caught by the recorder’s own integrity checks.</p>
+<p>This is that story — unedited, because <strong>proof-of-work</strong> only counts if you publish the failures too.</p>
+<h2 id="crash-1-the-extra-parenthesis">Crash 1: The Extra Parenthesis</h2>
+<p>First flight attempt, the host program refused to even start:</p>
+<pre><code>Unmatched delimiter: )
+daglog/core.clj:89:14
+careerbot.core -- could not be loaded</code></pre>
+<p>One extra closing paren left behind from an edit. The interesting part is not the bug — it is the blast radius. Because careerbot required the library directly through its classpath, a typo in the recorder meant <strong>the entire bot failed to boot</strong>.</p>
+<p>Tight coupling turned a cosmetic syntax slip into a total outage. That is the integration seam doing its job: loud, instant, impossible to ignore.</p>
+<h2 id="crash-2-blobs-full-of-garbage">Crash 2: Blobs Full Of Garbage</h2>
+<p>Fixed the paren, ran again. This time the tool’s own <strong>integrity verification</strong> rejected its output:</p>
+<pre><code>daglog: verification FAILED: blob mismatch
+hash c6879b53... does not match stored blob</code></pre>
+<p>Root cause was beautiful. To store payload bytes content-addressed, I wrote them like text:</p>
+<pre class="clojure"><code>;; broken — stringifies a byte array into "[B@25f38ecd"
+(spit path bytes)
+
+;; fixed — raw bytes to disk
+(java.nio.file.Files/write path bytes (make-array java.nio.file.StandardOpenOption 0))</code></pre>
+<p>Every “payload” on disk was literally the string <code>[B@25f38ecd</code> — Java’s toString for a byte array. Ten megabytes of web page became eleven characters of pointer noise.</p>
+<p>Here is the part I love: nobody tested this manually. The <strong>SHA-256 chain caught it</strong>. A flight recorder whose black-box tape silently corrupted would be worse than no recorder — and the tamper-evidence design I wrote about yesterday flagged its own corruption on first read.</p>
+<h2 id="crashes-3-and-4-contract-mismatches">Crashes 3 and 4: Contract Mismatches</h2>
+<p>Two more followed within minutes:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Crash</th>
+<th>Root cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Unmatched delimiter</td>
+<td>Extra paren from editing</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Blob mismatch</td>
+<td>Byte arrays written via a text API</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>ISeq from Integer</code></td>
+<td><code>verify</code> returns a <em>summary</em> (<code>:nodes</code> = count); <code>replay</code> consumed it as if it were the full document</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Range [0,8) out of bounds</code></td>
+<td>Span IDs derived by truncating display names like <code>:n1</code> — shorter than the slice</td>
+</tr>
+</tbody>
+</table>
+<p>Crashes three and four are the same disease wearing different symptoms: <strong>return-shape contracts</strong> nobody enforced. The fix for number four was also the principled one — derive span IDs from content hashes, never from human-readable labels.</p>
+<h2 id="why-not-just-write-unit-tests">Why Not Just Write Unit Tests?</h2>
+<p>Because every one of these lived exactly where unit tests are blind:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Seam</th>
+<th>What tests usually fake</th>
+<th>What dogfooding exercised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load path</td>
+<td>test the namespace in isolation</td>
+<td>bb script loading lib across repos via classpath</td>
+</tr>
+<tr>
+<td>Payload types</td>
+<td>pass strings everywhere</td>
+<td>real files, real bytes, real browser packets</td>
+</tr>
+<tr>
+<td>Return values</td>
+<td>assert on happy shape</td>
+<td>caller consuming the wrong-but-plausible shape</td>
+</tr>
+<tr>
+<td>ID formats</td>
+<td>nice long IDs in fixtures</td>
+<td>auto-generated <code>:n1</code>, <code>:n2</code>, <code>:n47</code></td>
+</tr>
+</tbody>
+</table>
+<p>My hypothetical test suite would have passed strings to the writer, used tidy IDs, and consumed correct return shapes — then production would have found all four bugs anyway, with worse manners.</p>
+<p><strong>Dogfooding</strong> finds what your imagination does not simulate: reality’s types, reality’s lengths, reality’s load order.</p>
+<h2 id="the-distribution-angle">The Distribution Angle</h2>
+<p>I keep a written strategy that says developer tools earn adoption through <strong>open proof-of-work</strong>, not polished demos. This morning was the cheapest possible proof session: one command, four crash receipts, four fixes, all public within an hour.</p>
+<p>A tool that survives its creator’s own first flight is worth trying. A tool whose author publishes exactly how it died and recovered is worth trusting.</p>
+<p>Takeaway: ship the tool against your own real workload before you ship the announcement — the first flight is the test suite you cannot fake.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

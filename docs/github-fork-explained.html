@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>What Is a GitHub Fork? (And Why Mine Was Broken) — nurazhar.com</title><meta content="I tried to contribute a feature to Hermes Agent and discovered my repo wasn&apos;t actually a fork. Here&apos;s what I learned about how GitHub forks work -- and why &quot;fork&quot; on GitHub doesn&apos;t mean what I thought it meant." name="description" /><link href="https://nurazhar.com/github-fork-explained" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="What Is a GitHub Fork? (And Why Mine Was Broken) — nurazhar.com" property="og:title" /><meta content="I tried to contribute a feature to Hermes Agent and discovered my repo wasn&apos;t actually a fork. Here&apos;s what I learned about how GitHub forks work -- and why &quot;fork&quot; on GitHub doesn&apos;t mean what I thought it meant." property="og:description" /><meta content="https://nurazhar.com/github-fork-explained" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="What Is a GitHub Fork? (And Why Mine Was Broken) — nurazhar.com" name="twitter:title" /><meta content="I tried to contribute a feature to Hermes Agent and discovered my repo wasn&apos;t actually a fork. Here&apos;s what I learned about how GitHub forks work -- and why &quot;fork&quot; on GitHub doesn&apos;t mean what I thought it meant." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is a GitHub Fork? (And Why Mine Was Broken)","description":"I tried to contribute a feature to Hermes Agent and discovered my repo wasn't actually a fork. Here's what I learned about how GitHub forks work -- and why \\"fork\\" on GitHub doesn't mean what I thought it meant.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/github-fork-explained"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">What Is a GitHub Fork? (And Why Mine Was Broken)</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-git">git</a><a class="post-tag" href="tag-github">github</a><a class="post-tag" href="tag-opensource">opensource</a><a class="post-tag" href="tag-fork">fork</a><a class="post-tag" href="tag-contribution">contribution</a></span></div></header><div class="post-content"><h2 id="the-confusion">The Confusion</h2>
+<p>I built a bulk session archive feature for Hermes Desktop. To contribute it back to the project, I needed to create a pull request to <code>NousResearch/hermes-agent</code>.</p>
+<p>But GitHub said: <em>“There isn’t anything to compare.”</em></p>
+<p>I had a repo called <code>nurazhardotcom/hermes-agent</code> with the code, the branch, and the commits. It should work, right?</p>
+<p>Wrong. My repo was <strong>not a fork</strong>. It was a standalone copy.</p>
+<p>I didn’t understand what a GitHub fork actually was. Here’s what I learned.</p>
+<h2 id="traditional-fork-vs-github-fork">Traditional Fork vs GitHub Fork</h2>
+<p>When I hear “fork,” I think of real divergences — projects that split and became independent. Let me show you three examples.</p>
+<h3 id="linux-distributions">Linux Distributions</h3>
+<p>Ubuntu forked Debian. They went separate ways — different package managers (apt vs dpkg directly), different release cycles, different communities. The fork created <strong>two independent projects</strong> that never merge back.</p>
+<h3 id="bitcoin">Bitcoin</h3>
+<p><strong>Critical correction:</strong> The common narrative says “BTC = Bitcoin’s whitepaper.” That’s wrong.</p>
+<ul>
+<li><strong>Satoshi’s whitepaper (2008):</strong> Peer-to-peer electronic cash. Unbounded on-chain scaling. Sub-cent fees. SPV.</li>
+<li><strong>Bitcoin v0.1 (2009):</strong> The original implementation that matched the whitepaper.</li>
+<li><strong>BTC (today):</strong> Added SegWit (2017), Taproot (2021), pushed transactions to Lightning L2. These are <strong>protocol changes that deviate from the whitepaper.</strong> Blocks are no longer “unbounded.” Fees are not sub-cent.</li>
+<li><strong>Bitcoin Cash (BCH):</strong> Forked BTC over the block size debate but kept SegWit.</li>
+<li><strong>Bitcoin SV (BSV):</strong> Forked BCH to restore the original protocol — unbounded on-chain scaling, no artificial block caps, sub-cent fees, SPV. <strong>Nearest to Satoshi’s whitepaper and v0.1 design.</strong></li>
+</ul>
+<p>Satoshi’s famous quote: <em>“The design supports a tremendous variety of possible transaction types… the system is not secure if fully anonymous, but the original Bitcoin software is.”</em> BSV follows this. BTC moved to a different vision.</p>
+<p>BSV is not a departure from Bitcoin. BSV <strong>is</strong> Bitcoin — the protocol as originally designed.</p>
+<h3 id="the-pattern">The Pattern</h3>
+<p>Every traditional fork follows this pattern:
+1. <strong>Split</strong> — copy the code, go your own way
+2. <strong>Diverge</strong> — different features, different direction
+3. <strong>Independent</strong> — no merging back, no communication</p>
+<p>That’s what I thought a GitHub fork was. And that’s why I didn’t want one. I didn’t want to be Bitcoin Cash. I wanted to contribute to Bitcoin.</p>
+<h2 id="what-a-github-fork-actually-is">What a GitHub Fork Actually Is</h2>
+<p>A GitHub fork is the <strong>opposite</strong> of a divergence. It’s a <strong>link that points back to the original</strong>.</p>
+<p>A GitHub fork is like a <strong>branch that lives in your own namespace</strong>. You can push to it freely, but the original project can still see it and accept changes from it.</p>
+<p>The key difference: <strong>GitHub knows the two repos are connected</strong>.</p>
+<h2 id="what-i-actually-did">What I Actually Did</h2>
+<p>I created a <strong>standalone repo</strong> and pushed code to it. From the outside, it looked the same. But GitHub saw this:</p>
+<p>GitHub had no idea these two repos were related. Same commits, same code — but no link. When I tried to open a PR from my repo to upstream, GitHub said:</p>
+<blockquote>
+<p><em>“There isn’t anything to compare. We couldn’t figure out how to compare these references.”</em></p>
+</blockquote>
+<p>Because GitHub’s PR system works by comparing branches <strong>across linked repos</strong>. No link = no comparison = no PR.</p>
+<h2 id="the-three-ways-this-can-go">The Three Ways This Can Go</h2>
+<h3 id="option-1-delete-re-fork-cleanest">Option 1: Delete &amp; Re-Fork (Cleanest)</h3>
+<p>Delete <code>nurazhardotcom/hermes-agent</code>. Then use GitHub’s “Fork” button on <code>NousResearch/hermes-agent</code> to create a proper linked fork with the same name. Push your feature branch. Open the PR.</p>
+<p><strong>Pros:</strong> Clean. Same repo name. PR works natively.
+<strong>Cons:</strong> Lose the existing repo (stars, watchers, any history — though you have none on this one).</p>
+<h3 id="option-2-rename-re-fork-safely">Option 2: Rename &amp; Re-Fork (Safely)</h3>
+<p>Rename your current repo to <code>nurazhardotcom/hermes-agent-backup</code>. Fork <code>NousResearch/hermes-agent</code> into the now-free <code>nurazhardotcom/hermes-agent</code> name. Push your branch. Open the PR.</p>
+<p><strong>Pros:</strong> Keep your old repo around.
+<strong>Cons:</strong> Two repos to manage.</p>
+<h3 id="option-3-keep-as-is-no-upstream">Option 3: Keep As-Is (No Upstream)</h3>
+<p>Leave everything where it is. Your feature lives in your repo only.</p>
+<p><strong>Pros:</strong> Nothing to fix.
+<strong>Cons:</strong> You can’t contribute to upstream. No PR possible.</p>
+<h2 id="the-difference-in-one-table">The Difference in One Table</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Traditional Fork (Ubuntu, BCH)</th>
+<th>GitHub Fork</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>| <strong>Mechanism</strong> | Copy code, diverge permanently | GitHub “Fork” button creates linked copy |
+| <strong>Relationship</strong> | Becomes independent immediately | Stays connected to parent (“forked from…”) |
+| <strong>Direction</strong> | One-way departure | Two-way: pull from upstream, PR back |
+| <strong>Merging back</strong> | Never re-merges | Designed for PRs back to original |
+| <strong>Communication</strong> | Ceases after fork | “Fetch upstream” keeps you synced |</p>
+<p>*<strong>*Network effect</strong>**</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Traditional Fork (Ubuntu, BCH)</th>
+<th>GitHub Fork</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>| <strong>Network effect</strong> | Fragmented — N isolated projects | Consolidated — contributors cluster on one upstream |
+| <strong>Goal</strong> | Become your own project | Contribute to the original |
+| <strong>Real examples</strong> | Ubuntu, BCH, BSV, CentOS — all diverged permanently | Your fork of NousResearch/hermes-agent |
+| <strong>Bitcoin analogy</strong> | BTC added SegWit/Taproot (drifted from whitepaper). BSV restored the original protocol. Neither merges back. | You fork, you contribute back via PR. The whole point is re-merging. |
+| <strong>Metaphor</strong> | Bitcoin Cash leaving Bitcoin — permanent departure | A branch on a different remote — designed to merge back |</p>
+<p>A GitHub fork is really a <strong>branch that lives in your own namespace</strong>. Not a departure.</p>
+<h2 id="what-fetch-upstream-means">What “Fetch Upstream” Means</h2>
+<p>On a proper GitHub fork, GitHub shows a “Fetch upstream” button:</p>
+<p>This syncs the latest changes from the original project into your fork. Your fork stays up-to-date with upstream while you work on your feature branch. <strong>This is why a GitHub fork is “contribute” not “diverge.”</strong></p>
+<h2 id="what-ill-do">What I’ll Do</h2>
+<p>Option 1. Delete the standalone. Create a proper fork. Push the feature branch. Open the PR.</p>
+<p>The bulk archive feature is 3 files, 106 lines, tests included. It’s a contribution worth making properly.</p>
+<hr />
+<p><em>Next post: the actual PR workflow — creating the issue, implementing the feature, and getting it merged.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

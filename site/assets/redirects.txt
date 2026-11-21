@@ -1,0 +1,63 @@
+# Canonical host is the apex (https://nurazhar.com). No www record exists,
+# so no host-consolidation rule is needed. NOTE (2026-09-18): a previous
+# "/* https://nurazhar.com/:splat 301!" line was removed — invalid splat
+# syntax and a self-redirect no-op. Do NOT re-add a catch-all.
+#
+# URL form is extensionless everywhere: Pages serves foo.html at /foo and
+# 308-redirects /foo.html → /foo natively. Redirect TARGETS below are
+# therefore extensionless (a .html target would add a second hop); both
+# source variants are kept so legacy links resolve in one hop regardless
+# of which form Google/visitors request.
+/evergreen-job-ad-detector.html  /mcf-evergreen-job-ad-detector  301
+/evergreen-job-ad-detector  /mcf-evergreen-job-ad-detector  301
+# Unpublished posts: source removed, but Pages serves ever-deployed files,
+# so the edge must 301 them explicitly.
+/toilet-entropy-reset  /archive  301
+/toilet-entropy-reset.html  /archive  301
+/toilet-entropy-loop.svg  /archive  301
+/toilet-deviation-flow.svg  /archive  301
+# GovTech-dead 2026-09-19: anchor thesis void, off nurazhar.com.
+/sovereign-architecture-regional-mobility-2026-2030  /archive  301
+# Tracker-retired 2026-10-21: study log back to a local tool, off the site.
+/upskilling  /hire  301
+/upskilling/  /hire  301
+/sovereign-architecture-regional-mobility-2026-2030.html  /archive  301
+# Internal index files must never render as public pages (see discover-posts
+# excluded set); redirect stale copies from ever-deployed bundles.
+/INDEX.html  /archive  301
+/INDEX  /archive  301
+/TOPICS.html  /archive  301
+/TOPICS  /archive  301
+# Unpublished draft (Published: false) lingering in old bundles.
+/accidental-leak-air-gapped-pipeline  /archive  301
+/accidental-leak-air-gapped-pipeline.html  /archive  301
+# Neutrality renames 2026-09-17: slugs scrubbed of political framing.
+/cyberark-day1-operations-patching-maintenance-realpolitik  /cyberark-day1-day2-patching-maintenance  301
+/cyberark-day1-operations-patching-maintenance-realpolitik.html  /cyberark-day1-day2-patching-maintenance  301
+/x11-60hz-vsync-politics  /x11-60hz-vsync-standoff  301
+/x11-60hz-vsync-politics.html  /x11-60hz-vsync-standoff  301
+# GSC 404 repair 2026-09-24: intentionally deleted slugs (Jul deletions
+# 907c2ad / 637308f / 4fe61fa) + /kanban ghost slug — all to /archive per
+# operator decision. Both variants each (Pages 308 handles live .html, but
+# _redirects wins for missing files so legacy links resolve in one hop).
+/why-we-built-our-own-hermes-desktop-in-clojure  /archive  301
+/why-we-built-our-own-hermes-desktop-in-clojure.html  /archive  301
+/connecting-opencode-to-hermes  /archive  301
+/connecting-opencode-to-hermes.html  /archive  301
+/ai-audit-github-disaster  /archive  301
+/ai-audit-github-disaster.html  /archive  301
+/ai-audit-github-disaster.md  /archive  301
+/license-and-derivation-divergence-electrumsv-vs-yours-wallet  /archive  301
+/license-and-derivation-divergence-electrumsv-vs-yours-wallet.html  /archive  301
+/kanban  /archive  301
+/kanban.html  /archive  301
+# GSC 404 repair 2026-09-24: .md source URLs for LIVE posts never deploy
+# (source filenames, not public paths) — redirect to their canonicals.
+/local-gitlab-runner-unlimited-ci.md  /local-gitlab-runner-unlimited-ci  301
+/making-d2-diagrams-mobile-friendly-framework.md  /making-d2-diagrams-mobile-friendly-framework  301
+/applying-agile-scrum-to-headhunter-agent.md  /applying-agile-scrum-to-headhunter-agent  301
+
+# Vendor-name rename 2026-09-24: idira-audit-clj -> pam-audit-clj
+# (Idira collides with Palo Alto/CyberArk product naming.)
+/idira-audit-pam-cli  /pam-audit-cli  301
+/idira-audit-pam-cli.html  /pam-audit-cli  301

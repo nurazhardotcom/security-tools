@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1164 124" width="1164" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(59.78,62)"><rect x="-51.78" y="-24" width="103.57" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Workload</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(261.6,62)"><rect x="-110.03" y="-43.5" width="220.06" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU
+wins</tspan><tspan x="0" y="5.6">OS kernel, browser
+layout</tspan><tspan x="0" y="26.6">branch-heavy code
+p…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(528.07,62)"><rect x="-116.44" y="-43.5" width="232.88" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">GPU
+wins</tspan><tspan x="0" y="5.6">real-time
+rendering</tspan><tspan x="0" y="26.6">FP32/FP16 matrix
+multiply…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(797.65,62)"><rect x="-113.14" y="-43.5" width="226.27" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">NPU
+wins</tspan><tspan x="0" y="5.6">LLM inference
+(INT4/INT8)</tspan><tspan x="0" y="26.6">Stable Diffusion
+UN…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1053.02,62)"><rect x="-102.24" y="-54" width="204.48" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Hybrid
+pipelines</tspan><tspan x="0" y="-4.9">Media Engine decode
+→</tspan><tspan x="0" y="16.1">NPU upscale →
+GPU</tspan><tspan x="0" y="37.1">compo…</tspan></text></g></g>
+</svg>

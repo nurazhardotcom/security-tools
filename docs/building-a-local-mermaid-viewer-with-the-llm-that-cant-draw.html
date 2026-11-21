@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Building a Local Mermaid Viewer With the LLM That Can't Draw — nurazhar.com</title><meta content="Yesterday I wrote about why LLMs repeatedly fail at Mermaid syntax. Today I used one to build a zero-dependency, offline-first Mermaid viewer — and it broke the diagram three times before getting it right." name="description" /><link href="https://nurazhar.com/building-a-local-mermaid-viewer-with-the-llm-that-cant-draw" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Building a Local Mermaid Viewer With the LLM That Can&apos;t Draw — nurazhar.com" property="og:title" /><meta content="Yesterday I wrote about why LLMs repeatedly fail at Mermaid syntax. Today I used one to build a zero-dependency, offline-first Mermaid viewer — and it broke the diagram three times before getting it right." property="og:description" /><meta content="https://nurazhar.com/building-a-local-mermaid-viewer-with-the-llm-that-cant-draw" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Building a Local Mermaid Viewer With the LLM That Can&apos;t Draw — nurazhar.com" name="twitter:title" /><meta content="Yesterday I wrote about why LLMs repeatedly fail at Mermaid syntax. Today I used one to build a zero-dependency, offline-first Mermaid viewer — and it broke the diagram three times before getting it right." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Building a Local Mermaid Viewer With the LLM That Can't Draw","description":"Yesterday I wrote about why LLMs repeatedly fail at Mermaid syntax. Today I used one to build a zero-dependency, offline-first Mermaid viewer — and it broke the diagram three times before getting it right.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/building-a-local-mermaid-viewer-with-the-llm-that-cant-draw"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Building a Local Mermaid Viewer With the LLM That Can't Draw</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-ai">ai</a><a class="post-tag" href="tag-tooling">tooling</a><a class="post-tag" href="tag-mermaid">mermaid</a><a class="post-tag" href="tag-privacy">privacy</a><a class="post-tag" href="tag-developer-experience">developer-experience</a><a class="post-tag" href="tag-agentic-ide">agentic-ide</a></span></div></header><div class="post-content"><p>Yesterday, I published <a href="https://nurazhar.com/why-llms-fail-at-mermaid-diagrams">The Mermaid Loop: Why LLMs Repeatedly Fail at Diagram Syntax</a>. In that post I dissected <em>why</em> LLMs consistently generate broken Mermaid syntax — the unquoted punctuation trap, tokenization drift, and the lack of an inline compiler feedback loop.</p>
+<p>Today, I used one of those LLMs to build the fix.</p>
+<hr />
+<h2 id="the-problem-viewing-mermaid-diagrams-without-getting-tracked">The Problem: Viewing Mermaid Diagrams Without Getting Tracked</h2>
+<p>Every time I need to validate a Mermaid diagram, the default workflow is:</p>
+<ol>
+<li>Copy the code block from my editor.</li>
+<li>Open <a href="https://mermaid.live">mermaid.live</a> or <a href="https://mermaid-drawing.com">mermaid-drawing.com</a>.</li>
+<li>Paste the diagram — which can contain system architecture, pipeline names, team structures, and vendor mappings.</li>
+<li>Squint at the rendered output.</li>
+<li>Close the tab and hope no telemetry captured a confidential diagram.</li>
+</ol>
+<p>This is an unacceptable trade-off. Pasting sensitive operational diagrams into third-party hosted JavaScript applications with unknown data retention policies makes every paste a potential leak.</p>
+<p>The solution should be obvious: <strong>run Mermaid.js locally</strong>.</p>
+<hr />
+<h2 id="the-build-one-html-file-zero-dependencies">The Build: One HTML File, Zero Dependencies</h2>
+<p>The spec was simple:</p>
+<ul>
+<li><strong>Single HTML file</strong> — no npm, no build step, no server.</li>
+<li><strong>Runs from <code>file://</code></strong> — double-click to open, works in any browser.</li>
+<li><strong>Full zoom and pan</strong> — mouse-wheel zoom toward cursor, click-drag pan, fit-to-view button.</li>
+<li><strong>Auto-strip markdown fences</strong> — paste Mermaid blocks directly; the viewer strips the fence markers before rendering.</li>
+<li><strong>Auto-save to localStorage</strong> — your diagram persists across browser sessions.</li>
+<li><strong>SVG and PNG export</strong> — download the rendered diagram without touching any external service.</li>
+<li><strong>Dark theme</strong> — because obviously.</li>
+</ul>
+<p>The entire viewer is <strong>under 400 lines</strong> of HTML, CSS, and vanilla JavaScript.</p>
+<hr />
+<h2 id="the-irony-the-llm-broke-its-own-diagram-again">The Irony: The LLM Broke Its Own Diagram (Again)</h2>
+<p>Here is the part that directly continues yesterday’s post.</p>
+<p>I asked the agentic IDE (Antigravity, running on Claude) to build the viewer and embed my career-ops pipeline diagram as a sample. The diagram contains subgraphs with parentheses, ampersands, and dollar signs:</p>
+<pre class="text"><code>subgraph Jack ["Jack (jackandjill.ai) - High-Ground Strategist"]
+    J_Narrative["Narrative Positioning &amp; Calibrations (Janitor, BSV, Air-Gapped high-security)"]
+end</code></pre>
+<p>The LLM generated the viewer — and the diagram inside it was broken. Three times.</p>
+<h3 id="failure-1-template-literal-entity-mangling">Failure 1: Template Literal Entity Mangling</h3>
+<p>The first version embedded the sample diagram inside a JavaScript template literal (backtick string). The <code>&amp;</code> characters were silently converted to <code>&amp;amp;</code> by the HTML parser before the JavaScript engine saw them. Mermaid received <code>&amp;amp;</code> as literal text and choked.</p>
+<p><strong>Root cause:</strong> HTML entity parsing happens before JavaScript execution. The <code>&amp;</code> in a <code>&lt;script&gt;</code> block’s template literal is parsed by the HTML tokenizer first.</p>
+<h3 id="failure-2-module-script-scope-isolation">Failure 2: Module Script Scope Isolation</h3>
+<p>The second version used <code>&lt;script type="module"&gt;</code> to load mermaid dynamically. The button handlers were defined inside the module scope but referenced via inline <code>onclick=""</code> attributes in the HTML — which execute in global scope. Every button was dead on arrival.</p>
+<p><strong>Root cause:</strong> ES modules create their own scope. Inline <code>onclick</code> handlers cannot reach module-scoped functions.</p>
+<h3 id="failure-3-race-condition-on-dynamic-load">Failure 3: Race Condition on Dynamic Load</h3>
+<p>Still in version 2, the mermaid library was loaded via a dynamically created <code>&lt;script&gt;</code> element with an <code>onload</code> callback that called <code>initApp()</code>. But the rendering function was invoked before <code>mermaid.initialize()</code> had completed its internal async setup.</p>
+<p><strong>Root cause:</strong> <code>mermaid.initialize()</code> is synchronous, but the library’s internal parser setup has deferred initialization that resolves on the next microtask tick.</p>
+<h3 id="the-working-version-v3">The Working Version (v3)</h3>
+<p>The fix required reverting to fundamentals:</p>
+<ol>
+<li><strong>Load mermaid as a plain <code>&lt;script src="..."&gt;</code> tag</strong> — synchronous, blocking, no race.</li>
+<li><strong>Wrap all JS in an IIFE</strong> — no module scope, no global pollution.</li>
+<li><strong>Wire all buttons with <code>addEventListener()</code></strong> — no inline handlers.</li>
+<li><strong>Build the sample diagram with <code>[].join('\n')</code></strong> — no template literals, no entity mangling.</li>
+<li><strong>Auto-strip markdown fences</strong> — the viewer removes fence markers before handing code to the parser.</li>
+</ol>
+<hr />
+<h2 id="the-meta-lesson">The Meta-Lesson</h2>
+<p>Yesterday’s post argued that LLMs fail at Mermaid because they lack an inline compiler feedback loop. Today’s build session proved it empirically:</p>
+<ul>
+<li><strong>Iteration 1:</strong> Broken by HTML entity rules the LLM didn’t model.</li>
+<li><strong>Iteration 2:</strong> Broken by JavaScript module scoping rules the LLM didn’t verify.</li>
+<li><strong>Iteration 3:</strong> Broken by async initialization timing the LLM didn’t test.</li>
+</ul>
+<p>Each fix only happened because <em>I</em> ran the code, observed the failure, and fed the error back. The LLM never once said “wait, let me check if this actually works.” It confidently generated three broken versions in a row — each broken for a different reason.</p>
+<p>This is the current state of agentic coding: <strong>the human is the compiler</strong>. Until AI IDEs integrate local runtime verification for structured outputs (Mermaid, SVG, CSS animations), the human developer remains the essential feedback loop.</p>
+<hr />
+<h2 id="how-to-use-it">How to Use It</h2>
+<p>The viewer is a single HTML file. Save it anywhere and open it in your browser:</p>
+<pre class="bash"><code># Open directly
+xdg-open ~/mermaid_viewer.html
+
+# Or on macOS
+open ~/mermaid_viewer.html</code></pre>
+<h3 id="controls">Controls</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Action</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zoom in/out</strong></td>
+<td>Mouse scroll wheel (zooms toward cursor)</td>
+</tr>
+<tr>
+<td><strong>Pan</strong></td>
+<td>Click and drag</td>
+</tr>
+<tr>
+<td><strong>Fit to view</strong></td>
+<td>Click ↗ toolbar button, or press <code>F</code></td>
+</tr>
+<tr>
+<td><strong>Reset to 100%</strong></td>
+<td>Click □ toolbar button, or press <code>0</code></td>
+</tr>
+<tr>
+<td><strong>Zoom +/-</strong></td>
+<td>Toolbar buttons, or <code>+</code> / <code>-</code> keys</td>
+</tr>
+</tbody>
+</table>
+<p>Paste any Mermaid code — with or without fence markers — and it renders instantly. Your code stays in <code>localStorage</code>, never leaves your machine.</p>
+<hr />
+<h2 id="the-privacy-argument">The Privacy Argument</h2>
+<p>If you work with sensitive system architectures, client names, internal project codenames, or staffing pipeline data, <strong>you should not be pasting diagrams into hosted web applications</strong>. </p>
+<p>A local single-file viewer eliminates the attack surface entirely:
+- No network requests to third-party servers (mermaid.js is loaded from CDN once, can be saved locally for full offline use).
+- No telemetry, no cookies, no analytics.
+- Your diagram data never leaves your filesystem.</p>
+<p>For teams handling government projects, financial systems, or classified infrastructure — this is not optional, it is a compliance requirement.</p>
+<hr />
+<p><em>The viewer source is available in the blog post’s companion files. The LLM that built it still can’t draw a diagram without human intervention — but at least now we have a place to fix them locally.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

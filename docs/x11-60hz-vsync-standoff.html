@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Why Your Display Is Stuck at 60Hz: The X11/VSync/Wayland Standoff — nurazhar.com</title><meta content="X11 locks every app to 60Hz. Wayland fixes it but NVIDIA fought it for a decade. Here&apos;s the technical architecture and the vendor dynamics behind your laggy desktop." name="description" /><link href="https://nurazhar.com/x11-60hz-vsync-standoff" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Why Your Display Is Stuck at 60Hz: The X11/VSync/Wayland Standoff — nurazhar.com" property="og:title" /><meta content="X11 locks every app to 60Hz. Wayland fixes it but NVIDIA fought it for a decade. Here&apos;s the technical architecture and the vendor dynamics behind your laggy desktop." property="og:description" /><meta content="https://nurazhar.com/x11-60hz-vsync-standoff" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Why Your Display Is Stuck at 60Hz: The X11/VSync/Wayland Standoff — nurazhar.com" name="twitter:title" /><meta content="X11 locks every app to 60Hz. Wayland fixes it but NVIDIA fought it for a decade. Here&apos;s the technical architecture and the vendor dynamics behind your laggy desktop." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why Your Display Is Stuck at 60Hz: The X11/VSync/Wayland Standoff","description":"X11 locks every app to 60Hz. Wayland fixes it but NVIDIA fought it for a decade. Here's the technical architecture and the vendor dynamics behind your laggy desktop.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/x11-60hz-vsync-standoff"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Why Your Display Is Stuck at 60Hz: The X11/VSync/Wayland Standoff</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-x11">x11</a><a class="post-tag" href="tag-wayland">wayland</a><a class="post-tag" href="tag-vsync">vsync</a><a class="post-tag" href="tag-display">display</a><a class="post-tag" href="tag-ecosystem">ecosystem</a><a class="post-tag" href="tag-open-source">open-source</a><a class="post-tag" href="tag-nvidia">nvidia</a><a class="post-tag" href="tag-electron">electron</a></span></div></header><div class="post-content"><p>I installed Freebuff Desktop. It’s an Electron app. On my AMD laptop running X11, the UI was visibly laggy — not because the GPU was slow, but because X11’s compositing model forces every frame through a 60Hz bottleneck.</p>
+<p>I thought it was a driver issue. It wasn’t. It was <strong>architectural</strong>. And the reason it hasn’t been fixed in 30 years is organizational.</p>
+<hr />
+<h2 id="the-technical-problem-x11s-vsync-lock">The Technical Problem: X11’s VSync Lock</h2>
+<p>X11 (X Window System) was designed in 1984 for <strong> terminals</strong>. Every window operation goes through a central X server process.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 195 103" width="195" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(97.14,51.5)"><rect x="-89.14" y="-43.5" width="178.29" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Electron App</tspan><tspan x="0" y="5.6">(Freebuff, VS Code,</tspan><tspan x="0" y="26.6">Discord)</tspan></text></g></g> </svg></figure>
+<p>The compositor (KWin on KDE, Mutter on GNOME) does this:</p>
+<ol>
+<li>Collects all dirty regions from all windows</li>
+<li>Redraws only the changed parts</li>
+<li><strong>Waits for the next vsync signal</strong> before showing the result</li>
+<li>Scans out the final framebuffer to the display</li>
+</ol>
+<p>The vsync wait is the bottleneck. Every frame must wait for the next 16.67ms tick. If your app renders a frame in 2ms, it still waits 14.67ms before you see it.</p>
+<h3 id="the-frame-budget-math">The Frame Budget Math</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VSync interval (60Hz)</td>
+<td>16.67ms</td>
+</tr>
+<tr>
+<td>X11 compositing overhead</td>
+<td>2-4ms</td>
+</tr>
+<tr>
+<td>Electron GPU process overhead</td>
+<td>2-4ms</td>
+</tr>
+<tr>
+<td><strong>Actual rendering budget</strong></td>
+<td><strong>8.67-12.67ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>If your app needs more than ~10ms to render a frame, it <strong>skips the vsync</strong> and waits for the next one — 33.34ms total. That’s 30 FPS. You see it as stutter.</p>
+<h3 id="triple-buffering-the-band-aid">Triple Buffering: The Band-Aid</h3>
+<p>Triple buffering lets the app render ahead while the compositor waits for vsync. It reduces missed frames but <strong>adds latency</strong> — you’re seeing a frame that’s 1-2 vsync periods old. The choice is:</p>
+<ul>
+<li><strong>Double buffer</strong>: Lower latency, more dropped frames</li>
+<li><strong>Triple buffer</strong>: Higher latency, fewer dropped frames</li>
+</ul>
+<p>Neither solves the fundamental problem: X11’s compositing model adds overhead per frame that no app can avoid.</p>
+<hr />
+<h2 id="why-wayland-fixes-this">Why Wayland Fixes This</h2>
+<p>Wayland (2008-present) merges the compositor and display server into one process. No central X server.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 160 64" width="160" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(79.79,32)"><rect x="-71.79" y="-24" width="143.58" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Wayland Client</text></g></g> </svg></figure>
+<p>Key differences:</p>
+<ul>
+<li><strong>No X server</strong> — apps talk directly to the compositor</li>
+<li><strong>No damage tracking overhead</strong> — compositor knows exactly what changed</li>
+<li><strong>Direct scanout</strong> — app’s buffer can go straight to display if it’s the only window</li>
+<li><strong>No vsync lock</strong> — compositor can present at any time, not just on vsync ticks</li>
+</ul>
+<p>On Wayland, Electron apps can achieve:
+- Sub-1ms compositing latency (vs 2-4ms on X11)
+- Uncapped frame rates (if display supports it)
+- True zero-copy buffer passing (vs X11’s copy-then-composite)</p>
+<hr />
+<h2 id="why-this-took-15-years">Why This Took 15+ Years</h2>
+<h3 id="the-corporate-camp-nvidia">The Corporate Camp: NVIDIA</h3>
+<p>NVIDIA had <strong>zero incentive</strong> to support Wayland:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>NVIDIA’s Interest</th>
+<th>Wayland’s Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proprietary driver market</td>
+<td>Open-source drivers needed</td>
+</tr>
+<tr>
+<td>CUDA workloads</td>
+<td>Irrelevant to display</td>
+</tr>
+<tr>
+<td>Windows dominance</td>
+<td>Linux is &lt;2% of GPU revenue</td>
+</tr>
+<tr>
+<td>EGLStreams (their API)</td>
+<td>GBM (open standard) won</td>
+</tr>
+</tbody>
+</table>
+<p>NVIDIA’s CEO called Linux users “troublemakers” in 2012. Their stance was: <strong>we sell GPUs for AI, not for your desktop.</strong></p>
+<p>For years, NVIDIA’s proprietary driver had <strong>no Wayland support</strong> or broken support. If you had an NVIDIA GPU, you were stuck on X11. Period.</p>
+<h3 id="the-community-camp-amd-intel-open-source">The Community Camp: AMD + Intel + Open Source</h3>
+<p>AMD and Intel embraced Wayland early because:</p>
+<ul>
+<li>Their drivers are open-source (AMDGPU, i915)</li>
+<li>Wayland compositors can use their hardware directly</li>
+<li>No proprietary driver overhead</li>
+<li>Better power management (frame scheduling)</li>
+</ul>
+<p>The Linux desktop community (GNOME, KDE, Fedora, Ubuntu) pushed Wayland because:</p>
+<ul>
+<li>X11’s security model is broken (any app can read any pixel)</li>
+<li>X11’s architecture is unmaintainable (40-year-old codebase)</li>
+<li>Wayland enables modern features (HDR, VRR, proper fractional scaling)</li>
+</ul>
+<h3 id="the-stalemate">The Stalemate</h3>
+<p>For <strong>15 years</strong> (2008-2023), the situation was:</p>
+<ul>
+<li><strong>NVIDIA</strong>: “We’ll get to Wayland eventually” (they didn’t)</li>
+<li><strong>Community</strong>: “NVIDIA users are stuck on X11” (they were)</li>
+<li><strong>Users</strong>: “Just make my desktop work” (they couldn’t)</li>
+</ul>
+<p>NVIDIA finally added GBM support in driver 495 (late 2021) and proper Wayland support in 535 (2023). But by then, the damage was done — a generation of Linux users learned “Wayland doesn’t work” because NVIDIA broke it.</p>
+<h3 id="the-electron-problem">The Electron Problem</h3>
+<p>Electron (Chromium) had its own Wayland saga:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Year</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020</td>
+<td>Chromium adds Ozone/Wayland flag</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>Electron 22+ ships with Wayland support</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>Most Electron apps default to X11</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Electron 28+ fixes GPU crashes on AMD Wayland</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Still many X11-only Electron apps in the wild</td>
+</tr>
+</tbody>
+</table>
+<p>The problem: <strong>app developers target X11 because that’s where users are</strong>. Users stay on X11 because NVIDIA is broken. NVIDIA stays broken because… they don’t care about Linux desktop.</p>
+<p>It’s a circular dependency with no escape.</p>
+<hr />
+<h2 id="the-real-impact-frame-pacing">The Real Impact: Frame Pacing</h2>
+<p>The 60Hz cap isn’t just about FPS. It’s about <strong>frame pacing</strong> — the consistency of frame delivery.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 506 82" width="506" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(117.58,41)"><rect x="-109.58" y="-33" width="219.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">16ms, 16ms, 16ms, 16ms</tspan><tspan x="0" y="16.1">→ Smooth 60 FPS</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(382.3,41)"><rect x="-115.13" y="-33" width="230.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">16ms, 33ms, 16ms, 49ms</tspan><tspan x="0" y="16.1">→ Stuttery, perceived as lag</tspan></text></g></g> </svg></figure>
+<p>When your app misses a vsync, you get:
+- <strong>1 frame drop</strong>: 33ms (visible stutter)
+- <strong>2 frame drops</strong>: 50ms (very noticeable)
+- <strong>Jitter</strong>: Inconsistent frame times cause perception of lag even at “60 FPS”</p>
+<p>X11’s compositing model <strong>increases jitter</strong> because:
+1. Every frame goes through the X server (extra hop)
+2. Damage tracking is coarse (redraws more than necessary)
+3. VSync is mandatory (can’t present early)</p>
+<p>Wayland reduces jitter by:
+1. Direct buffer passing (no X server hop)
+2. Precise damage regions (minimal redraws)
+3. Optional vsync (compositor decides timing)</p>
+<hr />
+<h2 id="the-current-state-2026">The Current State (2026)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>X11 Status</th>
+<th>Wayland Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMD/Intel GPU</td>
+<td>Works, 60Hz cap</td>
+<td>Works, uncapped</td>
+</tr>
+<tr>
+<td>NVIDIA GPU</td>
+<td>Works, 60Hz cap</td>
+<td>Works (driver 535+)</td>
+</tr>
+<tr>
+<td>Electron apps</td>
+<td>Default, laggy</td>
+<td>Optional, faster</td>
+</tr>
+<tr>
+<td>KDE/GNOME</td>
+<td>Stable</td>
+<td>Default on most distros</td>
+</tr>
+<tr>
+<td>Fractional scaling</td>
+<td>Blurry</td>
+<td>Sharp</td>
+</tr>
+<tr>
+<td>HDR/VRR</td>
+<td>Not supported</td>
+<td>Experimental</td>
+</tr>
+</tbody>
+</table>
+<p>The war is mostly over. Wayland won. But the legacy remains:
+- NVIDIA users who never switched
+- Electron apps that still default to X11
+- Users who learned “Wayland is broken” and never looked back</p>
+<hr />
+<h2 id="the-takeaway">The Takeaway</h2>
+<p>Your 60Hz cap isn’t a driver bug. It’s <strong>X11’s architecture</strong> — a 40-year-old design that forces every app through a centralized compositing pipeline with mandatory vsync waits.</p>
+<p>The fix exists (Wayland). Vendor priorities (NVIDIA’s disinterest, Electron’s X11 default, users’ inertia) kept it from adoption for 15 years.</p>
+<p>If your desktop feels laggy at 60 FPS, the problem isn’t your GPU. It’s the display server.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

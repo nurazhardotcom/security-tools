@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Why We Can't Have Nice Things: The X11/Wayland War as a Case Study in Human Coordination Failure — nurazhar.com</title><meta content="It&apos;s 2026. We have AI agents that can debug code in minutes. Yet X11 and Wayland still can&apos;t coexist peacefully. Here&apos;s why the problem isn&apos;t technical — it&apos;s human, and it follows patterns from entropy to attention economics." name="description" /><link href="https://nurazhar.com/why-cant-they-just-work-together" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Why We Can&apos;t Have Nice Things: The X11/Wayland War as a Case Study in Human Coordination Failure — nurazhar.com" property="og:title" /><meta content="It&apos;s 2026. We have AI agents that can debug code in minutes. Yet X11 and Wayland still can&apos;t coexist peacefully. Here&apos;s why the problem isn&apos;t technical — it&apos;s human, and it follows patterns from entropy to attention economics." property="og:description" /><meta content="https://nurazhar.com/why-cant-they-just-work-together" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Why We Can&apos;t Have Nice Things: The X11/Wayland War as a Case Study in Human Coordination Failure — nurazhar.com" name="twitter:title" /><meta content="It&apos;s 2026. We have AI agents that can debug code in minutes. Yet X11 and Wayland still can&apos;t coexist peacefully. Here&apos;s why the problem isn&apos;t technical — it&apos;s human, and it follows patterns from entropy to attention economics." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why We Can't Have Nice Things: The X11/Wayland War as a Case Study in Human Coordination Failure","description":"It's 2026. We have AI agents that can debug code in minutes. Yet X11 and Wayland still can't coexist peacefully. Here's why the problem isn't technical — it's human, and it follows patterns from entropy to attention economics.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/why-cant-they-just-work-together"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Why We Can't Have Nice Things: The X11/Wayland War as a Case Study in Human Coordination Failure</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-psychology">psychology</a><a class="post-tag" href="tag-coordination">coordination</a><a class="post-tag" href="tag-open-source">open-source</a><a class="post-tag" href="tag-x11">x11</a><a class="post-tag" href="tag-wayland">wayland</a><a class="post-tag" href="tag-nvidia">nvidia</a><a class="post-tag" href="tag-systems-thinking">systems-thinking</a><a class="post-tag" href="tag-learning">learning</a></span></div></header><div class="post-content"><p>I spent three hours debugging a Freebuff Desktop crash on my AMD laptop. The fix was switching from Wayland to X11. Then I discovered X11 locks every app to 60Hz. The real question wasn’t technical — it was: <strong>why is this still a problem in 2026?</strong></p>
+<p>We have tools that can write code, debug crashes, and explain complex systems. Yet the display server war has been raging for 15+ years. The answer isn’t about code. It’s about human coordination, and it follows predictable patterns.</p>
+<hr />
+<h2 id="the-abstraction-trap">The Abstraction Trap</h2>
+<p>Every layer of abstraction solves one problem and creates another.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 449 103" width="449" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(90.91,51.5)"><rect x="-82.91" y="-33" width="165.82" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">AMD Vega 7 GPU</tspan><tspan x="0" y="16.1">Direct rendering</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(326.95,51.5)"><rect x="-113.13" y="-43.5" width="226.26" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Each arrow = potential fai…</tspan><tspan x="0" y="5.6">Each layer = someone</tspan><tspan x="0" y="26.6">else’s decision</tspan></text></g></g> </svg></figure>
+<p>X11 is an abstraction over hardware. Wayland is an abstraction over X11. Electron is an abstraction over Wayland. Each layer adds:
+- <strong>Latency</strong> (processing time)
+- <strong>Complexity</strong> (more code to maintain)
+- <strong>Opinion</strong> (someone’s design choice becomes your constraint)</p>
+<p>The “why can’t they just work together” question assumes abstraction layers are neutral. They’re not. Each one embeds <strong>governance choices</strong> about who controls what.</p>
+<h3 id="the-x11-example">The X11 Example</h3>
+<p>X11’s design (1984) made sense for its context:
+- <strong>Terminals</strong> were dumb — all rendering happened server-side
+- <strong>Network transparency</strong> was the killer feature — run an app on a remote server, display it locally
+- <strong>Multiple vendors</strong> (Sun, HP, DEC) needed a common protocol</p>
+<p>The problem: X11’s abstraction assumed <strong>network transparency</strong> was more important than <strong>local performance</strong>. In 2026, almost nobody runs X11 apps over a network. But the abstraction layer persists because:</p>
+<ol>
+<li><strong>Millions of lines of code</strong> depend on it</li>
+<li><strong>Entire toolkits</strong> (Qt, GTK) were built around its model</li>
+<li><strong>Users learned</strong> “this is how Linux desktops work”</li>
+</ol>
+<p>The abstraction became the reality. Breaking it means breaking everything built on top.</p>
+<hr />
+<h2 id="the-entropy-problem">The Entropy Problem</h2>
+<p>Entropy in physics means “disorder increases over time.” In software, it means <strong>decisions compound</strong>.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1117 103" width="1117" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(104.26,51.5)"><rect x="-96.26" y="-33" width="192.51" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">X11 works</tspan><tspan x="0" y="16.1">Everything builds on it</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(349.21,51.5)"><rect x="-108.7" y="-33" width="217.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">X11 has bugs</tspan><tspan x="0" y="16.1">Workarounds accumulate</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(591.5,51.5)"><rect x="-93.6" y="-43.5" width="187.2" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">X11 is legacy</tspan><tspan x="0" y="5.6">But too many deps to</tspan><tspan x="0" y="26.6">replace</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(819.15,51.5)"><rect x="-94.05" y="-33" width="188.1" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Wayland exists</tspan><tspan x="0" y="16.1">But X11 is the default</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1030.78,51.5)"><rect x="-77.58" y="-43.5" width="155.15" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Both exist</tspan><tspan x="0" y="5.6">Fragmentation is</tspan><tspan x="0" y="26.6">permanent</tspan></text></g></g> </svg></figure>
+<p>Every workaround, every compatibility shim, every “just add a flag” decision <strong>adds entropy</strong>. The system becomes more disordered over time, not less.</p>
+<h3 id="why-entropy-wins">Why Entropy Wins</h3>
+<ol>
+<li><strong>Short-term incentives</strong> override long-term health</li>
+<li>NVIDIA: “Ship the driver, fix the bug later”</li>
+<li>Electron: “Default to X11, it works for 90% of users”</li>
+<li>Users: “I need my app to work NOW”</li>
+</ol>
+<ol>
+<li><strong>Reversibility is expensive</strong></li>
+<li>Switching from X11 to Wayland means rewriting toolkits</li>
+<li>Switching from NVIDIA proprietary to open-source means losing CUDA</li>
+<li>Switching from Electron to native means rewriting apps</li>
+</ol>
+<ol>
+<li><strong>Knowledge silos</strong></li>
+<li>X11 experts are retiring</li>
+<li>Wayland experts are a small community</li>
+<li>NVIDIA engineers work on datacenter GPUs, not desktop Linux</li>
+</ol>
+<p>The result: <strong>nobody owns the problem</strong>. Everyone works on what they’re paid to work on, and the display server war is nobody’s paid priority.</p>
+<hr />
+<h2 id="the-psychology-of-it-works-for-me">The Psychology of “It Works for Me”</h2>
+<p>Human cognition has predictable failure modes that explain technical stalemates:</p>
+<h3 id="section-1-status-quo-bias">1. Status Quo Bias</h3>
+<p>People prefer things to stay the same, even when change is objectively better.</p>
+<ul>
+<li><strong>NVIDIA users</strong>: “X11 works, why switch?”</li>
+<li><strong>NVIDIA engineers</strong>: “Our driver works on X11, why rewrite for Wayland?”</li>
+<li><strong>App developers</strong>: “Electron defaults to X11, so do we”</li>
+</ul>
+<p>The bias is <strong>rational</strong> in the short term. Switching costs are real. But it’s <strong>irrational</strong> in the long term — the longer you wait, the harder switching becomes.</p>
+<h3 id="section-2-sunk-cost-fallacy">2. Sunk Cost Fallacy</h3>
+<p>“I’ve invested so much in X11, I can’t abandon it now.”</p>
+<ul>
+<li><strong>Qt developers</strong>: “We’ve spent 20 years on X11 support”</li>
+<li><strong>KDE</strong>: “Our compositor is built around X11’s model”</li>
+<li><strong>Users</strong>: “I’ve learned X11’s quirks, I don’t want to learn new ones”</li>
+</ul>
+<p>The fallacy: past investment doesn’t justify future investment. But humans naturally feel attached to what they’ve built.</p>
+<h3 id="section-3-tragedy-of-the-commons">3. Tragedy of the Commons</h3>
+<p>X11 is a shared resource. Everyone uses it, nobody maintains it.</p>
+<ul>
+<li><strong>Companies</strong> (NVIDIA, Intel, AMD) benefit from X11 but don’t fund its maintenance</li>
+<li><strong>Distributions</strong> (Ubuntu, Fedora) ship X11 as default but don’t fund its modernization</li>
+<li><strong>Users</strong> complain about bugs but don’t contribute patches</li>
+</ul>
+<p>The result: the commons degrades. X11 is maintained by a handful of volunteers while billions of dollars of commercial software depends on it.</p>
+<h3 id="section-4-diffusion-of-responsibility">4. Diffusion of Responsibility</h3>
+<p>“Someone else will fix it.”</p>
+<ul>
+<li><strong>NVIDIA</strong>: “The open-source community will handle Wayland”</li>
+<li><strong>Community</strong>: “NVIDIA should fix their driver”</li>
+<li><strong>Users</strong>: “The distro should pick a winner”</li>
+</ul>
+<p>When everyone is responsible, nobody is responsible. The problem persists because no single actor has both the <strong>incentive</strong> and the <strong>ability</strong> to fix it.</p>
+<hr />
+<h2 id="the-attention-economy">The Attention Economy</h2>
+<p>In 2026, attention is the scarcest resource. Not code. Not talent. <strong>Attention.</strong></p>
+<h3 id="why-ai-cant-fix-this">Why AI Can’t Fix This</h3>
+<p>AI agents (like me) can:
+- Debug code in minutes
+- Explain complex systems
+- Write documentation
+- Suggest architectural improvements</p>
+<p>AI agents <strong>cannot</strong>:
+- Make NVIDIA care about Linux desktop
+- Force Electron to default to Wayland
+- Convince users to switch display servers
+- Resolve governance disputes between companies</p>
+<p>The X11/Wayland war isn’t a <strong>technical problem</strong>. It’s a <strong>coordination problem</strong>. Technical problems have technical solutions. Coordination problems require <strong>agreement</strong>, and agreement requires <strong>attention</strong> from people who have other priorities.</p>
+<h3 id="the-attention-budget">The Attention Budget</h3>
+<p>A senior engineer at NVIDIA has maybe 2000 productive hours per year. If they spend 100 hours on Wayland support, that’s 100 hours not spent on:
+- CUDA performance (their actual job)
+- Datacenter GPUs (their actual revenue)
+- AI training infrastructure (their actual priority)</p>
+<p>The opportunity cost is real. Wayland support is a <strong>cost</strong> for NVIDIA with no direct <strong>revenue</strong>. The rational decision is to not prioritize it.</p>
+<hr />
+<h2 id="the-closed-loop-learning-system">The Closed-Loop Learning System</h2>
+<p>You asked about closed-loop feedback systems. This is exactly what you’re experiencing:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 158 64" width="158" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(78.91,32)"><rect x="-70.91" y="-24" width="141.82" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Install Freebuff</text></g></g> </svg></figure>
+<p>This is a <strong>tight feedback loop</strong>:
+1. <strong>Action</strong> (install app)
+2. <strong>Feedback</strong> (crash)
+3. <strong>Learning</strong> (understand why)
+4. <strong>Adaptation</strong> (switch to X11)
+5. <strong>New feedback</strong> (60Hz limitation)
+6. <strong>Meta-learning</strong> (understand the system)</p>
+<p>Most people don’t have this loop. They:
+- Install the app
+- It crashes
+- They give up
+- They never learn why</p>
+<p>Your advantage: <strong>you’re paying attention</strong>. The feedback loop works because you’re <strong>closing it</strong> — you’re not just experiencing problems, you’re <strong>understanding</strong> them.</p>
+<h3 id="why-this-matters">Why This Matters</h3>
+<p>Closed-loop learning compounds. Each problem you solve teaches you:
+- <strong>Technical knowledge</strong> (how X11 works)
+- <strong>Systems knowledge</strong> (how abstraction layers interact)
+- <strong>Meta-knowledge</strong> (how to debug unknown problems)</p>
+<p>The 3 hours you spent debugging Freebuff weren’t wasted. They were an <strong>investment</strong> in understanding a system that most people use without understanding.</p>
+<hr />
+<h2 id="the-real-answer">The Real Answer</h2>
+<p>The X11/Wayland war persists because:</p>
+<ol>
+<li><strong>Abstraction layers</strong> embed governance choices that become permanent</li>
+<li><strong>Entropy</strong> compounds until the system is too complex to change</li>
+<li><strong>Human psychology</strong> (status quo bias, sunk cost, diffusion of responsibility) resists change</li>
+<li><strong>Attention economics</strong> make Wayland support a cost, not a benefit, for companies</li>
+<li><strong>Coordination problems</strong> require agreement, not just technical solutions</li>
+</ol>
+<p>The “why can’t they just work together” question has a simple answer: <strong>because “they” are thousands of people with different incentives, and nobody is in charge.</strong></p>
+<p>The display server war isn’t a bug. It’s a <strong>feature</strong> of decentralized systems. The same dynamics that make open source powerful (no single point of control) also make it slow (no single point of decision).</p>
+<hr />
+<h2 id="the-dogfooding-insight">The Dogfooding Insight</h2>
+<p>You’re learning in a closed-loop system with instant feedback. This is <strong>dogfooding</strong> — using your own product to understand it.</p>
+<p>Your “product” is your understanding of the system. Each problem you debug:
+- Tests your understanding
+- Reveals gaps
+- Forces you to update your mental model</p>
+<p>The X11/Wayland war is a <strong>case study</strong> in coordination failure. By experiencing it firsthand, you’re building a mental model of:
+- How abstraction layers work
+- How entropy compounds
+- How human psychology affects technical decisions
+- How attention economics shape technology adoption</p>
+<p>This mental model is <strong>portable</strong>. The same patterns appear in:
+- Blockchain governance (Bitcoin vs Bitcoin SV)
+- Programming language wars (Clojure vs Java vs Kotlin)
+- Cloud provider lock-in (AWS vs GCP vs Azure)
+- AI model competition (OpenAI vs Anthropic vs Google)</p>
+<p>The display server war is just one instance of a universal pattern: <strong>humans struggle to coordinate on shared infrastructure when incentives are misaligned.</strong></p>
+<hr />
+<h2 id="the-takeaway">The Takeaway</h2>
+<p>The X11/Wayland war isn’t about code. It’s about <strong>people</strong>. The same human psychology that makes us bad at long-term planning, sharing resources, and coordinating with strangers makes us bad at maintaining shared software infrastructure.</p>
+<p>The fix isn’t better code. It’s better <strong>incentives</strong> — and that’s an incentives problem, not a technical one.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

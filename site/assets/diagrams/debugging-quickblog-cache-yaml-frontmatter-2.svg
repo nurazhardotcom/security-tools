@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1687 64" width="1687" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(98.94,32)"><rect x="-90.94" y="-24" width="181.87" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Post
+added to
+posts/</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(330.13,32)"><rect x="-100.26" y="-24" width="200.51" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Quickblog
+scans
+posts/</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(538.62,32)"><rect x="-68.24" y="-24" width="136.48" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Cache
+exists?</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(728.9,32)"><rect x="-82.03" y="-24" width="164.06" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Loads
+old post
+list</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(942.74,32)"><rect x="-91.81" y="-24" width="183.62" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Scans
+all posts
+fresh</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1156.56,32)"><rect x="-82.02" y="-24" width="164.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">New
+post
+invisible</text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1375.28,32)"><rect x="-96.7" y="-24" width="193.41" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Skipped
+during
+render</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1595.34,32)"><rect x="-83.36" y="-24" width="166.72" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">New
+post included</text></g></g>
+</svg>

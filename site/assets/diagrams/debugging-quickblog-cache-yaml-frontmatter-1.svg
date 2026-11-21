@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1820 64" width="1820" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(106.93,32)"><rect x="-98.93" y="-24" width="197.86" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Post
+published to
+main</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(335.87,32)"><rect x="-90.02" y="-24" width="180.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Deploy
+workflow
+ran</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(552.82,32)"><rect x="-86.94" y="-24" width="173.87" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">gh-pages
+updated?</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(763.12,32)"><rect x="-83.36" y="-24" width="166.72" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Check
+deploy
+logs</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(965.39,32)"><rect x="-78.91" y="-24" width="157.82" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Post
+should
+work</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1198.78,32)"><rect x="-114.48" y="-24" width="228.96" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Check
+which files
+deployed</text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1469.94,32)"><rect x="-116.67" y="-24" width="233.34" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Only
+atom.xml +
+planetcloj…</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1719.3,32)"><rect x="-92.7" y="-24" width="185.39" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">No
+HTML generated!</text></g></g>
+</svg>

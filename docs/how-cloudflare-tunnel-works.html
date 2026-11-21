@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>How Cloudflare Tunnel Reaches a Laptop Behind NAT — the Full Path From Click to Origin — nurazhar.com</title><meta content="A packet-level tour of Cloudflare Tunnel: outbound QUIC connectors, anycast BGP routing through Tier-1 transit, edge TLS termination, and multiplexed streams to localhost." name="description" /><link href="https://nurazhar.com/how-cloudflare-tunnel-works" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="How Cloudflare Tunnel Reaches a Laptop Behind NAT — the Full Path From Click to Origin — nurazhar.com" property="og:title" /><meta content="A packet-level tour of Cloudflare Tunnel: outbound QUIC connectors, anycast BGP routing through Tier-1 transit, edge TLS termination, and multiplexed streams to localhost." property="og:description" /><meta content="https://nurazhar.com/how-cloudflare-tunnel-works" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="How Cloudflare Tunnel Reaches a Laptop Behind NAT — the Full Path From Click to Origin — nurazhar.com" name="twitter:title" /><meta content="A packet-level tour of Cloudflare Tunnel: outbound QUIC connectors, anycast BGP routing through Tier-1 transit, edge TLS termination, and multiplexed streams to localhost." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Cloudflare Tunnel Reaches a Laptop Behind NAT — the Full Path From Click to Origin","description":"A packet-level tour of Cloudflare Tunnel: outbound QUIC connectors, anycast BGP routing through Tier-1 transit, edge TLS termination, and multiplexed streams to localhost.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/how-cloudflare-tunnel-works"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">How Cloudflare Tunnel Reaches a Laptop Behind NAT — the Full Path From Click to Origin</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-cloudflare">cloudflare</a><a class="post-tag" href="tag-tunnel">tunnel</a><a class="post-tag" href="tag-networking">networking</a><a class="post-tag" href="tag-bgp">bgp</a><a class="post-tag" href="tag-anycast">anycast</a><a class="post-tag" href="tag-quic">quic</a><a class="post-tag" href="tag-security">security</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 227 736" width="227" height="736" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_browser_isp_0"><path d="M113.15,95L113.15,136"/><path class="pele-marker" d="M113.15,143L109.79,135L116.51,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_isp_transit_0"><path d="M113.15,230L113.15,271"/><path class="pele-marker" d="M113.15,278L109.79,270L116.51,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_transit_edge_0"><path d="M113.15,365L113.15,406"/><path class="pele-marker" d="M113.15,413L109.79,405L116.51,405Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_edge_tunnel_0"><path d="M113.15,479L113.15,520"/><path class="pele-marker" d="M113.15,527L109.79,519L116.51,519Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_tunnel_origin_0"><path d="M113.15,614L113.15,655"/><path class="pele-marker" d="M113.15,662L109.79,654L116.51,654Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="browser" transform="translate(113.15,51.5)"><rect x="-105.15" y="-43.5" width="210.3" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Visitor browser</tspan><tspan x="0" y="5.6">clicks</tspan><tspan x="0" y="26.6">https://app.example.com</tspan></text></g><g class="pele-node pele-shape-rect" data-id="isp" transform="translate(113.15,186.5)"><rect x="-95.81" y="-43.5" width="191.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Eyeball ISP</tspan><tspan x="0" y="5.6">home or office access</tspan><tspan x="0" y="26.6">network</tspan></text></g><g class="pele-node pele-shape-rect" data-id="transit" transform="translate(113.15,321.5)"><rect x="-94.92" y="-43.5" width="189.84" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Transit and peering</tspan><tspan x="0" y="5.6">Tier-1 backbone or IX</tspan><tspan x="0" y="26.6">peering</tspan></text></g><g class="pele-node pele-shape-rect" data-id="edge" transform="translate(113.15,446)"><rect x="-103.82" y="-33" width="207.65" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Cloudflare edge</tspan><tspan x="0" y="16.1">nearest PoP, anycast IP</tspan></text></g><g class="pele-node pele-shape-rect" data-id="tunnel" transform="translate(113.15,570.5)"><rect x="-83.37" y="-43.5" width="166.74" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Tunnel connection</tspan><tspan x="0" y="5.6">QUIC outbound to</tspan><tspan x="0" y="26.6">cloudflared</tspan></text></g><g class="pele-node pele-shape-rect" data-id="origin" transform="translate(113.15,695)"><rect x="-94.03" y="-33" width="188.06" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Origin app</tspan><tspan x="0" y="16.1">localhost behind NAT</tspan></text></g></g> </svg></figure>
+<p>This morning I gave a laptop with no public IP a public HTTPS address in five seconds flat. One <code>cloudflared</code> binary in <code>~/.local/bin</code>, one <code>--hello-world</code> flag, and a random <code>trycloudflare.com</code> URL started serving the world from behind my home NAT — no port forward, no firewall rule, no DNS change. I stared at the terminal for a moment, because that should be impossible.</p>
+<p><strong>Nothing about that URL should have been able to reach my machine</strong> — and tracing exactly how it does takes us through QUIC streams, edge data centers, BGP announcements, and Tier-1 backbones.</p>
+<hr />
+<h2 id="the-30-second-mental-model">The 30-second mental model</h2>
+<p>The classic way to publish a service is inbound: the internet dials your address, so your address must be public, your port must be open, and your firewall must allow a stranger to start a conversation with your machine. Cloudflare Tunnel inverts every one of those requirements — your machine dials out, and the public internet talks to Cloudflare instead.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Step</th>
+<th>Classic hosting</th>
+<th>Cloudflare Tunnel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who opens the connection</td>
+<td>Visitor dials your server</td>
+<td>Your server dials Cloudflare</td>
+</tr>
+<tr>
+<td>Your IP address</td>
+<td>Public, in DNS, scanned daily</td>
+<td>Private or NATed, never published</td>
+</tr>
+<tr>
+<td>Firewall</td>
+<td>Inbound port open to the world</td>
+<td>Outbound only, inbound can stay shut</td>
+</tr>
+<tr>
+<td>What the visitor connects to</td>
+<td>Your machine</td>
+<td>Nearest Cloudflare PoP (anycast)</td>
+</tr>
+<tr>
+<td>TLS certificate</td>
+<td>You obtain and renew it</td>
+<td>Edge terminates with Universal SSL</td>
+</tr>
+</tbody>
+</table>
+<p>Everything below is just this table with the lid taken off. There are five acts: the connector phones home, a hostname grows a tunnel address, BGP steers the visitor to the nearest PoP, the PoP finds your tunnel, and a QUIC stream carries the request the last mile to localhost.</p>
+<hr />
+<h2 id="act-1-your-server-phones-home">Act 1: your server phones home</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-sequence" viewBox="0 0 509 352" width="509" height="352" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="sequence"> <g transform="translate(52.9,8)"><g class="pele-lifelines" fill="none" stroke="var(--_b)"><path class="pele-lifeline" data-id="daemon" d="M0,44V292"/><path class="pele-lifeline" data-id="dns" d="M207.53,44V292"/><path class="pele-lifeline" data-id="dc1" d="M311.53,44V292"/><path class="pele-lifeline" data-id="dc2" d="M415.53,44V292"/></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-message" data-id="i0"><path d="M0,87H200.53"/><path class="pele-marker" d="M207.53,87L199.53,90.36L199.53,83.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i1"><path d="M207.53,124H7" stroke-dasharray="4 4"/><path class="pele-marker" d="M0,124L8,120.64L8,127.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i2"><path d="M0,161H304.53"/><path class="pele-marker" d="M311.53,161L303.53,164.36L303.53,157.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i3"><path d="M0,198H304.53"/><path class="pele-marker" d="M311.53,198L303.53,201.36L303.53,194.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i4"><path d="M0,235H408.53"/><path class="pele-marker" d="M415.53,235L407.53,238.36L407.53,231.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i5"><path d="M0,272H408.53"/><path class="pele-marker" d="M415.53,272L407.53,275.36L407.53,268.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="i0"><text x="103.77" y="77.4" text-anchor="middle">resolve region1 and region2</text></g><g class="pele-edge-label" data-id="i1"><text x="103.77" y="114.4" text-anchor="middle">edge colo addresses</text></g><g class="pele-edge-label" data-id="i2"><rect x="77.28" y="138" width="156.96" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="155.76" y="151.4" text-anchor="middle">QUIC connect port 7844</text></g><g class="pele-edge-label" data-id="i3"><rect x="89.36" y="175" width="132.81" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="155.76" y="188.4" text-anchor="middle">register tunnel UUID</text></g><g class="pele-edge-label" data-id="i4"><rect x="129.28" y="212" width="156.96" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="207.77" y="225.4" text-anchor="middle">QUIC connect port 7844</text></g><g class="pele-edge-label" data-id="i5"><rect x="141.36" y="249" width="132.81" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="207.77" y="262.4" text-anchor="middle">register tunnel UUID</text></g></g><g class="pele-nodes"><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="daemon"><rect x="-44.9" y="292" width="89.81" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="319.6" text-anchor="middle">daemon</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="dns"><rect x="175.53" y="292" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="207.53" y="319.6" text-anchor="middle">dns</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="dc1"><rect x="279.53" y="292" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="311.53" y="319.6" text-anchor="middle">dc1</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="dc2"><rect x="383.53" y="292" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="415.53" y="319.6" text-anchor="middle">dc2</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="daemon"><rect x="-44.9" y="0" width="89.81" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="27.6" text-anchor="middle">daemon</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="dns"><rect x="175.53" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="207.53" y="27.6" text-anchor="middle">dns</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="dc1"><rect x="279.53" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="311.53" y="27.6" text-anchor="middle">dc1</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="dc2"><rect x="383.53" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="415.53" y="27.6" text-anchor="middle">dc2</text></g></g></g> </svg></figure>
+<p>Nothing works until <code>cloudflared</code> — the <strong>connector</strong> — has established its outbound links. On startup it reads its identity (a credentials file holding the tunnel UUID plus a secret, or a single token from the dashboard), then resolves <code>region1.v2.argotunnel.com</code> and <code>region2.v2.argotunnel.com</code> to discover the nearest edge data centers. My own test run landed in SIN, which is exactly what you want from Singapore: the shortest possible first hop.</p>
+<p>Then come the <strong>connectivity pre-checks</strong> you can watch in the logs: DNS resolution against both regions, a UDP probe for QUIC, and a TCP probe for HTTP/2. The connector prefers <strong>QUIC on UDP port 7844</strong> and falls back to <strong>HTTP/2 on TCP port 7844</strong> when something on the path blocks UDP. Either way the handshake is TLS 1.3 with a post-quantum key exchange — my logs showed curve preference <code>X25519MLKEM768</code>, a hybrid of the classic X25519 elliptic curve and the ML-KEM lattice scheme, so a future quantum computer cannot retroactively decrypt a recorded tunnel session.</p>
+<p>Registration itself is simple to describe: the connector presents its tunnel UUID and secret to each data center and receives a <strong>connector ID</strong> in return. A running named tunnel holds <strong>four long-lived connections spread across two data centers</strong>, so any single connection, server, or entire colo can vanish without dropping the tunnel. Heartbeats keep NAT and firewall state alive on the return path, and a dead link is re-dialed with backoff while its siblings keep serving.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Connector fact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td>Outbound only, through your firewall and NAT</td>
+</tr>
+<tr>
+<td>Endpoints</td>
+<td><code>region1</code> / <code>region2</code> <code>.v2.argotunnel.com</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td>7844, UDP (QUIC) preferred, TCP (HTTP/2) fallback</td>
+</tr>
+<tr>
+<td>Links per connector</td>
+<td>4 connections across 2 data centers</td>
+</tr>
+<tr>
+<td>Session crypto</td>
+<td>TLS 1.3, hybrid post-quantum key exchange</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Tunnel UUID + secret, or dashboard token</td>
+</tr>
+</tbody>
+</table>
+<p>Run a second <code>cloudflared</code> with the same tunnel credentials — a <strong>replica</strong> — and you get four more links from another machine. The edge treats every live link as an equal candidate for traffic, which is the whole high-availability story: no virtual IPs, no keepalived, just more outbound dialers.</p>
+<hr />
+<h2 id="act-2-a-hostname-grows-a-tunnel-address">Act 2: a hostname grows a tunnel address</h2>
+<p>A tunnel with no hostname is a phone with no number. For a <strong>named tunnel</strong> you (or the dashboard) add a DNS record pointing your hostname at the tunnel: a <code>CNAME</code> from <code>app.example.com</code> to <code>&lt;tunnel-uuid&gt;.cfargotunnel.com</code>. That odd-looking target is the tunnel’s stable name inside Cloudflare’s own DNS, and Cloudflare’s authoritative servers answer it with <strong>anycast A and AAAA records</strong> — the same IP addresses announced from every point of presence on the planet.</p>
+<p><strong>Quick tunnels</strong> skip all of this. When I ran <code>--hello-world</code>, the edge minted a random name like <code>approval-jerusalem-peripherals-speaker.trycloudflare.com</code> on the spot, valid for exactly as long as my process stayed alive. No account, no zone, no DNS edit — which is why a quick tunnel is a demo tool, not infrastructure.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Quick tunnel</th>
+<th>Named tunnel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hostname</td>
+<td>Random <code>*.trycloudflare.com</code></td>
+<td>Your domain, your choice</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>Dies with the process</td>
+<td>Persistent, survives restarts</td>
+</tr>
+<tr>
+<td>DNS work</td>
+<td>None</td>
+<td>One <code>CNAME</code> to <code>&lt;uuid&gt;.cfargotunnel.com</code></td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>~200 concurrent requests, no SSE</td>
+<td>None beyond your plan</td>
+</tr>
+<tr>
+<td>Use for</td>
+<td>Demos, webhooks, five-minute shares</td>
+<td>Anything you bookmark</td>
+</tr>
+</tbody>
+</table>
+<p>Either way, the visitor’s resolver ends up with an anycast address. And that is where the story gets genuinely interesting, because that one address lives in 300-plus cities simultaneously.</p>
+<hr />
+<h2 id="act-3-one-ip-in-300-plus-places-anycast-and-bgp">Act 3: one IP in 300-plus places — anycast and BGP</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 471 449" width="471" height="449" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_visitor_isp_0"><path d="M232.74,74L232.74,115"/><path class="pele-marker" d="M232.74,122L229.38,114L236.1,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_isp_ixp_0"><path d="M198.72,188C198.72,198.25 111.82,198.25 111.82,208.5L111.82,254"/><path class="pele-marker" d="M111.82,261L108.46,253L115.18,253Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_isp_tier1_0"><path d="M266.77,188C266.77,218 353.67,218 353.67,248L353.67,254"/><path class="pele-marker" d="M353.67,261L350.31,253L357.03,253Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_ixp_sin_0"><path d="M111.82,327L111.82,368"/><path class="pele-marker" d="M111.82,375L108.46,367L115.18,367Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_tier1_sin_0"><path d="M322.3,327C322.3,344.5 168.97,344.5 168.97,362L168.97,368"/><path class="pele-marker" d="M168.97,375L165.61,367L172.33,367Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_tier1_nrt_0"><path d="M361.67,327L361.67,368"/><path class="pele-marker" d="M361.67,375L358.31,367L365.03,367Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_isp_ixp_0"><rect x="84.47" y="210.5" width="54.69" height="21" rx="3" fill="var(--_bg)"/><text x="111.82" y="225.9" text-anchor="middle">peering</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="visitor" transform="translate(232.74,41)"><rect x="-93.58" y="-33" width="187.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Visitor</tspan><tspan x="0" y="16.1">browser in Singapore</tspan></text></g><g class="pele-node pele-shape-rect" data-id="ixp" transform="translate(111.82,294)"><rect x="-103.82" y="-33" width="207.63" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Internet exchange</tspan><tspan x="0" y="16.1">SGIX or Equinix peering</tspan></text></g><g class="pele-node pele-shape-rect" data-id="sin" transform="translate(119.82,408)"><rect x="-101.15" y="-33" width="202.3" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CF edge SIN</tspan><tspan x="0" y="16.1">anycast, best path wins</tspan></text></g><g class="pele-node pele-shape-rect" data-id="isp" transform="translate(232.74,155)"><rect x="-86.02" y="-33" width="172.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Eyeball ISP</tspan><tspan x="0" y="16.1">access network AS</tspan></text></g><g class="pele-node pele-shape-rect" data-id="tier1" transform="translate(353.67,294)"><rect x="-83.38" y="-33" width="166.75" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Tier-1 transit</tspan><tspan x="0" y="16.1">backbone AS path</tspan></text></g><g class="pele-node pele-shape-rect" data-id="nrt" transform="translate(361.67,408)"><rect x="-100.7" y="-33" width="201.41" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CF edge NRT</tspan><tspan x="0" y="16.1">only if SIN unreachable</tspan></text></g></g> </svg></figure>
+<p>Every Cloudflare point of presence announces the <strong>same IP prefixes</strong> to the internet via <strong>BGP</strong>, the protocol routers use to tell each other which addresses live behind them. Each announcement is a BGP UPDATE carrying the prefix (the NLRI, e.g. an anycast /20) with an AS_PATH that starts at <strong>AS13335</strong>, Cloudflare’s autonomous system number. Your eyeball ISP’s routers receive these announcements from every direction — from a peering session at an exchange, from a transit provider, sometimes from both — and each router independently picks one best path. Nobody coordinates; the nearest PoP simply wins nearly every independent decision.</p>
+<p>How does a router choose? <strong>BGP best-path selection</strong> runs a strict priority list. The simplified version every operator carries in their head: highest <strong>local-pref</strong> first (routes learned from customers beat routes learned from peers, which beat routes learned from transit providers — money shapes routing), then shortest <strong>AS_PATH</strong>, then lowest origin type and MED, then the lowest interior (IGP) cost, which is the <strong>hot-potato</strong> step that hands the packet to the closest exit. So a Singapore visitor on an ISP peering at SGIX or Equinix Singapore will usually exit straight into the SIN PoP in one AS hop, while a visitor whose ISP buys transit from a Tier-1 backbone rides that backbone until it hands off to Cloudflare wherever they interconnect.</p>
+<p>The <strong>Tier-1</strong> networks deserve their definition: they are the dozen or so backbones that reach the entire internet without paying anyone for transit, bound together by a full mesh of settlement-free peering. They do not need Cloudflare and Cloudflare does not need them specifically — but your packets may cross one or two of them the way a connecting flight crosses hub airports. Each hop is just another longest-prefix-match lookup in another router’s FIB, built from the same global BGP table.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>BGP concept</th>
+<th>What it does in this story</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anycast announcement</td>
+<td>Same prefix from 300+ PoPs; every router sees many equal destinations</td>
+</tr>
+<tr>
+<td>AS_PATH</td>
+<td>Loop prevention plus distance metric; starts with AS13335</td>
+</tr>
+<tr>
+<td>Local-pref</td>
+<td>Money-first ranking: customer routes beat peer routes beat transit</td>
+</tr>
+<tr>
+<td>Hot-potato exit</td>
+<td>ISP dumps the packet at its nearest Cloudflare handoff</td>
+</tr>
+<tr>
+<td>FIB lookup</td>
+<td>Per-packet, longest-prefix-match forwarding at line rate</td>
+</tr>
+</tbody>
+</table>
+<p>Two honest caveats. First, anycast and TCP are slightly uneasy roommates: if BGP reconverges mid-connection and your packets suddenly land at a different PoP, that PoP holds no connection state and the connection resets. In practice the global table is stable on the timescale of a page load, and QUIC’s connection migration absorbs most of the rest. Second, the return path need not mirror the outbound one — the edge replies from the anycast address and normal routing delivers it; only the ingress PoP needs the state.</p>
+<hr />
+<h2 id="act-4-inside-the-pop-finding-your-tunnel">Act 4: inside the PoP — finding your tunnel</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1249 142" width="1249" height="142" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-clusters"><g class="pele-cluster" data-id="conn"><rect x="1031.76" y="8" width="208.94" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="1096.89" y="33.6" text-anchor="middle">Connector link</text></g><g class="pele-cluster" data-id="tun"><rect x="525.87" y="8" width="457.89" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="592.78" y="33.6" text-anchor="middle">Tunnel registry</text></g><g class="pele-cluster" data-id="edge"><rect x="8" y="8" width="469.87" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="72.26" y="33.6" text-anchor="middle">Edge frontend</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_req_tls_0"><path d="M221.39,81L262.39,81" stroke-width="2.5"/><path class="pele-marker" d="M269.39,81L261.39,84.36L261.39,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_tls_lookup_0"><path d="M437.87,81L558.87,81" stroke-width="2.5"/><path class="pele-marker" d="M565.87,81L557.87,84.36L557.87,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_lookup_pick_0"><path d="M733.47,81L774.47,81" stroke-width="2.5"/><path class="pele-marker" d="M781.47,81L773.47,84.36L773.47,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_pick_send_0"><path d="M943.76,81L1064.76,81" stroke-width="2.5"/><path class="pele-marker" d="M1071.76,81L1063.76,84.36L1063.76,77.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="req" transform="translate(124.7,81)"><rect x="-96.7" y="-33" width="193.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Client hello</tspan><tspan x="0" y="16.1">SNI app.example.com</tspan></text></g><g class="pele-node pele-shape-rect" data-id="tls" transform="translate(353.63,81)"><rect x="-84.24" y="-33" width="168.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Terminate TLS</tspan><tspan x="0" y="16.1">Universal SSL cert</tspan></text></g><g class="pele-node pele-shape-rect" data-id="lookup" transform="translate(649.67,81)"><rect x="-83.8" y="-33" width="167.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Find tunnel</tspan><tspan x="0" y="16.1">hostname to UUID</tspan></text></g><g class="pele-node pele-shape-rect" data-id="pick" transform="translate(862.62,81)"><rect x="-81.14" y="-33" width="162.29" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Pick connection</tspan><tspan x="0" y="16.1">healthy connector</tspan></text></g><g class="pele-node pele-shape-rect" data-id="send" transform="translate(1146.23,81)"><rect x="-74.47" y="-33" width="148.94" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Send on stream</tspan><tspan x="0" y="16.1">QUIC stream N</tspan></text></g></g> </svg></figure>
+<p>The packet arrives at SIN and climbs the edge stack. First the <strong>TLS handshake</strong>: the ClientHello carries a Server Name Indication (<code>app.example.com</code>), the edge selects the matching certificate — a Universal SSL cert it issued and renews for you, the same short-lived certificate automation story — and terminates the visitor’s encryption right there. From this point the request is plaintext HTTP inside Cloudflare’s network, which is exactly what lets the WAF, Bot Management, cache, and Access policies inspect it.</p>
+<p>Then comes the lookup this whole architecture exists to serve: the <strong>tunnel registry</strong> maps the hostname to a tunnel UUID, and the UUID to the set of live connector links currently holding that tunnel open. The edge picks a healthy one. If your connector dialed SIN directly, the handoff is local; if it dialed two other colos, the request rides Cloudflare’s private backbone to whichever colo holds a live link. Either way the visitor never learns which outcome happened — or that an origin server exists at all.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Edge stage</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anycast receive</td>
+<td>Accept the packet; you are the winning PoP</td>
+</tr>
+<tr>
+<td>TLS termination</td>
+<td>SNI selects cert, handshake completes, HTTP is readable</td>
+</tr>
+<tr>
+<td>Policy stack</td>
+<td>WAF, bots, cache, Access rules run on the plaintext</td>
+</tr>
+<tr>
+<td>Registry lookup</td>
+<td>Hostname becomes tunnel UUID becomes live links</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>Request is queued onto one healthy connector link</td>
+</tr>
+</tbody>
+</table>
+<p>Note what is missing from this table: any connection to your IP address. <strong>Authenticated Origin Pulls does nothing here</strong> — there is no inbound listener on your origin to authenticate against. Your tunnel credentials already did that job back in Act 1.</p>
+<hr />
+<h2 id="act-5-the-ride-down-the-tunnel">Act 5: the ride down the tunnel</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1320 82" width="1320" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_hello_terminate_0"><path d="M154.26,41L253.16,41"/><path class="pele-marker" d="M260.16,41L252.16,44.36L252.16,37.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_terminate_mux_0"><path d="M422.43,41L562.57,41" stroke-width="2.5"/><path class="pele-marker" d="M569.57,41L561.57,44.36L561.57,37.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_mux_demux_0"><path d="M740.71,41L880.84,41"/><path class="pele-marker" d="M887.84,41L879.84,44.36L879.84,37.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_demux_app_0"><path d="M1025.2,41L1165.34,41"/><path class="pele-marker" d="M1172.34,41L1164.34,44.36L1164.34,37.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_hello_terminate_0"><rect x="176.76" y="30.5" width="53.91" height="21" rx="3" fill="var(--_bg)"/><text x="203.71" y="45.9" text-anchor="middle">decrypt</text></g><g class="pele-edge-label" data-id="L_terminate_mux_0"><rect x="444.93" y="30.5" width="95.14" height="21" rx="3" fill="var(--_bg)"/><text x="492.5" y="45.9" text-anchor="middle">HTTP request</text></g><g class="pele-edge-label" data-id="L_mux_demux_0"><rect x="763.21" y="30.5" width="95.14" height="21" rx="3" fill="var(--_bg)"/><text x="810.77" y="45.9" text-anchor="middle">QUIC packets</text></g><g class="pele-edge-label" data-id="L_demux_app_0"><rect x="1047.7" y="30.5" width="95.14" height="21" rx="3" fill="var(--_bg)"/><text x="1095.27" y="45.9" text-anchor="middle">localhost TCP</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="hello" transform="translate(81.13,41)"><rect x="-73.13" y="-33" width="146.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">HTTPS request</tspan><tspan x="0" y="16.1">from visitor</tspan></text></g><g class="pele-node pele-shape-rect" data-id="terminate" transform="translate(341.3,41)"><rect x="-81.14" y="-33" width="162.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">TLS terminated</tspan><tspan x="0" y="16.1">edge reads HTTP</tspan></text></g><g class="pele-node pele-shape-rect" data-id="mux" transform="translate(655.14,41)"><rect x="-85.57" y="-33" width="171.14" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Stream mux</tspan><tspan x="0" y="16.1">HTTP/2 over QUIC</tspan></text></g><g class="pele-node pele-shape-rect" data-id="demux" transform="translate(956.52,41)"><rect x="-68.68" y="-33" width="137.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">cloudflared</tspan><tspan x="0" y="16.1">demux stream</tspan></text></g><g class="pele-node pele-shape-rect" data-id="app" transform="translate(1241.92,41)"><rect x="-69.58" y="-33" width="139.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Origin app</tspan><tspan x="0" y="16.1">localhost:8080</tspan></text></g></g> </svg></figure>
+<p>The last mile runs over the links Act 1 opened. Each connection is <strong>multiplexed</strong>: many requests share one QUIC connection as independent HTTP/2-style streams, each stream carrying one request-response exchange with its own flow control. Ten visitors hitting your origin at once do not need ten connections — they get ten streams on links you already hold open, and a slow response on one stream never blocks the others the way head-of-line blocking stalls plain TCP.</p>
+<p>Why does this cross NAT and firewalls that would reject inbound traffic? Because every packet on the wire is either <strong>outbound</strong> (your connector sent it) or <strong>reply-shaped</strong> (it arrives on a UDP or TCP flow your firewall already saw leave). Stateful middleboxes keep a table of flows they have witnessed; the tunnel’s packets always match an entry, and QUIC keepalives stop the entry from expiring. No hole punching, no UPnP, no firewall admin — just the oldest trick in middlebox traversal, dressed in modern crypto.</p>
+<p>At your end, <code>cloudflared</code> demultiplexes the stream, reads its ingress rules, and dials the target itself — typically plaintext HTTP to <code>127.0.0.1:8080</code>, though HTTPS and unix sockets work too. The origin app answers a perfectly ordinary local request. Bytes flow back up the same stream, the edge re-encrypts them under the visitor’s TLS session, and the page renders.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer on the wire</th>
+<th>Protection</th>
+<th>Who can read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visitor to edge</td>
+<td>Visitor TLS session</td>
+<td>Visitor, Cloudflare edge</td>
+</tr>
+<tr>
+<td>Inside the PoP</td>
+<td>Datacenter fabric</td>
+<td>Cloudflare policy stack</td>
+</tr>
+<tr>
+<td>Edge to connector</td>
+<td>Tunnel TLS 1.3 + PQ key exchange</td>
+<td>Cloudflare edge, your connector</td>
+</tr>
+<tr>
+<td>Connector to origin</td>
+<td>Localhost (or origin TLS if configured)</td>
+<td>Your machine</td>
+</tr>
+</tbody>
+</table>
+<p>One accounting detail matters forever after: <strong>your origin sees the connector’s address, not the visitor’s</strong>. For HTTP the edge injects <code>CF-Connecting-IP</code> (plus <code>X-Forwarded-For</code>) so your app can recover the real client; for raw TCP, SSH, or RDP there is no header to inject and the original source address is simply gone. Log accordingly.</p>
+<hr />
+<h2 id="the-full-round-trip-in-seven-messages">The full round trip in seven messages</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-sequence" viewBox="0 0 747 389" width="747" height="389" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="sequence"> <g transform="translate(52.45,8)"><g class="pele-lifelines" fill="none" stroke="var(--_b)"><path class="pele-lifeline" data-id="browser" d="M0,44V329"/><path class="pele-lifeline" data-id="isp" d="M207.52,44V329"/><path class="pele-lifeline" data-id="edge" d="M332.57,44V329"/><path class="pele-lifeline" data-id="daemon" d="M518.29,44V329"/><path class="pele-lifeline" data-id="origin" d="M650.32,44V329"/></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-message" data-id="i0"><path d="M0,87H200.52"/><path class="pele-marker" d="M207.52,87L199.52,90.36L199.52,83.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i1"><path d="M207.52,124H325.57"/><path class="pele-marker" d="M332.57,124L324.57,127.36L324.57,120.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i2"><path d="M332.57,161H511.29"/><path class="pele-marker" d="M518.29,161L510.29,164.36L510.29,157.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i3"><path d="M518.29,198H643.32"/><path class="pele-marker" d="M650.32,198L642.32,201.36L642.32,194.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i4"><path d="M650.32,235H525.29" stroke-dasharray="4 4"/><path class="pele-marker" d="M518.29,235L526.29,231.64L526.29,238.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i5"><path d="M518.29,272H339.57" stroke-dasharray="4 4"/><path class="pele-marker" d="M332.57,272L340.57,268.64L340.57,275.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i6"><path d="M332.57,309H7" stroke-dasharray="4 4"/><path class="pele-marker" d="M0,309L8,305.64L8,312.36Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="i0"><text x="103.76" y="77.4" text-anchor="middle">DNS plus TLS to anycast IP</text></g><g class="pele-edge-label" data-id="i1"><text x="270.04" y="114.4" text-anchor="middle">BGP best path</text></g><g class="pele-edge-label" data-id="i2"><text x="425.43" y="151.4" text-anchor="middle">request on QUIC stream</text></g><g class="pele-edge-label" data-id="i3"><text x="584.3" y="188.4" text-anchor="middle">localhost HTTP</text></g><g class="pele-edge-label" data-id="i4"><text x="584.3" y="225.4" text-anchor="middle">HTTP response</text></g><g class="pele-edge-label" data-id="i5"><text x="425.43" y="262.4" text-anchor="middle">response on stream</text></g><g class="pele-edge-label" data-id="i6"><rect x="109.6" y="286" width="113.37" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="166.29" y="299.4" text-anchor="middle">HTTPS response</text></g></g><g class="pele-nodes"><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="browser"><rect x="-44.45" y="329" width="88.9" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="356.6" text-anchor="middle">browser</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="isp"><rect x="175.52" y="329" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="207.52" y="356.6" text-anchor="middle">isp</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="edge"><rect x="298.78" y="329" width="67.58" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="332.57" y="356.6" text-anchor="middle">edge</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="daemon"><rect x="473.39" y="329" width="89.81" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="518.29" y="356.6" text-anchor="middle">daemon</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="origin"><rect x="614.76" y="329" width="71.12" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="650.32" y="356.6" text-anchor="middle">origin</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="browser"><rect x="-44.45" y="0" width="88.9" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="27.6" text-anchor="middle">browser</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="isp"><rect x="175.52" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="207.52" y="27.6" text-anchor="middle">isp</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="edge"><rect x="298.78" y="0" width="67.58" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="332.57" y="27.6" text-anchor="middle">edge</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="daemon"><rect x="473.39" y="0" width="89.81" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="518.29" y="27.6" text-anchor="middle">daemon</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="origin"><rect x="614.76" y="0" width="71.12" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="650.32" y="27.6" text-anchor="middle">origin</text></g></g></g> </svg></figure>
+<p>Put the acts together and a single click becomes seven hops: the browser resolves your hostname to an anycast address and opens TLS; BGP best-path delivers the packets to the nearest PoP; the edge terminates TLS, applies policy, and looks up your tunnel; the request rides a QUIC stream to your connector; the connector dials localhost; your app answers; and the response retraces the stream, gets wrapped in the visitor’s TLS session, and routes home. Total new firewall rules on your side: zero.</p>
+<hr />
+<h2 id="when-pieces-die">When pieces die</h2>
+<p>Redundancy in this design is measured in links, not boxes. Here is the failure table I wish someone had handed me on day one:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Failure</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One of the 4 links drops</td>
+<td>Traffic uses the other three; the dead link re-dials with backoff</td>
+</tr>
+<tr>
+<td>A whole edge colo goes dark</td>
+<td>Your 2-colo spread keeps the tunnel alive via the survivor</td>
+</tr>
+<tr>
+<td>Your connector process dies</td>
+<td>Run a replica: the tunnel UUID accepts links from any machine with the secret</td>
+</tr>
+<tr>
+<td>Origin app dies</td>
+<td>Edge returns a 502-family error; the tunnel itself stays up</td>
+</tr>
+<tr>
+<td>UDP 7844 blocked on your network</td>
+<td>Connector falls back to HTTP/2 over TCP 7844</td>
+</tr>
+<tr>
+<td>TCP 7844 blocked too</td>
+<td>No tunnel. This port must be reachable outbound</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern to internalize: <strong>origin failures look like origin failures, but tunnel failures look like nothing at all</strong> — the links quietly re-dial while siblings carry the load.</p>
+<hr />
+<h2 id="what-the-tunnel-hides-and-what-it-doesnt">What the tunnel hides — and what it doesn’t</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hides your origin IP from scanners</td>
+<td>Yes — it appears in no DNS record and takes no inbound connections</td>
+</tr>
+<tr>
+<td>Removes inbound firewall rules</td>
+<td>Yes — outbound 7844 is the only requirement</td>
+</tr>
+<tr>
+<td>Encrypts traffic in transit</td>
+<td>Yes — twice, under two independent TLS sessions</td>
+</tr>
+<tr>
+<td>Hides request plaintext from Cloudflare</td>
+<td>No — the edge terminates visitor TLS to run WAF, cache, and Access</td>
+</tr>
+<tr>
+<td>Preserves visitor IP to origin</td>
+<td>Only for HTTP, via <code>CF-Connecting-IP</code></td>
+</tr>
+<tr>
+<td>Replaces authentication</td>
+<td>No — pair it with Access policies or your own auth</td>
+</tr>
+</tbody>
+</table>
+<p>The trust boundary is the point most explanations skip, so here it is plainly: between the edge’s TLS termination and the tunnel’s re-encryption, your traffic is plaintext inside Cloudflare’s network. That is not a flaw — it is the feature that buys you WAF, caching, and bot filtering — but it means the tunnel moves your trust perimeter rather than removing it. If a workload cannot tolerate that, it does not belong behind any CDN-terminated tunnel.</p>
+<hr />
+<h2 id="the-one-line-takeaway">The one-line takeaway</h2>
+<p><strong>Your server dials out over QUIC, BGP anycast delivers visitors to the nearest PoP, and multiplexed streams bridge the gap — which is how a laptop behind NAT gets a global HTTPS address with zero firewall rules.</strong></p>
+<hr />
+<p><em>Sources: Cloudflare Tunnel docs (tunnel setup, useful terms, connectivity options — port 7844, QUIC/HTTP/2, 4 links over 2 DCs); Cloudflare Radar AS13335 routing pages; my own <code>cloudflared tunnel --hello-world</code> session logs (SIN landing, X25519MLKEM768, QUIC registration).</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

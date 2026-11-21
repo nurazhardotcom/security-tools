@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Your Agent Framework Dumps JSON Blobs. Here Are the Three Storage Layers It Should Have. — nurazhar.com</title><meta content="Traditional agent frameworks serialize giant state dictionaries on every step. An immutable DAG engine splits storage into three layers — HAMT pointers in RAM, content-addressed blobs on disk, and a replay proxy store — and last night I built layer two for real." name="description" /><link href="https://nurazhar.com/immutable-agent-state-three-storage-layers" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Your Agent Framework Dumps JSON Blobs. Here Are the Three Storage Layers It Should Have. — nurazhar.com" property="og:title" /><meta content="Traditional agent frameworks serialize giant state dictionaries on every step. An immutable DAG engine splits storage into three layers — HAMT pointers in RAM, content-addressed blobs on disk, and a replay proxy store — and last night I built layer two for real." property="og:description" /><meta content="https://nurazhar.com/immutable-agent-state-three-storage-layers" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Your Agent Framework Dumps JSON Blobs. Here Are the Three Storage Layers It Should Have. — nurazhar.com" name="twitter:title" /><meta content="Traditional agent frameworks serialize giant state dictionaries on every step. An immutable DAG engine splits storage into three layers — HAMT pointers in RAM, content-addressed blobs on disk, and a replay proxy store — and last night I built layer two for real." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Your Agent Framework Dumps JSON Blobs. Here Are the Three Storage Layers It Should Have.","description":"Traditional agent frameworks serialize giant state dictionaries on every step. An immutable DAG engine splits storage into three layers — HAMT pointers in RAM, content-addressed blobs on disk, and a replay proxy store — and last night I built layer two for real.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/immutable-agent-state-three-storage-layers"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Your Agent Framework Dumps JSON Blobs. Here Are the Three Storage Layers It Should Have.</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-agents">agents</a><a class="post-tag" href="tag-daglog">daglog</a><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-architecture">architecture</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-storage">storage</a></span></div></header><div class="post-content"><p>Last night I built a small tool called <strong>daglog</strong>: a flight recorder for AI agent runs. Tonight my job-hunting bot writes every scan, score, and browser autofill into it.</p>
+<p>While building it, I went back through my research notes on execution engines, and one comparison kept nagging me: how traditional frameworks store state versus how immutable engines do.</p>
+<p>The difference is not philosophical. It is three concrete storage layers, each replacing something heavy with something almost free. This post is my reference notes on all three — with the receipts from shipping layer two today.</p>
+<h2 id="the-blob-dumping-problem">The Blob-Dumping Problem</h2>
+<p>In most agent frameworks, state is one big mutable dictionary: messages, tool results, scratch variables, everything. At every super-step the framework <strong>serializes the entire dictionary</strong> into a massive JSON string and writes it to an external database.</p>
+<p>PostgreSQL, MongoDB, S3 — the destination varies. The pattern does not:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Step</th>
+<th>What gets written</th>
+<th>Actual new information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Full 50 KB state snapshot</td>
+<td>50 KB</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Full 55 KB state snapshot</td>
+<td>~5 KB</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Full 80 KB state snapshot</td>
+<td>~5 KB</td>
+</tr>
+</tbody>
+</table>
+<p>Ninety percent of every checkpoint is a re-upload of data you already stored. Replay means pulling blobs back and hoping they match reality.</p>
+<p>An <strong>immutable EDN/DAG engine</strong> replaces that with three layers. Here is the map:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 416 406" width="416" height="406" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_runtime_l1_0"><path d="M192.02,56C192.02,73.5 98.02,73.5 98.02,91L98.02,97"/><path class="pele-marker" d="M98.02,104L94.66,96L101.38,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_l1_l2_0"><path d="M98.02,170L98.02,211"/><path class="pele-marker" d="M98.02,218L94.66,210L101.38,210Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_runtime_l3_0"><path d="M223.62,56C223.62,73.5 317.62,73.5 317.62,91L317.62,97"/><path class="pele-marker" d="M317.62,104L314.26,96L320.98,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_l2_replay_0"><path d="M98.02,284C98.02,301.5 171.59,301.5 171.59,319L171.59,325"/><path class="pele-marker" d="M171.59,332L168.23,324L174.95,324Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_l3_replay_0"><path d="M317.62,170L317.62,284C317.62,301.5 244.06,301.5 244.06,319L244.06,325"/><path class="pele-marker" d="M244.06,332L240.7,324L247.42,324Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="runtime" transform="translate(207.82,32)"><rect x="-67.8" y="-24" width="135.6" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Agent runtime</text></g><g class="pele-node pele-shape-rect" data-id="l1" transform="translate(98.02,137)"><rect x="-90.02" y="-33" width="180.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Layer 1: RAM</tspan><tspan x="0" y="16.1">HAMT pointer graph</tspan></text></g><g class="pele-node pele-shape-rect" data-id="l3" transform="translate(317.62,137)"><rect x="-89.58" y="-33" width="179.15" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Layer 3: Proxy</tspan><tspan x="0" y="16.1">SQLite HTTP traces</tspan></text></g><g class="pele-node pele-shape-rect" data-id="l2" transform="translate(98.02,251)"><rect x="-86.02" y="-33" width="172.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Layer 2: Disk</tspan><tspan x="0" y="16.1">EDN log plus blobs</tspan></text></g><g class="pele-node pele-shape-rect" data-id="replay" transform="translate(207.82,365)"><rect x="-88.23" y="-33" width="176.46" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Deterministic replay</tspan><tspan x="0" y="16.1">zero tokens</tspan></text></g></g> </svg></figure>
+<h2 id="layer-1-in-memory-pointer-graphs-not-blobs">Layer 1: In-Memory — Pointer Graphs, Not Blobs</h2>
+<p>During execution, state never exists as duplicated copies. It lives in a <strong>Hash Array Mapped Trie (HAMT)</strong> — the structure behind every Clojure persistent collection.</p>
+<p>The mental model: a tree where every piece of data is reachable by path. When the agent takes a step, the engine allocates a <em>tiny</em> new node for whatever changed, and the new root points at the old root’s untouched branches.</p>
+<p>This is not a simulation. Clojure gives you it for free, and you can watch sharing happen:</p>
+<pre class="clojure"><code>(def root-1 {:messages ["hi"] :tool-results []})
+(def root-2 (assoc-in root-1 [:tool-results :search "10MB payload"]))
+
+(identical? (:messages root-1) (:messages root-2))
+;; =&gt; true — same memory address, zero copy</code></pre>
+<p>Step 2 did not copy step 1. It allocated one new branch and <strong>pointed at everything else</strong>.</p>
+<p>The payoff compounds: retaining 100 historical steps costs nearly the same RAM as keeping one, because 99% of the addresses are <strong>structurally shared</strong> across roots. Mutable frameworks get none of this — copying or in-place mutation both lose the ability to hold history cheaply.</p>
+<h2 id="layer-2-on-disk-content-addressable-storage">Layer 2: On-Disk — Content-Addressable Storage</h2>
+<p>For persistence, the engine works like Git. Two kinds of data, two strategies:</p>
+<ol>
+<li><strong>The light stuff</strong> — graph structure, variables, small fields — goes into an <strong>append-only log</strong> of EDN frames. Appending never rewrites history.</li>
+<li><strong>The heavy stuff</strong> — a 10 MB web page dump, a PDF extraction — gets <strong>hashed with SHA-256</strong>, written once under its hash, and referenced by that hash forever.</li>
+</ol>
+<p>I shipped exactly this last night. A run on disk looks like:</p>
+<pre><code>data/runs/&lt;run-id&gt;/
+├── log.edn          the DAG: nodes + chained head hash
+└── blobs/
+    └── 9c1fa3...    any payload ever referenced, stored once</code></pre>
+<p>Each node in <code>log.edn</code> carries hashes instead of payloads:</p>
+<pre class="clojure"><code>{:id       :n3
+ :fn       "apply.autofill"
+ :deps     []
+ :ts       "2026-08-26T07:14:03Z"
+ :in-hash  "a1b2c3..."   ; the packet JSON, one blob
+ :out-hash "d4e5f6..."}  ; autofill stdout, another blob</code></pre>
+<p>The <strong>deduplication math</strong> is the point: if twenty steps or twenty separate runs reference the same 10 MB page, disk grows by exactly zero additional bytes after the first write. An agent polling the same career pages repeatedly turns every repeated fetch into a free read.</p>
+<p>And because every append re-computes a <strong>chained head hash</strong> over the whole log, editing one byte of history breaks verification:</p>
+<pre class="bash"><code>$ bb daglog verify 2026-08-26-score-3f2a
+{:ok true, :nodes 4, :head "9c1f..."}   ; intact
+
+# tamper with log.edn ...
+$ bb daglog verify 2026-08-26-score-3f2a
+daglog: verification FAILED: chain broken</code></pre>
+<p>A checkpoint you cannot trust is worse than no checkpoint. Git solved this decades ago; agent state is finally catching up.</p>
+<h2 id="layer-3-the-traffic-proxy-store">Layer 3: The Traffic Proxy Store</h2>
+<p>Layers one and two record your agent’s <em>thinking</em>. Layer three records the <em>world’s answers</em> — and it is what makes <strong>zero-token replay</strong> possible.</p>
+<p>A lightweight sidecar proxy sits between the agent and the network. Every outbound call passes through, and the proxy keeps its own key-value database (a flat binary file or SQLite):</p>
+<ul>
+<li><strong>Key:</strong> SHA-256 of HTTP method + normalized URL + request body</li>
+<li><strong>Value:</strong> the raw response — body, headers, status code</li>
+</ul>
+<p>During replay, the engine intercepts outbound requests before they leave the machine, computes the hash, and serves the stored response back <strong>in microseconds</strong>. No API bill. No rate limit. No flaky third party changing the answer mid-debug.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Live re-run</th>
+<th>Zero-token replay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost</td>
+<td>tokens + API quota per attempt</td>
+<td>~0</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>seconds per call</td>
+<td>microseconds per lookup</td>
+</tr>
+<tr>
+<td>Determinism</td>
+<td>provider can drift</td>
+<td>byte-identical responses</td>
+</tr>
+<tr>
+<td>Works offline</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Honest status: layers one and two exist in my repo today, and layer three just landed too — as a <strong>zero-dependency file-CAS trace store</strong>: <code>trace-put</code> records any request/response pair keyed by <code>SHA256(METHOD | normalized URL | body)</code>, <code>trace-get</code> serves it back byte-identical after param reordering or a host-case change, and a <code>with-replay</code> wrapper makes any fetch function replay-aware in one line. The intercepting sidecar proxy is deliberately deferred; the store is the interface.</p>
+<h2 id="side-by-side">Side-by-Side</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Mutable JSON frameworks</th>
+<th>Immutable DAG engine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In-RAM state</td>
+<td>full dictionaries copied or mutated in place</td>
+<td>shared pointer tree (<strong>HAMT</strong>), memory scales near O(1)</td>
+</tr>
+<tr>
+<td>Checkpoints</td>
+<td>duplicated JSON blobs into SQL/NoSQL every super-step</td>
+<td>append-only delta log + SHA-256 deduplicated blob store (<strong>CAS</strong>)</td>
+</tr>
+<tr>
+<td>Heavy payloads</td>
+<td>re-serialized into every snapshot</td>
+<td>hashed once, referenced everywhere</td>
+</tr>
+<tr>
+<td>Network traces</td>
+<td>logged out-of-band to cloud SaaS (LangSmith, Langfuse)</td>
+<td>captured locally in a proxy KV/SQLite store</td>
+</tr>
+<tr>
+<td>Replay</td>
+<td>pull blobs, hope they match, pay tokens</td>
+<td>deterministic rewalk, zero tokens</td>
+</tr>
+<tr>
+<td>Tamper-evidence</td>
+<td>none — rows are mutable</td>
+<td>chained head hash — any edit fails verify</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern across all six rows: traditional designs pay repeatedly for information that was already known, and trust whatever comes back.</p>
+<h2 id="why-i-care-more-than-the-benchmarks">Why I Care More Than the Benchmarks</h2>
+<p>Debugging an agent is archaeology. You find out something went wrong hours later, and you want to ask exactly three questions: what did the agent see, what did it do, and would it do it again?</p>
+<p>Blob databases make those questions expensive. The three-layer design makes them cheap — and the chained hash adds something dashboards never offer: <strong>proof that the evidence was not edited after the fact</strong>.</p>
+<p>My research converged on a verdict I keep re-verifying: agents need flight recorders, not more dashboards.</p>
+<p>Takeaway: stop storing what changed everywhere else — store what changed, hash what stayed, and replay without asking anyone for permission.</p>
+<hr />
+<p><em>Built today:</em> <strong>daglog</strong> — a single Babashka script (<code>init / step / verify / replay / diff / export / trace-put / trace-get</code>), zero dependencies, first instrumented agent being my own job bot. All three layers are real now.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

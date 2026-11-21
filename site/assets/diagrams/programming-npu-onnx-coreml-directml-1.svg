@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1347 82" width="1347" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(95.78,41)"><rect x="-87.78" y="-33" width="175.57" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ONNX
+Runtime</tspan><tspan x="0" y="16.1">(Common
+Runtime)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(287.56,41)"><rect x="-63.99" y="-33" width="127.98" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CoreML
+EP</tspan><tspan x="0" y="16.1">→ Apple
+ANE</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(465.31,41)"><rect x="-73.76" y="-33" width="147.52" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Vitis
+AI EP</tspan><tspan x="0" y="16.1">→ AMD XDNA
+2</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(676.85,41)"><rect x="-97.78" y="-33" width="195.55" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">QNN
+EP</tspan><tspan x="0" y="16.1">→ Qualcomm
+Hexagon</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(887.07,41)"><rect x="-72.45" y="-33" width="144.9" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">OpenVINO
+EP</tspan><tspan x="0" y="16.1">→ Intel AI
+Boost</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1075.94,41)"><rect x="-76.42" y="-33" width="152.85" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">DirectML
+EP</tspan><tspan x="0" y="16.1">→ Windows
+NPU</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1265.68,41)"><rect x="-73.31" y="-33" width="146.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">WebNN
+EP</tspan><tspan x="0" y="16.1">→ Browser NPU</tspan></text></g></g>
+</svg>

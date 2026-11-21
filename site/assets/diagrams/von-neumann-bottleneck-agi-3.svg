@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1232 124" width="1232" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(114.03,62)"><rect x="-106.03" y="-24" width="212.06" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Chips
+from the APU
+post</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(367.21,62)"><rect x="-107.14" y="-43.5" width="214.29" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Ryzen
+7 7730U</tspan><tspan x="0" y="5.6">CPU + GPU on same
+die</tspan><tspan x="0" y="26.6">infinity Fabric
+coheren…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(628.58,62)"><rect x="-114.22" y="-43.5" width="228.45" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Apple
+M4</tspan><tspan x="0" y="5.6">CPU + GPU + NPU on
+one</tspan><tspan x="0" y="26.6">SoC unified LPDDR5x
+ST…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(893.39,62)"><rect x="-110.59" y="-54" width="221.18" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">NVIDIA
+H200</tspan><tspan x="0" y="-4.9">Tensor Cores +
+CUDA</tspan><tspan x="0" y="16.1">Cores HBM3e @ 4.8
+TB/s</tspan><tspan x="0" y="37.1">ST…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1133.58,62)"><rect x="-89.6" y="-54" width="179.2" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">XDNA
+2 NPU</tspan><tspan x="0" y="-4.9">Systolic array,
+no</tspan><tspan x="0" y="16.1">fetch/decode
+STILL:</tspan><tspan x="0" y="37.1">weight…</tspan></text></g></g>
+</svg>

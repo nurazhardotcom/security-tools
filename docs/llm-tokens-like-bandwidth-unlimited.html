@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Will LLM Tokens Become Like Bandwidth — Abundant and Cheap? — nurazhar.com</title><meta content="Mapping the submarine cable story to LLM inference — competition, open-source, and whether tokens will ever be &quot;unlimited&quot; like bandwidth." name="description" /><link href="https://nurazhar.com/llm-tokens-like-bandwidth-unlimited" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Will LLM Tokens Become Like Bandwidth — Abundant and Cheap? — nurazhar.com" property="og:title" /><meta content="Mapping the submarine cable story to LLM inference — competition, open-source, and whether tokens will ever be &quot;unlimited&quot; like bandwidth." property="og:description" /><meta content="https://nurazhar.com/llm-tokens-like-bandwidth-unlimited" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Will LLM Tokens Become Like Bandwidth — Abundant and Cheap? — nurazhar.com" name="twitter:title" /><meta content="Mapping the submarine cable story to LLM inference — competition, open-source, and whether tokens will ever be &quot;unlimited&quot; like bandwidth." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Will LLM Tokens Become Like Bandwidth — Abundant and Cheap?","description":"Mapping the submarine cable story to LLM inference — competition, open-source, and whether tokens will ever be \\"unlimited\\" like bandwidth.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/llm-tokens-like-bandwidth-unlimited"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Will LLM Tokens Become Like Bandwidth — Abundant and Cheap?</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-llm">llm</a><a class="post-tag" href="tag-ai">ai</a><a class="post-tag" href="tag-economics">economics</a><a class="post-tag" href="tag-infrastructure">infrastructure</a><a class="post-tag" href="tag-inference">inference</a><a class="post-tag" href="tag-pricing">pricing</a></span></div></header><div class="post-content"><p>The same dynamics are emerging in LLM inference. Here’s the mapping, and where it breaks.</p>
+<hr />
+<h2 id="the-analogy">The Analogy</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Submarine Cables</th>
+<th>LLM Inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fibre-optic cable</td>
+<td>GPU cluster running a model</td>
+</tr>
+<tr>
+<td>Cable capacity (bandwidth)</td>
+<td>Compute capacity (FLOPs)</td>
+</tr>
+<tr>
+<td>Cable consortium</td>
+<td>Model provider (OpenAI, Anthropic, Google, Meta)</td>
+</tr>
+</tbody>
+</table>
+<p>| Submarine Cables | LLM Inference |</p>
+<p>| Submarine Cables | LLM Inference |</p>
+<p>| Submarine Cables | LLM Inference |</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Submarine Cables</th>
+<th>LLM Inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—————–</td>
+<td>—————</td>
+</tr>
+<tr>
+<td>Submarine Cables</td>
+<td>LLM Inference</td>
+</tr>
+<tr>
+<td>—————–</td>
+<td>—————</td>
+</tr>
+<tr>
+<td>—————–</td>
+<td>—————</td>
+</tr>
+<tr>
+<td>Submarine Cables</td>
+<td>LLM Inference</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Submarine Cables</th>
+<th>LLM Inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—————–</td>
+<td>—————</td>
+</tr>
+<tr>
+<td>—————–</td>
+<td>—————</td>
+</tr>
+<tr>
+<td>Landing station</td>
+<td>Data centre / API endpoint</td>
+</tr>
+<tr>
+<td>Terrestrial backhaul</td>
+<td>Model architecture / context window</td>
+</tr>
+<tr>
+<td>Price per Mbps</td>
+<td>Price per token</td>
+</tr>
+<tr>
+<td>Unlimited bandwidth</td>
+<td>Unlimited tokens</td>
+</tr>
+</tbody>
+</table>
+<p>Both are infrastructure layers where the cost structure is: <strong>high fixed cost to build, near-zero marginal cost to serve</strong> — but only beyond a certain threshold.</p>
+<hr />
+<h2 id="why-bandwidth-became-cheap">Why Bandwidth Became Cheap</h2>
+<p>Bandwidth got cheap because:</p>
+<ol>
+<li><strong>Fibre is abundant</strong> — once the cable is laid, sending one more photon costs essentially nothing. The marginal cost of one more bit is zero.</li>
+<li><strong>Competition</strong> — multiple cables to the same destination means carriers compete on price. Singapore → US has Bifrost, Echo, SEA-US — three separate systems.</li>
+<li><strong>No quality differentiation</strong> — a bit carried by Bifrost is the same bit carried by Echo. It’s a pure commodity.</li>
+<li><strong>Supply exploded</strong> — newer cables (Bifrost, Echo, Apricot) each add 200+ Tbps capacity. Demand grows but supply grows faster.</li>
+<li><strong>Hyperscalers overbuild</strong> — Google and Meta build their own cables. They don’t need to make a profit on the cable itself; it enables their core business.</li>
+</ol>
+<h2 id="why-tokens-are-getting-cheaper">Why Tokens Are Getting Cheaper</h2>
+<p>The same forces are at play:</p>
+<ol>
+<li><strong>GPU compute is getting cheaper</strong> — H100 → B200 → next-gen, each generation more FLOPs per dollar. Inference optimization (speculative decoding, quantization, KV-cache tricks) multiplies the effective throughput.</li>
+<li><strong>Competition</strong> — OpenAI, Anthropic, Google, Meta, Mistral, DeepSeek, and dozens of open-source providers compete on price. GPT-4o mini, Claude Haiku, Gemini Flash, Llama 3 — all racing to the bottom on per-token cost.</li>
+<li><strong>Open-source creates a price floor</strong> — Llama 3.1 405B is free to serve if you have GPUs. The API providers can’t price above your self-hosting cost by much. This is the same dynamic as “I could land my own cable at Tuas” keeping Singtel’s wholesale rates honest.</li>
+<li><strong>Hyperscalers don’t need to profit on inference</strong> — Google serves Gemini cheaper than pure-play AI companies because it unlocks Search, Cloud, and Ads revenue. Meta gives Llama away for free because it defends their social graph. Same as Google and Meta building cables — it’s an enabler, not a profit centre.</li>
+<li><strong>Supply is exploding</strong> — new GPU clusters come online monthly. The compute supply curve is steepening.</li>
+</ol>
+<h3 id="current-pricing-trajectory">Current Pricing Trajectory</h3>
+<p>Since GPT-3 (2020) to today (2026):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Tokens per $1</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-3 (2020)</td>
+<td>~700</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GPT-3.5 (2022)</td>
+<td>~20,000</td>
+<td>~30x cheaper</td>
+</tr>
+<tr>
+<td>GPT-4o mini (2024)</td>
+<td>~15,000,000</td>
+<td>~20,000x cheaper</td>
+</tr>
+<tr>
+<td>Frontier models (2026)</td>
+<td>~5,000,000+</td>
+<td>Continuing trend</td>
+</tr>
+</tbody>
+</table>
+<p>In six years, token cost dropped ~20,000x. That’s faster than Moore’s Law ever was.</p>
+<hr />
+<h2 id="where-the-analogy-breaks">Where the Analogy Breaks</h2>
+<h3 id="commodity-vs-quality-differentiation">Commodity vs Quality Differentiation</h3>
+<p>A bit is a bit. A token from GPT-4 is not the same as a token from Llama 3. Quality, reasoning ability, latency, context window — these differentiate tokens in a way that doesn’t exist for bandwidth.</p>
+<p>This means <strong>tokens will never be a perfect commodity</strong>. The top-tier reasoning model will always command a premium over a fast small model, just like fresh salmon costs more than canned tuna.</p>
+<h3 id="marginal-cost-floor">Marginal Cost Floor</h3>
+<p>Bandwidth marginal cost is truly zero — the laser is already on, sending more pulses costs nothing. Inference marginal cost is the GPU energy + amortised hardware. For a frontier model on H100s:</p>
+<ul>
+<li>Energy per token: ~0.001 Wh → ~$0.0000001 at industrial rates</li>
+<li>Hardware amortisation per token: ~$0.000001</li>
+<li>Total marginal cost: ~$0.000001 per token (frontier) — not zero, but very small</li>
+</ul>
+<p>The floor exists but it’s low.</p>
+<h3 id="latency-constraints">Latency Constraints</h3>
+<p>Bandwidth is a rate (Mbps). Tokens are a rate (TPS) with a latency requirement. You can’t batch arbitrarily to drive down cost if the user expects a response in &lt;1 second. This prevents the full “fill the pipe” economics of bandwidth.</p>
+<h3 id="model-training-fixed-cost">Model Training Fixed Cost</h3>
+<p>Every cable consortium pays ~$300-700M to build the cable, then recoups over 25 years. Every AI company pays $100M-1B to train a frontier model, then recoups over ~1-2 years. The shorter recoup window means pricing is more sensitive to training costs.</p>
+<p>Open-source eliminates this entirely (Meta spends on training, you spend on inference only).</p>
+<hr />
+<h2 id="the-likely-outcome">The Likely Outcome</h2>
+<p><strong>Commodity inference becomes very cheap but not free.</strong> Think:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Price per million tokens</th>
+<th>Analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fast small model (Llama 3 8B, GPT-4o mini)</td>
+<td>~$0.01-0.05</td>
+<td>Residential broadband</td>
+</tr>
+<tr>
+<td>Good medium model (Claude Sonnet, Gemini Pro)</td>
+<td>~$0.10-0.50</td>
+<td>Business fibre</td>
+</tr>
+<tr>
+<td>Frontier reasoning (GPT-5, Claude Opus)</td>
+<td>~$1-5</td>
+<td>Dedicated international circuit</td>
+</tr>
+</tbody>
+</table>
+<p>The gap between tiers will compress over time as distillation and architecture improvements push frontier quality into smaller models.</p>
+<p><strong>Unlimited tokens will exist — with caveats.</strong> Several providers already offer “unlimited” at a monthly subscription (e.g., $20/month for capped access to fast models). This is exactly the residential broadband model — unlimited at 100 Mbps, but Gigabit costs extra.</p>
+<p>The true unlimited scenario (any model, any volume, $0 marginal cost) requires:</p>
+<ol>
+<li><strong>Model training cost approaches zero</strong> — either via open-source or 10,000x training efficiency gains</li>
+<li><strong>GPU energy cost approaches zero</strong> — requires energy abundance (fusion/solar overbuild)</li>
+<li><strong>Latency ceases to be a constraint</strong> — agents queue work asynchronously (already happening)</li>
+<li><strong>Quality commoditisation</strong> — either all models converge to similar capability, or the premium tier becomes so cheap it doesn’t matter</li>
+</ol>
+<p>Condition 4 is already happening (model convergence). Condition 3 is happening (agentic workflows). Conditions 1-2 are physics and engineering timelines — likely 5-10 years.</p>
+<hr />
+<h2 id="the-cable-map-lesson">The Cable Map Lesson</h2>
+<p>The submarine cable map shows 28 cables landing in Singapore because the government made it easy, the hyperscalers needed capacity, and competition drove prices down.</p>
+<p>The LLM inference market has the same structural forces:</p>
+<ul>
+<li><strong>Regulatory openness</strong> (open-source is allowed everywhere, no permission required)</li>
+<li><strong>Hyperscaler overbuild</strong> (Google/Meta/Microsoft don’t need inference to be a profit centre)</li>
+<li><strong>Competition across layers</strong> (infrastructure, model, application)</li>
+<li><strong>Supply growing faster than demand</strong> (more GPUs, better architectures, optimised serving)</li>
+</ul>
+<p>The cables took 150 years to get to 28 lines on a map. The LLM market did the same in 5 years. Token prices will follow the bandwidth curve — maybe faster.</p>
+<hr />
+<h2 id="bottom-line">Bottom Line</h2>
+<p>Will tokens be “unlimited”? In the same way bandwidth is “unlimited” — yes, for the commodity tier, within reasonable usage, with a monthly cap. For frontier reasoning, you’ll pay a premium, but that premium will drop 10-100x over the next 3 years.</p>
+<p>The submarine cable analogy holds: <strong>infrastructure competition drives price to marginal cost, and hyperscaler vertical integration accelerates the race to the bottom.</strong> The only limit is the energy cost of flipping the transistors.</p>
+<hr />
+<p><em>Pricing data from public API pages, 2020-2026. Bandwidth economics from TeleGeography and IMDA. The author runs inference locally for some workloads and pays for frontier APIs for others — the optimal split is itself a function of these economics.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

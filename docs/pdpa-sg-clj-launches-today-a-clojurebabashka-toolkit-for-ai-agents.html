@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>pdpa-sg-clj: Compliance-as-Code for Singapore's PDPA, Readable by AI Agents — nurazhar.com</title><meta content="A new public Clojure + Babashka toolkit that turns the 11 Singapore PDPA obligations into a self-ticking checklist, a Mod-11 NRIC redactor, and a ripgrep-backed scanner an AI agent can read end-to-end." name="description" /><link href="https://nurazhar.com/pdpa-sg-clj-launches-today-a-clojurebabashka-toolkit-for-ai-agents" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="pdpa-sg-clj: Compliance-as-Code for Singapore&apos;s PDPA, Readable by AI Agents — nurazhar.com" property="og:title" /><meta content="A new public Clojure + Babashka toolkit that turns the 11 Singapore PDPA obligations into a self-ticking checklist, a Mod-11 NRIC redactor, and a ripgrep-backed scanner an AI agent can read end-to-end." property="og:description" /><meta content="https://nurazhar.com/pdpa-sg-clj-launches-today-a-clojurebabashka-toolkit-for-ai-agents" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="pdpa-sg-clj: Compliance-as-Code for Singapore&apos;s PDPA, Readable by AI Agents — nurazhar.com" name="twitter:title" /><meta content="A new public Clojure + Babashka toolkit that turns the 11 Singapore PDPA obligations into a self-ticking checklist, a Mod-11 NRIC redactor, and a ripgrep-backed scanner an AI agent can read end-to-end." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"pdpa-sg-clj: Compliance-as-Code for Singapore's PDPA, Readable by AI Agents","description":"A new public Clojure + Babashka toolkit that turns the 11 Singapore PDPA obligations into a self-ticking checklist, a Mod-11 NRIC redactor, and a ripgrep-backed scanner an AI agent can read end-to-end.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/pdpa-sg-clj-launches-today-a-clojurebabashka-toolkit-for-ai-agents"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">pdpa-sg-clj: Compliance-as-Code for Singapore's PDPA, Readable by AI Agents</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-pdpa">pdpa</a><a class="post-tag" href="tag-singapore">singapore</a><a class="post-tag" href="tag-compliance-as-code">compliance-as-code</a><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-ai-agents">ai-agents</a><a class="post-tag" href="tag-mermaid">mermaid</a></span></div></header><div class="post-content"><p>I turned to Buffy and asked the question that should always come before any compliance review — the one-word version:</p>
+<blockquote>
+<p>“give 1 word compliance or not”</p>
+</blockquote>
+<p>The answer was <strong>non-compliant</strong>.</p>
+<p>It was technically true. There were gaps in my planning should any of those repos ever go live ingesting real personal data. But it was the wrong <em>kind</em> of true. The word implied a moral failing where only an engineering choice was missing.</p>
+<p>I asked the next question — the one that separates “audit” from “anxiety”:</p>
+<blockquote>
+<p>“so we are 100% compliant?”</p>
+</blockquote>
+<p>The answer was <strong>yes</strong> — for the display-only state the repos actually lived in. No real users, no live services, no personal data flowing. PDPA does not apply until someone starts collecting, using, or disclosing personal data in Singapore.</p>
+<p>That gap — the gap between “engineered but not deployed” and “actually handling users” — is where today’s tooling fails. Compliance is handled by policy PDFs that nobody reads at code review time. Checklist spreadsheets that drift from the codebase as it evolves. Consulting engagements that produce a document which is stale by Friday.</p>
+<p>What if compliance were a <strong>read-through artifact</strong> instead? A single repo you point an AI agent at, where the agent reads top-to-bottom, ticks the right boxes, and walks away compliant — for the 11 PDPA obligations that haven’t changed materially since 2012.</p>
+<p>That repo shipped yesterday. It’s called <strong>pdpa-sg-clj</strong>, and this post is its autobiography.</p>
+<hr />
+<h2 id="section-1-code-as-policy-architecture-and-the-auto-tick-pattern">1. Code as Policy: Architecture and the Auto-Tick Pattern</h2>
+<h3 id="why-compliance-as-code-not-compliance-as-policy">Why Compliance-as-Code, Not Compliance-as-Policy</h3>
+<p>Singapore’s Personal Data Protection Act (2012, last revised 2026) puts 11 obligations on every organisation that processes personal data. They don’t change often. They aren’t subjective. The PDPC publishes them plainly. And yet organisations routinely fail compliance audits — not because they don’t know the rules, but because the rules live in documents that the code does not enforce.</p>
+<p>The same 11 obligations, encoded so a build-step can read them:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2909 103" width="2909" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(114.93,51.5)"><rect x="-106.93" y="-43.5" width="213.86" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Singapore PDPA</tspan><tspan x="0" y="5.6">Personal Data Protection</tspan><tspan x="0" y="26.6">Act (11 Obligations)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(373.44,51.5)"><rect x="-111.58" y="-33" width="223.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">1. Consent</tspan><tspan x="0" y="16.1">explicit opt-in + withdrawal</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(638.37,51.5)"><rect x="-113.34" y="-43.5" width="226.69" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">10. Data Breach Notificati…</tspan><tspan x="0" y="5.6">≤ 3 days from assessment</tspan><tspan x="0" y="26.6">(PDPA §26D) to PDPC</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(896.42,51.5)"><rect x="-104.7" y="-33" width="209.41" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">11. Accountability / DPO</tspan><tspan x="0" y="16.1">designate + publish</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1134.26,51.5)"><rect x="-93.14" y="-33" width="186.29" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">2. Purpose Limitation</tspan><tspan x="0" y="16.1">no repurposing</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1358.77,51.5)"><rect x="-91.36" y="-33" width="182.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">3. Notification</tspan><tspan x="0" y="16.1">disclose at collection</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1566.15,51.5)"><rect x="-76.02" y="-33" width="152.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">4. Accuracy</tspan><tspan x="0" y="16.1">validate + rectify</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1794.89,51.5)"><rect x="-112.71" y="-43.5" width="225.42" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">5. Protection</tspan><tspan x="0" y="5.6">encryption + RBAC + audit</tspan><tspan x="0" y="26.6">logs</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(2045.64,51.5)"><rect x="-98.04" y="-33" width="196.08" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">6. Retention Limitation</tspan><tspan x="0" y="16.1">anonymise when done</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2295.43,51.5)"><rect x="-111.75" y="-43.5" width="223.5" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">7. Transfer Limitation (§2…</tspan><tspan x="0" y="5.6">comparable standard</tspan><tspan x="0" y="26.6">overseas</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2546.54,51.5)"><rect x="-99.36" y="-33" width="198.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">8. Access &amp; Correction</tspan><tspan x="0" y="16.1">DSR endpoints</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2793.27,51.5)"><rect x="-107.37" y="-33" width="214.74" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">9. Withdrawal of Consent</tspan><tspan x="0" y="16.1">as easy as opt-in</tspan></text></g></g> </svg></figure>
+<blockquote>
+<p><strong>Note:</strong> The 3-day breach notification clock starts at the <strong>assessment</strong> of notifiability (not discovery), governed by an “as soon as practicable” floor. The 31 Dec 2026 deadline phases out NRIC for <strong>authentication</strong> (logins/passwords), distinct from the older 2018 display-masking rules.</p>
+</blockquote>
+<p>The toolkit’s job is to make each of those 11 obligations a runnable check. Some — the scanner obligations like “no hardcoded secrets” — can be performed by code. Some — the documentation obligations like “publish a Privacy Policy” — must be performed by humans but can be <strong>autoticked</strong> when the human publishes the proof file.</p>
+<p>That bifurcation is the central architectural idea. Anything a scanner can verify gets a <code>&lt;!-- agent:verify-X --&gt;</code> marker in CHECKLIST.md, and <code>bb audit</code> ticks it for you. Anything only humans can verify stays manual. The scanner does the boring work; the human does the judgement work.</p>
+<hr />
+<h3 id="repository-anatomy">Repository Anatomy</h3>
+<p>The repo lives at <code>nurazhardotcom/pdpa-sg-clj</code>. Here’s how it’s organised:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2839 103" width="2839" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(98.7,51.5)"><rect x="-90.7" y="-33" width="181.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">pdpa.audit</tspan><tspan x="0" y="16.1">orchestrator + report</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(283.41,51.5)"><rect x="-54.02" y="-33" width="108.03" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">pdpa.core</tspan><tspan x="0" y="16.1">public API</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(468.82,51.5)"><rect x="-91.39" y="-43.5" width="182.78" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CONFIG</tspan><tspan x="0" y="5.6">deps.edn + bb.edn +</tspan><tspan x="0" y="26.6">.gitignore</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(716.01,51.5)"><rect x="-115.8" y="-33" width="231.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">pdpa.checklist</tspan><tspan x="0" y="16.1">CHECKLIST.md auto-ticker</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(975.6,51.5)"><rect x="-103.79" y="-43.5" width="207.58" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">DOCS</tspan><tspan x="0" y="5.6">README, CHECKLIST,</tspan><tspan x="0" y="26.6">ARCHITECTURE</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1198.31,51.5)"><rect x="-78.92" y="-33" width="157.84" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">EXAMPLES</tspan><tspan x="0" y="16.1">end-to-end demo</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1389.92,51.5)"><rect x="-72.69" y="-33" width="145.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">pdpa.init</tspan><tspan x="0" y="16.1">template copier</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1600.63,51.5)"><rect x="-98.02" y="-43.5" width="196.05" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">pdpa.nric</tspan><tspan x="0" y="5.6">Mod-11 algorithm (hex</tspan><tspan x="0" y="26.6">false-positive guard)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1835.58,51.5)"><rect x="-96.92" y="-33" width="193.84" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">pdpa.policy</tspan><tspan x="0" y="16.1">template loader + filler</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2105.65,51.5)"><rect x="-133.15" y="-24" width="266.3" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PRIVACY_POLICY.template.md</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2403.49,51.5)"><rect x="-124.69" y="-24" width="249.38" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">DPO_CONTACT.template.md</text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2699.53,51.5)"><rect x="-131.35" y="-24" width="262.7" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">CONSENT_FORM.template.md</text></g></g> </svg></figure>
+<p>The architecture is intentionally flat. Each namespace has one responsibility and a name that matches its noun. A call-graph walks from <code>pdpa.core</code> straight down through <code>pdpa.redact → pdpa.nric</code>, <code>pdpa.scan → pdpa.nric</code>, <code>pdpa.audit → pdpa.scan + pdpa.checklist</code>, and so on.</p>
+<p>The Babashka CLI surface maps one task to one namespace:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2442 124" width="2442" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(113.14,62)"><rect x="-105.14" y="-43.5" width="210.27" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">bb about</tspan><tspan x="0" y="5.6">prints PDPA rule version</tspan><tspan x="0" y="26.6">stamp</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(362.54,62)"><rect x="-104.26" y="-33" width="208.53" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">bb audit path</tspan><tspan x="0" y="16.1">scan + auto-tick + report</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(562.16,62)"><rect x="-55.36" y="-24" width="110.72" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">pdpa.audit</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(752.9,62)"><rect x="-95.38" y="-33" width="190.75" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">bb checklist</tspan><tspan x="0" y="16.1">obligation status table</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(956.96,62)"><rect x="-68.69" y="-24" width="137.38" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">pdpa.checklist</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1163.23,62)"><rect x="-97.58" y="-54" width="195.17" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">requires pdpa.nric-test</tspan><tspan x="0" y="-4.9">pdpa.redact-test</tspan><tspan x="0" y="16.1">pdpa.checklist-test</tspan><tspan x="0" y="37.1">pdpa.sca…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1364.62,62)"><rect x="-63.8" y="-24" width="127.6" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">pdpa.version</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1557.57,62)"><rect x="-89.15" y="-33" width="178.3" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">bb dpo name email</tspan><tspan x="0" y="16.1">generate DPO page</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1788.53,62)"><rect x="-101.81" y="-43.5" width="203.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">bb init directory</tspan><tspan x="0" y="5.6">copies CHECKLIST + 7</tspan><tspan x="0" y="26.6">templates</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(1978.58,62)"><rect x="-48.24" y="-24" width="96.48" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">pdpa.init</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2125.28,62)"><rect x="-58.46" y="-24" width="116.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">pdpa.policy</text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2328.46,62)"><rect x="-104.71" y="-33" width="209.42" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">bb redact file</tspan><tspan x="0" y="16.1">Mod-11 + phone + email</tspan></text></g></g> </svg></figure>
+<p>Every task uses <code>(requiring-resolve 'pdpa.x/y)</code> so each invocation loads only the namespace it needs. Startup time on cold <code>bb</code> is sub-second.</p>
+<hr />
+<h3 id="the-checklistmd-pattern">The CHECKLIST.md Pattern</h3>
+<p>CHECKLIST.md is the heart of the toolkit. It’s a single Markdown file with <code>- [ ]</code> boxes for each obligation. Boxes that the scanner can verify have an HTML comment marker, like <code>&lt;!-- agent:verify-protection --&gt;</code>. The auto-tick logic reads both the file and the scan results in one pass:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-sequence" viewBox="0 0 1021 515" width="1021" height="515" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="sequence"> <g transform="translate(40,8)"><g class="pele-lifelines" fill="none" stroke="var(--_b)"><path class="pele-lifeline" data-id="p0" d="M0,44V455"/><path class="pele-lifeline" data-id="p1" d="M275.93,44V455"/><path class="pele-lifeline" data-id="p2" d="M515.72,44V455"/><path class="pele-lifeline" data-id="p3" d="M692.84,44V455"/><path class="pele-lifeline" data-id="p4" d="M796.84,44V455"/><path class="pele-lifeline" data-id="p5" d="M940.92,44V455"/></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-message" data-id="i0"><path d="M0,87H268.93"/><path class="pele-marker" d="M275.93,87L267.93,90.36L267.93,83.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i1"><path d="M275.93,124H508.72"/><path class="pele-marker" d="M515.72,124L507.72,127.36L507.72,120.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i2"><path d="M515.72,176H685.84"/><path class="pele-marker" d="M692.84,176L684.84,179.36L684.84,172.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i3"><path d="M692.84,213H522.72"/><path class="pele-marker" d="M515.72,213L523.72,209.64L523.72,216.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i4"><path d="M515.72,250H282.93"/><path class="pele-marker" d="M275.93,250L283.93,246.64L283.93,253.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i5"><path d="M275.93,287H789.84"/><path class="pele-marker" d="M796.84,287L788.84,290.36L788.84,283.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i6"><path d="M796.84,324H933.92"/><path class="pele-marker" d="M940.92,324L932.92,327.36L932.92,320.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i7"><path d="M796.84,361H282.93"/><path class="pele-marker" d="M275.93,361L283.93,357.64L283.93,364.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i8"><path d="M275.93,398H933.92"/><path class="pele-marker" d="M940.92,398L932.92,401.36L932.92,394.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i9"><path d="M275.93,435H7"/><path class="pele-marker" d="M0,435L8,431.64L8,438.36Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="i0"><text x="137.97" y="77.4" text-anchor="middle">bb audit ./your-project</text></g><g class="pele-edge-label" data-id="i1"><text x="395.83" y="114.4" text-anchor="middle">scan(path)</text></g><g class="pele-edge-label" data-id="i2"><text text-anchor="middle" xml:space="preserve"><tspan x="604.28" y="149.9">spawn ripgrep</tspan><tspan x="604.28" y="167.9">(stderr -&gt; parent to av…</tspan></text></g><g class="pele-edge-label" data-id="i3"><text x="604.28" y="203.4" text-anchor="middle">NDJSON matches {</text></g><g class="pele-edge-label" data-id="i4"><text x="395.83" y="240.4" text-anchor="middle">{:counts {:critical 0 :high 0 …} :cl…</text></g><g class="pele-edge-label" data-id="i5"><rect x="415.75" y="264" width="241.28" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="536.39" y="277.4" text-anchor="middle">auto-tick(checklist-md, scan-result, e…</text></g><g class="pele-edge-label" data-id="i6"><text x="868.88" y="314.4" text-anchor="middle">rewrite - [ ] -&gt; - [x]</text></g><g class="pele-edge-label" data-id="i7"><rect x="457.53" y="338" width="157.72" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="536.39" y="351.4" text-anchor="middle">ticked markdown string {</text></g><g class="pele-edge-label" data-id="i8"><text x="608.43" y="388.4" text-anchor="middle">spit(only if delta)</text></g><g class="pele-edge-label" data-id="i9"><text x="137.97" y="425.4" text-anchor="middle">print ✅ 0 CRITICAL + 0 HIGH findings {</text></g></g><g class="pele-nodes"><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p0"><rect x="-32" y="455" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="482.6" text-anchor="middle">p0</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p1"><rect x="243.93" y="455" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="275.93" y="482.6" text-anchor="middle">p1</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p2"><rect x="483.72" y="455" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="515.72" y="482.6" text-anchor="middle">p2</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p3"><rect x="660.84" y="455" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="692.84" y="482.6" text-anchor="middle">p3</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p4"><rect x="764.84" y="455" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="796.84" y="482.6" text-anchor="middle">p4</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p5"><rect x="908.92" y="455" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="940.92" y="482.6" text-anchor="middle">p5</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p0"><rect x="-32" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="27.6" text-anchor="middle">p0</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p1"><rect x="243.93" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="275.93" y="27.6" text-anchor="middle">p1</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p2"><rect x="483.72" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="515.72" y="27.6" text-anchor="middle">p2</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p3"><rect x="660.84" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="692.84" y="27.6" text-anchor="middle">p3</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p4"><rect x="764.84" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="796.84" y="27.6" text-anchor="middle">p4</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p5"><rect x="908.92" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="940.92" y="27.6" text-anchor="middle">p5</text></g></g></g> </svg></figure>
+<p>Here’s a snippet from <code>CHECKLIST.md</code> to make it concrete:</p>
+<pre class="markdown"><code>### Protection Obligation
+
+- [ ] **Encryption at rest** for personal-data fields (AES-256 or equivalent)
+- [ ] **Encryption in transit** (TLS ≥ 1.2)
+- [ ] Access control (RBAC) with quarterly access-list review
+&lt;!-- agent:verify-protection --&gt;
+- [ ] **No hardcoded secrets** in tracked files
+- [ ] **No raw NRICs** in code — `pdpa.redact` strips them
+
+### Accountability / DPO Designation Obligation
+
+- [ ] **DPO named** with full name + business email — see `policies/DPO_CONTACT.md`
+&lt;!-- agent:verify-dpo --&gt;
+- [ ] DPO contact published on homepage footer</code></pre>
+<p>The scanner guarantees canonical protection when:
+- 0 CRITICAL NRIC leaks in code
+- 0 HIGH severity credential leaks  
+- A file named <code>SECURITY_HARDENING.md</code> exists in the project root</p>
+<p>When all three are true, the box under <code>&lt;!-- agent:verify-protection --&gt;</code> flips to <code>[x]</code>. The other four boxes in that section are still manual, because encryption design and RBAC audit policy aren’t things a scanner can determine from a file walk.</p>
+<p>The split — <em>what a scanner can verify</em> vs <em>what only humans can verify</em> — is the design discipline.</p>
+<hr />
+<h2 id="section-2-the-technical-deep-dive-validation-redaction-and-audit">2. The Technical Deep-Dive: Validation, Redaction, and Audit</h2>
+<h3 id="the-mod-11-algorithm-and-false-positives">The Mod-11 Algorithm and False Positives</h3>
+<p>Singapore NRIC validation is one of those algorithms that looks trivial but has subtle landmines. The structural regex <code>[STFG]\d{7}[A-Z]</code> matches roughly 1 in every 36M random 9-character windows — including BSV transaction IDs, SHA-256 chunks, and git short hashes. Without a check-digit filter, a structural-match redactor would scream CRITICAL on every repo that touches blockchain code.</p>
+<p>The check-digit algorithm:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1033 82" width="1033" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(42.9,41)"><rect x="-34.9" y="-24" width="69.79" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Start</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(220.91,41)"><rect x="-103.12" y="-24" width="206.24" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Split: prefix + digits + c…</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(467.2,41)"><rect x="-103.17" y="-33" width="206.34" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">S/T path:</tspan><tspan x="0" y="16.1">weights = [2 7 6 5 4 3 2]</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(720.21,41)"><rect x="-109.84" y="-33" width="219.68" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">M path (FIN):</tspan><tspan x="0" y="16.1">weights = [1 2 7 6 5 4 3 2]</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(900.5,41)"><rect x="-30.45" y="-24" width="60.9" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">yes</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(997.84,41)"><rect x="-26.9" y="-24" width="53.79" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">no</text></g></g> </svg></figure>
+<p>Hand-computed reference values used by the test suite:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Input</th>
+<th>Computation</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S0100000J</code></td>
+<td>sum=1×7=7, (7+4)%11=0 → “JZIHGFEDCBA”[0]</td>
+<td>✓ valid</td>
+<td><!-- pdpa:ignore --></td>
+</tr>
+<tr>
+<td><code>F0000002K</code></td>
+<td>sum=2×2=4, (4+4)%11=8 → “XWUTRQPNKLM”[8]</td>
+<td>✓ valid</td>
+<td><!-- pdpa:ignore --></td>
+</tr>
+<tr>
+<td><code>M5000000P</code></td>
+<td>sum=3×1+5×2=13, (13+4)%11=6 → “XWUTRQPNKLM”[6]</td>
+<td>✓ valid</td>
+<td><!-- pdpa:ignore --></td>
+</tr>
+<tr>
+<td><code>S0000000Z</code></td>
+<td>sum=0, (0+4)%11=4 → “JZIHGFEDCBA”[4]=‘G’</td>
+<td>✗ rejected</td>
+</tr>
+<tr>
+<td><code>deadbeef…F</code></td>
+<td>hex — sum is wild, never valid</td>
+<td>✗ rejected</td>
+</tr>
+</tbody>
+</table>
+<p>Why this matters in practice: my BSV transaction-hash-redacting work would have been wrecked by a structural-only regex. Every txid that contains 7 consecutive digits followed by a letter (<code>S/N/T/F/G</code> are common hex letters) would have been redacted as NRIC. The Mod-11 filter reduces that from 1-in-36M to something astronomically lower — only real NRICs pass.</p>
+<hr />
+<h3 id="the-redaction-pipeline">The Redaction Pipeline</h3>
+<p>The redactor runs four stages in fixed order on any text body:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-sequence" viewBox="0 0 550 404" width="550" height="404" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="sequence"> <g transform="translate(40,8)"><g class="pele-lifelines" fill="none" stroke="var(--_b)"><path class="pele-lifeline" data-id="p0" d="M0,44V344"/><path class="pele-lifeline" data-id="p1" d="M165.08,44V344"/><path class="pele-lifeline" data-id="p2" d="M352.08,44V344"/><path class="pele-lifeline" data-id="p3" d="M469.03,44V344"/></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-message" data-id="i0"><path d="M0,87H158.08"/><path class="pele-marker" d="M165.08,87L157.08,90.36L157.08,83.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i1"><path d="M165.08,124H345.08"/><path class="pele-marker" d="M352.08,124L344.08,127.36L344.08,120.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i2"><path d="M352.08,161H172.08"/><path class="pele-marker" d="M165.08,161L173.08,157.64L173.08,164.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i3"><path d="M165.08,198H462.03"/><path class="pele-marker" d="M469.03,198L461.03,201.36L461.03,194.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i4"><path d="M165.08,235H462.03"/><path class="pele-marker" d="M469.03,235L461.03,238.36L461.03,231.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i5"><path d="M165.08,272H462.03"/><path class="pele-marker" d="M469.03,272L461.03,275.36L461.03,268.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i6"><path d="M165.08,324H7"/><path class="pele-marker" d="M0,324L8,320.64L8,327.36Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="i0"><text x="82.54" y="77.4" text-anchor="middle">redact-text(text)</text></g><g class="pele-edge-label" data-id="i1"><text x="258.58" y="114.4" text-anchor="middle">find-valid-nrics(text)</text></g><g class="pele-edge-label" data-id="i2"><text x="258.58" y="151.4" text-anchor="middle">vector of valid NRICs {</text></g><g class="pele-edge-label" data-id="i3"><rect x="195.05" y="175" width="244.01" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="317.06" y="188.4" text-anchor="middle">replace-all(nrics, [REDACTED_NRIC])</text></g><g class="pele-edge-label" data-id="i4"><rect x="179.08" y="212" width="275.95" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="317.06" y="225.4" text-anchor="middle">replace-all(phones, [REDACTED_PHONE])</text></g><g class="pele-edge-label" data-id="i5"><rect x="185.7" y="249" width="262.7" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="317.06" y="262.4" text-anchor="middle">replace-all(emails, [REDACTED_EMAIL])</text></g><g class="pele-edge-label" data-id="i6"><text text-anchor="middle" xml:space="preserve"><tspan x="82.54" y="297.9">{:redacted final</tspan><tspan x="82.54" y="315.9">:counts {nric 2 phon…</tspan></text></g></g><g class="pele-nodes"><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p0"><rect x="-32" y="344" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="371.6" text-anchor="middle">p0</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p1"><rect x="133.08" y="344" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="165.08" y="371.6" text-anchor="middle">p1</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p2"><rect x="320.08" y="344" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="352.08" y="371.6" text-anchor="middle">p2</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p3"><rect x="437.03" y="344" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="469.03" y="371.6" text-anchor="middle">p3</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p0"><rect x="-32" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="27.6" text-anchor="middle">p0</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p1"><rect x="133.08" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="165.08" y="27.6" text-anchor="middle">p1</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p2"><rect x="320.08" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="352.08" y="27.6" text-anchor="middle">p2</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p3"><rect x="437.03" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="469.03" y="27.6" text-anchor="middle">p3</text></g></g></g> </svg></figure>
+<p>Idempotency is verified in tests: calling <code>redact-text</code> on the redacted output returns the same string. The redactor is safe to run in a CI pre-commit hook; running it twice doesn’t double-mangle.</p>
+<p>A worked example:</p>
+<pre class="clojure"><code>(require '[pdpa.redact :as r])
+
+(r/redact-text
+  "User S0100000J contacted us at +65 9123 4567 or alice@acme.com.sg") &lt;!-- pdpa:ignore --&gt;
+;; =&gt; {:redacted
+;;     "User [REDACTED_NRIC] contacted us at [REDACTED_PHONE] or [REDACTED_EMAIL]"
+;;     :counts {:nric 1 :phone 1 :email 1}
+;;     :warnings []}</code></pre>
+<hr />
+<h3 id="orchestrating-the-audit">Orchestrating the Audit</h3>
+<p>When the user demands a single verdict — <em>is this project compliant?</em> — <code>bb audit ./your-project</code> answers in one shot:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-sequence" viewBox="0 0 1081 574" width="1081" height="574" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="sequence"> <g transform="translate(40,8)"><g class="pele-lifelines" fill="none" stroke="var(--_b)"><path class="pele-lifeline" data-id="p0" d="M0,44V514"/><path class="pele-lifeline" data-id="p1" d="M212.18,44V514"/><path class="pele-lifeline" data-id="p2" d="M480.29,44V514"/><path class="pele-lifeline" data-id="p3" d="M584.29,44V514"/><path class="pele-lifeline" data-id="p4" d="M688.29,44V514"/><path class="pele-lifeline" data-id="p5" d="M792.29,44V514"/><path class="pele-lifeline" data-id="p6" d="M896.29,44V514"/><path class="pele-lifeline" data-id="p7" d="M1000.29,44V514"/></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-message" data-id="i0"><path d="M0,87H205.18"/><path class="pele-marker" d="M212.18,87L204.18,90.36L204.18,83.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i1"><path d="M212.18,124H473.29"/><path class="pele-marker" d="M480.29,124L472.29,127.36L472.29,120.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i2"><path d="M480.29,161H219.18"/><path class="pele-marker" d="M212.18,161L220.18,157.64L220.18,164.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i3"><path d="M212.18,198H577.29"/><path class="pele-marker" d="M584.29,198L576.29,201.36L576.29,194.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i4"><path d="M584.29,235H219.18"/><path class="pele-marker" d="M212.18,235L220.18,231.64L220.18,238.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i5"><path d="M212.18,272H681.29"/><path class="pele-marker" d="M688.29,272L680.29,275.36L680.29,268.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i6"><path d="M688.29,309H219.18"/><path class="pele-marker" d="M212.18,309L220.18,305.64L220.18,312.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i7"><path d="M212.18,346H785.29"/><path class="pele-marker" d="M792.29,346L784.29,349.36L784.29,342.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i8"><path d="M792.29,383H219.18"/><path class="pele-marker" d="M212.18,383L220.18,379.64L220.18,386.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i9"><path d="M212.18,420H889.29"/><path class="pele-marker" d="M896.29,420L888.29,423.36L888.29,416.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i10"><path d="M212.18,457H993.29"/><path class="pele-marker" d="M1000.29,457L992.29,460.36L992.29,453.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i11"><path d="M1000.29,494H7"/><path class="pele-marker" d="M0,494L8,490.64L8,497.36Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="i0"><text x="106.09" y="77.4" text-anchor="middle">bb audit ../their-project –json</text></g><g class="pele-edge-label" data-id="i1"><text x="346.23" y="114.4" text-anchor="middle">parse-args (–json, –with-evidence=…)</text></g><g class="pele-edge-label" data-id="i2"><text x="346.23" y="151.4" text-anchor="middle">[path, opts] {</text></g><g class="pele-edge-label" data-id="i3"><text x="398.23" y="188.4" text-anchor="middle">scan(path)</text></g><g class="pele-edge-label" data-id="i4"><rect x="311.55" y="212" width="173.36" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="398.23" y="225.4" text-anchor="middle">{:findings […] :counts {…}} {</text></g><g class="pele-edge-label" data-id="i5"><rect x="379.54" y="249" width="141.39" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="450.23" y="262.4" text-anchor="middle">detect-evidence(path)</text></g><g class="pele-edge-label" data-id="i6"><rect x="320.03" y="286" width="260.41" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="450.23" y="299.4" text-anchor="middle">[PRIVACY_POLICY] [DPO_CONTACT] {</text></g><g class="pele-edge-label" data-id="i7"><rect x="381.59" y="323" width="241.28" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="502.23" y="336.4" text-anchor="middle">auto-tick(checklist-md, scan-result, e…</text></g><g class="pele-edge-label" data-id="i8"><rect x="464.61" y="360" width="75.24" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="502.23" y="373.4" text-anchor="middle">ticked-md {</text></g><g class="pele-edge-label" data-id="i9"><rect x="434.97" y="397" width="238.53" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="554.23" y="410.4" text-anchor="middle">rewrite ONLY if ticked ≠ original (no …</text></g><g class="pele-edge-label" data-id="i10"><rect x="511.56" y="434" width="189.34" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="606.23" y="447.4" text-anchor="middle">emit JSON | human summary</text></g><g class="pele-edge-label" data-id="i11"><rect x="375.64" y="471" width="249" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="500.14" y="484.4" text-anchor="middle">✅ 0 CRITICAL findings — auto-tick delt…</text></g></g><g class="pele-nodes"><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p0"><rect x="-32" y="514" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="541.6" text-anchor="middle">p0</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p1"><rect x="180.18" y="514" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="212.18" y="541.6" text-anchor="middle">p1</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p2"><rect x="448.29" y="514" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="480.29" y="541.6" text-anchor="middle">p2</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p3"><rect x="552.29" y="514" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="584.29" y="541.6" text-anchor="middle">p3</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p4"><rect x="656.29" y="514" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="688.29" y="541.6" text-anchor="middle">p4</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p5"><rect x="760.29" y="514" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="792.29" y="541.6" text-anchor="middle">p5</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p6"><rect x="864.29" y="514" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="896.29" y="541.6" text-anchor="middle">p6</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="p7"><rect x="968.29" y="514" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="1000.29" y="541.6" text-anchor="middle">p7</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p0"><rect x="-32" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="27.6" text-anchor="middle">p0</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p1"><rect x="180.18" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="212.18" y="27.6" text-anchor="middle">p1</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p2"><rect x="448.29" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="480.29" y="27.6" text-anchor="middle">p2</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p3"><rect x="552.29" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="584.29" y="27.6" text-anchor="middle">p3</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p4"><rect x="656.29" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="688.29" y="27.6" text-anchor="middle">p4</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p5"><rect x="760.29" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="792.29" y="27.6" text-anchor="middle">p5</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p6"><rect x="864.29" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="896.29" y="27.6" text-anchor="middle">p6</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="p7"><rect x="968.29" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="1000.29" y="27.6" text-anchor="middle">p7</text></g></g></g> </svg></figure>
+<p>The write is the part I’m proudest of. Auto-tick should be invisible when nothing changed. The check <code>(when (and (.exists chk-file) (not= ticked-md chk-md)) (spit chk-file ticked-md))</code> means a clean <code>bb audit</code> produces zero diff in git — your working tree stays pristine.</p>
+<hr />
+<h2 id="section-3-state-and-exposure-moving-to-executable-compliance">3. State and Exposure: Moving to Executable Compliance</h2>
+<h3 id="the-before-and-after-shift">The Before and After Shift</h3>
+<p>The question your reviewer will actually ask is <em>what does the toolkit do that your existing repo cannot</em>? Let me show the two states:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2693 82" width="2693" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(85.58,41)"><rect x="-77.58" y="-24" width="155.17" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Same Codebase</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(258.5,41)"><rect x="-55.33" y="-24" width="110.66" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">WITHOUT</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(450.52,41)"><rect x="-96.7" y="-24" width="193.39" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Policy PDFon desktop</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(698.78,41)"><rect x="-111.56" y="-24" width="223.12" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Excel checklistlast edited…</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(957.25,41)"><rect x="-106.91" y="-24" width="213.82" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Manual NRIC spot-check</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1209.97,41)"><rect x="-105.81" y="-33" width="211.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Compliance review= one</tspan><tspan x="0" y="16.1">aft…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1428.47,41)"><rect x="-72.7" y="-33" width="145.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Statusunknown</tspan><tspan x="0" y="16.1">untilreviewe…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1620.95,41)"><rect x="-79.78" y="-24" width="159.57" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">WITH pdpa-sg-clj</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1841.42,41)"><rect x="-100.69" y="-24" width="201.38" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">CHECKLIST.mdin repo</text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2088.61,41)"><rect x="-106.5" y="-24" width="212.99" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">bb audit takes 3 seconds</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2328.24,41)"><rect x="-93.14" y="-33" width="186.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Mod-11 redactorin CI</tspan><tspan x="0" y="16.1">pre-c…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2573.18,41)"><rect x="-111.81" y="-33" width="223.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Compliance ticknext to PR</tspan><tspan x="0" y="16.1">…</tspan></text></g></g> </svg></figure>
+<p>A graph view of the same shift:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1320 103" width="1320" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(111.35,51.5)"><rect x="-103.35" y="-33" width="206.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">📄 PDF policy</tspan><tspan x="0" y="16.1">(lives in IT shared drive)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(361.18,51.5)"><rect x="-106.48" y="-43.5" width="212.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">📊 Spreadsheet checklist</tspan><tspan x="0" y="5.6">(edited by Compliance</tspan><tspan x="0" y="26.6">team)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(610.14,51.5)"><rect x="-102.47" y="-33" width="204.94" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">📂 Codebase</tspan><tspan x="0" y="16.1">(no compliance linkage)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(839.52,51.5)"><rect x="-86.91" y="-33" width="173.82" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">📝 CHECKLIST.md</tspan><tspan x="0" y="16.1">(in repo, versioned)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1054.23,51.5)"><rect x="-87.8" y="-33" width="175.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">🤖 bb audit</tspan><tspan x="0" y="16.1">(auto-ticks on scan)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1246.72,51.5)"><rect x="-64.69" y="-33" width="129.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">📂 Codebase</tspan><tspan x="0" y="16.1">(same repo)</tspan></text></g></g> </svg></figure>
+<p>The shift is from “documents that describe the policy” to “code that executes the policy.” The PDF never had a chance.</p>
+<hr />
+<h3 id="compliance-exposure-tiers">Compliance Exposure Tiers</h3>
+<p>When I scanned my own 17 public GitHub repos for PDPA-relevant personal data, they fell into five tiers:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2558 82" width="2558" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(84.25,41)"><rect x="-76.25" y="-24" width="152.5" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">17 Public Repos</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(292.29,41)"><rect x="-91.79" y="-24" width="183.58" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">HIGH live-deploy tier</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(505.23,41)"><rect x="-81.15" y="-24" width="162.3" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">headhunter-agent</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(742.83,41)"><rect x="-116.45" y="-24" width="232.9" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">CV ingestionNS status(trig…</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(950.18,41)"><rect x="-50.9" y="-24" width="101.81" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">lagu-lagu</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1130.22,41)"><rect x="-89.14" y="-33" width="178.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">PayNow phoneUEN</tspan><tspan x="0" y="16.1">targets(+ …</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1341.82,41)"><rect x="-82.46" y="-24" width="164.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">overseas transfer)</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1561.42,41)"><rect x="-97.13" y="-24" width="194.26" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">HISTORICAL high-tier</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1785.02,41)"><rect x="-86.47" y="-24" width="172.94" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">lithan_assignments</text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2026.62,41)"><rect x="-115.13" y="-24" width="230.26" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Profile.phoneProfile.addre…</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2260.66,41)"><rect x="-78.91" y="-24" width="157.82" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">lithan_smartshop</text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2464.46,41)"><rect x="-84.89" y="-33" width="169.78" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">userData</tspan><tspan x="0" y="16.1">inlocalStoragehar…</tspan></text></g></g> </svg></figure>
+<p>The seven repos in the <strong>HIGH</strong> + <strong>HISTORICAL</strong> tier are the ones that, if their authors ever flipped them to live-deployment with real users, would need every CHECKLIST.md box ticked. The toolkit gets them from “design draft” to “production-ready” in roughly 30 minutes of work plus policy-text authoring.</p>
+<hr />
+<h3 id="mapping-the-11-obligations">Mapping the 11 Obligations</h3>
+<p>Here’s the explicit mapping from each PDPA obligation to what the toolkit can verify:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Obligation</th>
+<th>Auto-Tick Verifier</th>
+<th>Human Action Required</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>| 1 | Consent | <code>CONSENT_FORM.md</code> exists at project root | Write the consent clauses |
+| 2 | Purpose Limitation | 0 MEDIUM-leak findings in scan | Field-by-field purpose documentation |
+| 3 | Notification | <code>PRIVACY_POLICY.md</code> exists at project root | Fill in 27 <code>&lt;&lt;ORG_NAME&gt;&gt;</code> placeholders |
+| 4 | Accuracy | (manual only) | Add validation middleware |
+| 5 | Protection | 0 CRITICAL + 0 HIGH + <code>SECURITY_HARDENING.md</code> exists | Implement encryption/RBAC |</p>
+<p><strong>6</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Obligation</th>
+<th>Auto-Tick Verifier</th>
+<th>Human Action Required</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>| 6 | Retention Limitation | <code>RETENTION_SCHEDULE.md</code> exists | Build the auto-purge job |
+| 7 | Transfer Limitation (§26) | (manual only) | Execute an APEC CBPR / PRP / SCC contract |
+| 8 | Access &amp; Correction (DSR) | (manual only) | Build <code>/api/dsr/*</code> endpoints |
+| 9 | Withdrawal of Consent | (manual only) | Build <code>/api/consent/withdraw</code> |
+| 10 | Data Breach Notification | <code>BREACH_PLAN.md</code> exists | Write escalation tree (3-day clock from notifiability assessment) |
+| 11 | Accountability / DPO | <code>DPO_CONTACT.md</code> exists | Publish <code>privacy@</code> on homepage |</p>
+<p>Five of the eleven have full or partial auto-tick. The other six are unambiguous “human action required” rows in the checklist — the toolkit marks them and refuses to lie about them.</p>
+<hr />
+<h3 id="the-event-state-machine">The Event State Machine</h3>
+<p>Each obligation in CHECKLIST.md has a status that evolves:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 771 64" width="771" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(62.45,32)"><rect x="-54.45" y="-24" width="108.9" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PENDING</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(229.58,32)"><rect x="-72.68" y="-24" width="145.36" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">SCAN_FAILED</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(419.38,32)"><rect x="-77.13" y="-24" width="154.26" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">SCAN_PASSED</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(599.86,32)"><rect x="-63.34" y="-24" width="126.69" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PUBLISHED</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(732.76,32)"><rect x="-29.56" y="-24" width="59.12" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">OK</text></g></g> </svg></figure>
+<p>That’s where the toolkit stops: at <code>OK</code>, yes, but <strong>not</strong> at <code>[*]</code>. The final deploy is a human decision involving PDPC, SOC2 audit, regulatory filings — none of which the toolkit can do for you.</p>
+<hr />
+<h2 id="section-4-shipping-v010-usage-scope-and-gaps">4. Shipping v0.1.0: Usage, Scope, and Gaps</h2>
+<h3 id="whats-in-the-box">What’s in the Box</h3>
+<p>The repo as of today (21 June 2026):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>File</th>
+<th>Lines</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>| NRIC Mod-11 algorithm | <code>src/pdpa/nric.clj</code> | ~110 | The hex-false-positive-guarded check-digit core |
+| Redaction pipeline | <code>src/pdpa/redact.clj</code> | ~95 | NRIC + phone + email pipeline with idempotency |
+| Scanner + severity classifier | <code>src/pdpa/scan.clj</code> | ~150 | ripgrep wrapper, classify CRITICAL/HIGH/MEDIUM/LOW |
+| Checklist auto-ticker | <code>src/pdpa/checklist.clj</code> | ~140 | CHECKLIST.md parser + verifier-fn map |
+| Policy template loader | <code>src/pdpa/policy.clj</code> | ~55 | <code>&lt;&lt;ORG_NAME&gt;&gt;</code> substitution + custom output path |
+| Audit orchestrator | <code>src/pdpa/audit.clj</code> | ~110 | scan + evidence + auto-tick + JSON-or-human report |</p>
+<p><strong>I-Row</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>File</th>
+<th>Lines</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>| Init copier | <code>src/pdpa/init.clj</code> | ~50 | Copies 7 templates + CHECKLIST + README + ARCHITECTURE to target |
+| Rule version stamp | <code>src/pdpa/version.clj</code> | ~10 | Forces a single source of <code>pdpa-sg-clj 0.1.0 / Singapore PDPA 2026-06-21</code> |
+| Public core API | <code>src/pdpa/core.clj</code> | ~40 | Re-exported public surface |
+| Tests | <code>test/pdpa/*_test.clj</code> | ~140 | Mod-11 valid/invalid fixtures, redaction idempotency, auto-tick logic |
+| Policy templates | <code>resources/policies/*.template.md</code> | 8 files | Privacy, DPO, Consent, Breach, Transfer, DPIA, Security, Retention |
+| Master checklist | <code>CHECKLIST.md</code> | ~140 | The 11 obligations with auto-tick markers |
+| Architecture doc | <code>ARCHITECTURE.md</code> | ~110 | Why-things-are-the-way-they-are for contributors |</p>
+<p>28 files, ~1300 lines of Clojure + ~700 lines of Markdown. Two runtimes — Babashka for the CLI, JVM Clojure for the library consumer.</p>
+<hr />
+<h3 id="using-it-on-your-own-project">Using It On Your Own Project</h3>
+<p>If you have a project that handles personal data:</p>
+<pre class="bash"><code># 1. Get the toolkit
+git clone https://gitlab.com/nurazhar/pdpa-sg-clj
+
+# 2. Drop the checklist + 7 templates into your project
+cd pdpa-sg-clj
+bb init ../your-project/
+
+# 3. Add pdpa-sg-clj as a dependency in your deps.edn
+# (or as a git submodule, depending on your taste)
+
+# 4. Run the audit on your codebase
+bb audit ../your-project
+
+# 5. Tick the manual boxes as you ship DPO contact,
+#    privacy policy, breach plan, etc.
+$EDITOR ../your-project/PDPA_CHECKLIST.md</code></pre>
+<p>The whole pipeline runs in under 30 seconds for a typical mid-sized project. The auto-ticked boxes flip immediately. The manual boxes stay unchecked until you ship the proof file.</p>
+<hr />
+<h3 id="whats-still-pending">What’s Still Pending</h3>
+<p>Honest accounting. The toolkit has gaps:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>clojure -X:test</code> JVM path still fails on Windows because Babashka-only <code>babashka.process</code> is gated by try/catch but the wrapping isn’t perfect</td>
+<td>Split into <code>pdpa.scan.bb</code> / <code>pdpa.scan.jvm</code> sub-namespaces</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No pre-commit hook template — currently you wire it manually</td>
+<td>Ship <code>.git/hooks/pre-commit</code> template + <code>.pre-commit-config.yaml</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>No CI workflow example — you’d need to build your own <code>.github/workflows/pdpa.yml</code></td>
+<td>Scaffold the YAML with <code>bb test</code> + <code>bb audit</code> calls</td>
+</tr>
+</tbody>
+</table>
+<p>| # | Gap | Direction |</p>
+<p>| # | Gap | Direction |</p>
+<p>| # | Gap | Direction |</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#</td>
+<td>Gap</td>
+<td>Direction</td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#</td>
+<td>Gap</td>
+<td>Direction</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The 11 obligations are enforced against <strong>English</strong> policy text — multilingual orgs will need translation workflows</td>
+<td>Add a language-aware template generator</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Zero PDF generation tooling — generated privacy policy is bare markdown</td>
+<td>Add a <code>bb policy --pdf</code> task using a Clojure-native markdown→PDF lib</td>
+</tr>
+<tr>
+<td>6</td>
+<td>No SBOM / dependency-list verification (third-party processors covered by §26 are not enumerated)</td>
+<td>Add <code>pdpa.scan/deps</code> that parses deps.edn + plugin manifests</td>
+</tr>
+<tr>
+<td>7</td>
+<td>No DPPC API integration — breach notifications still have to be hand-filed at https://www.pdpc.gov.sg</td>
+<td>(When DPPC exposes an API. Until then: copy/paste the JSON into the portal.)</td>
+</tr>
+</tbody>
+</table>
+<p>If any of these are blockers for your specific deployment, file an issue on the GitHub repo. PRs welcome.</p>
+<hr />
+<h2 id="section-5-why-this-matters">5. Why This Matters</h2>
+<p>Compliance tooling has two failure modes:</p>
+<ol>
+<li><strong>Too rigid</strong> — it claims compliance and lies when the underlying code changes.</li>
+<li><strong>Too loose</strong> — it lists every checkbox and drowns the operator in noise.</li>
+</ol>
+<p>The way out is to make compliance <strong>read-through code</strong>. A single Markdown file where an AI agent — or a junior engineer at midnight before the deploy — can read top-to-bottom and tick the right boxes. The right combination is: scanner-verifiable items get auto-ticked; human-judgement items stay manual; the file itself is the artifact.</p>
+<p>That’s <code>pdpa-sg-clj</code>. A repo, a checklist, a scanner, a redactor, six templates, and a single line of CLI:</p>
+<pre class="bash"><code>bb audit ./your-project</code></pre>
+<p>Throw it at any private project you’re about to push to a Singapore user. If you’re already at the bar, you’ll see ✅. If you’re short of it, you’ll see exactly which boxes still need a human.</p>
+<hr />
+<h3 id="links">Links</h3>
+<ul>
+<li><strong>Repo:</strong> <a href="https://gitlab.com/nurazhar/pdpa-sg-clj">https://gitlab.com/nurazhar/pdpa-sg-clj</a></li>
+<li><strong>License:</strong> MIT</li>
+<li><strong>Project roadmap:</strong> <a href="https://gitlab.com/nurazhar/pdpa-sg-clj">https://gitlab.com/nurazhar/pdpa-sg-clj</a></li>
+</ul>
+<p>If you ship something on top — a <code>bb audit</code> integration, a new policy template, a Mermaid diagram for an obligation — open a PR. Compliance-by-read should be a public conversation, not a paid service.</p>
+<h3 id="sources-citations">Sources &amp; Citations</h3>
+<ul>
+<li><strong>PDPA Section 26D</strong> — The 3-calendar-day window begins upon reasonable <em>assessment</em> that a breach is notifiable, governed by an “as soon as practicable” floor. See <a href="https://www.pdpc.gov.sg/required-to-notify-the-pdpc">PDPC notification guidance</a>.</li>
+<li><strong>PDPC media release (Feb 2026)</strong> — End-2026 deadline phases out NRIC for <em>authentication</em> (logins/passwords), superseding the older 2018 display-masking rules. See <a href="https://www.pdpc.gov.sg/media-events/pdpc-to-step-up-enforcement-action-against-misuse-of-nric-numbers-and-issues-new-advisory-on-data-protection">PDPC press release</a>.</li>
+</ul>
+<hr />
+<p>*This post and the toolkit are independent projects. The toolkit is MIT-licensed open source; this post is licensed CC BY-NC-SA 4.0. Nothing here is legal advice. For an actual PDPA filing or breach response, hire a Singapore-licensed data-protection counsel. The 3-day breach rule is unforgiving; automation helps you <em>detect</em>, but the call still goes through a human.*</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

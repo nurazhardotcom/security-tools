@@ -39,15 +39,49 @@ catalog, and the bundled sample for every command."
   :in-order-to ((test-op (test-op "security-tools/test"))))
 
 (asdf:defsystem "security-tools/test"
-  :description "Tests for security-tools."
-  :depends-on ("security-tools")
+  :description "Tests for security-tools and for the published site."
+  :depends-on ("security-tools" "security-tools/site")
   :serial t
   :pathname "test"
   :components ((:file "framework")
                (:file "tools-test")
                (:file "iam-test")
-               (:file "coherence-test"))
+               (:file "coherence-test")
+               (:file "site-test"))
   :perform (asdf:test-op (operation component)
              (declare (ignore operation component))
              (unless (uiop:symbol-call :security-tools/test :run-tests)
                (error "security-tools test suite failed"))))
+
+(asdf:defsystem "security-tools/site"
+  :description "nurazhar.com static site generator: markdown -> HTML -> docs/."
+  :version "2.0.0"
+  :author "Nur Azhar"
+  :licence "MIT"
+  :depends-on ("uiop")
+  :serial t
+  :pathname "site/src"
+  :components ((:file "package")
+               (:file "matcher")
+               (:file "json")
+               (:file "util")
+               (:file "html")
+               (:file "markdown")
+               (:file "templates")
+               (:file "feeds")
+               (:file "build")))
+
+(asdf:defsystem "security-tools/site-gates"
+  :description "Content gates for nurazhar.com."
+  :depends-on ("security-tools/site")
+  :serial t
+  :pathname "site/gates"
+  :components ((:file "validate-post")
+               (:file "links")
+               (:file "dates")
+               (:file "neutral")
+               (:file "ip-leak")
+               (:file "pdpa")
+               (:file "spellcheck")
+               (:file "aggregate")
+               (:file "doctor")))

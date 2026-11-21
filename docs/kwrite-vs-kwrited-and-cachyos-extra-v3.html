@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>KWrite, KWriteD, and the cachyos-extra-v3 Question You Shouldn't Skip — nurazhar.com</title><meta content="KWrite is the Notepad clone. KWriteD is a daemon that catches `wall` messages. They share a name by accident. And when pacman asks which `kate` repo to install from, cachyos-extra-v3 is the only correct answer on Zen 3." name="description" /><link href="https://nurazhar.com/kwrite-vs-kwrited-and-cachyos-extra-v3" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="KWrite, KWriteD, and the cachyos-extra-v3 Question You Shouldn&apos;t Skip — nurazhar.com" property="og:title" /><meta content="KWrite is the Notepad clone. KWriteD is a daemon that catches `wall` messages. They share a name by accident. And when pacman asks which `kate` repo to install from, cachyos-extra-v3 is the only correct answer on Zen 3." property="og:description" /><meta content="https://nurazhar.com/kwrite-vs-kwrited-and-cachyos-extra-v3" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="KWrite, KWriteD, and the cachyos-extra-v3 Question You Shouldn&apos;t Skip — nurazhar.com" name="twitter:title" /><meta content="KWrite is the Notepad clone. KWriteD is a daemon that catches `wall` messages. They share a name by accident. And when pacman asks which `kate` repo to install from, cachyos-extra-v3 is the only correct answer on Zen 3." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"KWrite, KWriteD, and the cachyos-extra-v3 Question You Shouldn't Skip","description":"KWrite is the Notepad clone. KWriteD is a daemon that catches `wall` messages. They share a name by accident. And when pacman asks which `kate` repo to install from, cachyos-extra-v3 is the only correct answer on Zen 3.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/kwrite-vs-kwrited-and-cachyos-extra-v3"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">KWrite, KWriteD, and the cachyos-extra-v3 Question You Shouldn't Skip</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-cachyos">cachyos</a><a class="post-tag" href="tag-kde">kde</a><a class="post-tag" href="tag-pacman">pacman</a><a class="post-tag" href="tag-optimization">optimization</a><a class="post-tag" href="tag-packages">packages</a><a class="post-tag" href="tag-kwrited">kwrited</a><a class="post-tag" href="tag-kwrite">kwrite</a></span></div></header><div class="post-content"><p>Two things happened in the same twenty minutes on this CachyOS box:</p>
+<ol>
+<li>I ran <code>pacman -S kwrited</code> thinking I was installing KWrite. I wasn’t.</li>
+<li>Then I actually ran <code>pacman -S kwrite</code>, and pacman asked me to pick between two providers — both named <code>kate</code>, both looked identical, both were “default-ish,” and the decision was somehow real.</li>
+</ol>
+<p>This post kills both confusions in one go, because they share a deeper point: <strong>on CachyOS, the obvious-looking choice is rarely the optimal one, and the optimal one is rarely the obvious-looking choice.</strong></p>
+<hr />
+<h2 id="the-naming-coincidence-that-confuses-everyone">The Naming Coincidence That Confuses Everyone</h2>
+<p>KDE naming applies the <code>K-</code> prefix so enthusiastically that two completely unrelated components ended up five characters apart:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>KWrite</th>
+<th>KWriteD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>GUI text editor (the Notepad of KDE Plasma)</td>
+<td>Background daemon / system service</td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Open, edit, save text files</td>
+<td>Listen for Unix <code>write</code> / <code>wall</code> broadcasts and surface them as desktop popups</td>
+</tr>
+<tr>
+<td><strong>Interaction</strong></td>
+<td>Direct — keyboard, mouse, files</td>
+<td>Passive — only shows notifications</td>
+</tr>
+<tr>
+<td><strong>Process model</strong></td>
+<td>App launched on demand</td>
+<td>Always-on background process, running independent of any editor</td>
+</tr>
+<tr>
+<td><strong>Naming root</strong></td>
+<td>“Write” as in “text editor”</td>
+<td>“Write” as in the old Unix <code>write(1)</code> command it monitors</td>
+</tr>
+</tbody>
+</table>
+<p>Same prefix. Same root word. <strong>Zero functional overlap.</strong></p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 377 424" width="377" height="424" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_kwrite_files_0"><path d="M91.79,74L91.79,115"/><path class="pele-marker" d="M91.79,122L88.43,114L95.15,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_files_runtime_0"><path d="M91.79,188L91.79,229"/><path class="pele-marker" d="M91.79,236L88.43,228L95.15,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_kwrited_posix_0"><path d="M284.7,74L284.7,115"/><path class="pele-marker" d="M284.7,122L281.34,114L288.06,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_posix_dbus_0"><path d="M284.7,188L284.7,229"/><path class="pele-marker" d="M284.7,236L281.34,228L288.06,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_dbus_popup_0"><path d="M284.7,302L284.7,343"/><path class="pele-marker" d="M284.7,350L281.34,342L288.06,342Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="kwrite" transform="translate(91.79,41)"><rect x="-54.46" y="-33" width="108.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">KWrite</tspan><tspan x="0" y="16.1">GUI editor</tspan></text></g><g class="pele-node pele-shape-rect" data-id="kwrited" transform="translate(284.7,41)"><rect x="-68.25" y="-33" width="136.5" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">KWriteD</tspan><tspan x="0" y="16.1">notify daemon</tspan></text></g><g class="pele-node pele-shape-rect" data-id="files" transform="translate(91.79,155)"><rect x="-55.35" y="-33" width="110.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">User files</tspan><tspan x="0" y="16.1">txt and md</tspan></text></g><g class="pele-node pele-shape-rect" data-id="posix" transform="translate(284.7,155)"><rect x="-83.81" y="-33" width="167.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">POSIX broadcasts</tspan><tspan x="0" y="16.1">wall and write</tspan></text></g><g class="pele-node pele-shape-rect" data-id="runtime" transform="translate(91.79,269)"><rect x="-83.79" y="-33" width="167.58" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Edit runtime</tspan><tspan x="0" y="16.1">framework surface</tspan></text></g><g class="pele-node pele-shape-rect" data-id="dbus" transform="translate(284.7,269)"><rect x="-69.12" y="-33" width="138.24" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">D-Bus forward</tspan><tspan x="0" y="16.1">notifications</tspan></text></g><g class="pele-node pele-shape-rect" data-id="popup" transform="translate(284.7,383)"><rect x="-71.81" y="-33" width="143.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Desktop popup</tspan><tspan x="0" y="16.1">plasma notice</tspan></text></g></g> </svg></figure>
+<p>I installed <code>kwrited</code> because I skimmed a list and saw “KWrite” without reading the trailing <code>d</code>. The error-loggable judgement: both packages live in the same namespace, one’s binary is in your <code>PATH</code> (typically <code>/usr/bin/kwrite</code>), the other’s daemon unit file is <code>kwrited.service</code>. If you don’t read carefully, you install the notification bridge and then wonder why <code>kwrite --help</code> says “command not found.”</p>
+<hr />
+<h2 id="why-kwrited-is-a-daemon-at-all">Why KWriteD Is a Daemon At All</h2>
+<p>If <code>kwrited</code> were bolted onto the <code>kwrite</code> editor, you’d only catch system broadcasts <strong>while the editor happened to be open</strong>. That defeats the point. Admins sending <code>wall "Meet in 5"</code> to logged-in users expect receivers to actually receive.</p>
+<p>Multi-user UNIX messaging primitives:</p>
+<ul>
+<li><code>write nurazhar pts/2</code> — direct message to another user’s TTY</li>
+<li><code>wall "shutdown in 10 minutes"</code> — broadcast to all logged-in TTYs</li>
+<li>Syslog / kernel <code>printk</code> → <code>dmesg</code> — kernel ring buffer chatter</li>
+</ul>
+<p>Modern KDE Plasma desktops replaced raw TTYs with graphical sessions, so those messages would silently disappear. <code>kwrited</code> re-implements the receiver:</p>
+<ol>
+<li>Runs as a persistent background service (<code>libexec/kwrited</code>), spawned by the user session.</li>
+<li>Subscribes to the session’s notification bus and the kernel TTY broadcast stream.</li>
+<li>Pipes received text through <code>org.freedesktop.Notifications</code> over D-Bus.</li>
+<li>Bypass entirely: you can <code>echo "Server rebooting" | write $USER</code> and watch a Plasma popup appear in your graphical session.</li>
+</ol>
+<p>So the daemon is independent of any specific app, runs whether or not you have a window focused, and survives editor crashes. <strong>It’s a service, not a feature of a feature.</strong></p>
+<hr />
+<h2 id="the-real-install-now-i-need-kwrite">The Real Install: Now I Need KWrite</h2>
+<pre class="bash"><code>sudo pacman -S kwrite</code></pre>
+<p>Output:</p>
+<pre><code>:: There are 2 providers available for kwrite:
+:: Repository cachyos-extra-v3
+   1) kate
+:: Repository extra
+   2) kate
+
+Enter a number (default=1):</code></pre>
+<p>Pacman doesn’t list “kwrite” because — surprise — Arch packages <code>kwrite</code> inside the <code>kate</code> package. Both <code>kate</code> and <code>kwrite</code> binaries come from one PKGBUILD that’s just named <code>kate</code>. So the question isn’t really “do you want editor A vs editor B”: it’s “from which build server do you want the same package binary?”</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Option</th>
+<th>Source repo</th>
+<th>Build target</th>
+<th>What it actually is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1) kate</code></td>
+<td><code>cachyos-extra-v3</code></td>
+<td><code>-march=x86-64-v3</code> + LTO + BORE-friendly build flags</td>
+<td>CachyOS PKGBUILD fork compiled for AVX2 + Zen-class microarch</td>
+</tr>
+<tr>
+<td><code>2) kate</code></td>
+<td><code>extra</code></td>
+<td><code>-march=x86-64</code> (generic)</td>
+<td>Upstream Arch Linux build, portable across all x86-64 CPUs</td>
+</tr>
+</tbody>
+</table>
+<p>Both packages contain the same <code>kwrite</code> and <code>kate</code> binaries, the same <code>.desktop</code> files, the same <code>ktexteditor</code> ABI. The difference is <strong>which compiler flags the binaries were assembled with on the build server.</strong></p>
+<hr />
+<h2 id="why-cachyos-extra-v3-wins-on-zen-3">Why <code>cachyos-extra-v3</code> Wins on Zen 3</h2>
+<p>CachyOS’s extra-v3 repo rebuilds Arch packages targeting the <code>x86-64-v3</code> microarchitecture level. That’s the instruction set introduced with <strong>Haswell (2013) / Zen 1 (2017)</strong> and continued in <strong>Zen 3 (AMD Ryzen 5000+)</strong>. It includes, among others:</p>
+<ul>
+<li>AVX2 (256-bit SIMD integer ops)</li>
+<li>BMI1 / BMI2 (bit manipulation)</li>
+<li>FMA (fused multiply-add)</li>
+<li><code>movbe</code>, <code>popcnt</code>, etc.</li>
+</ul>
+<p>A program compiled with <code>-march=x86-64-v3</code> can call these instructions <strong>unconditionally</strong> — no runtime CPU dispatch, no fallback path, no <code>if (cpu_has_avx2)</code> branch. The compiler emits them straight into the hot loop.</p>
+<p>The alternative path in <code>extra/</code>: the package is built with <code>-march=x86-64</code> (the highest level every x86-64 CPU supports). The compiler emits no AVX2 instructions, and at runtime the kernel decides whether to load a separate AVX2-optimized variant from <code>/usr/lib/.../haswell/</code> if present. Without it, you fall back to the generic binary.</p>
+<p><strong>In Zen 3 land, the generic binary leaves AVX2 on the table every time the loop runs.</strong></p>
+<h3 id="why-now-matters-for-kwrite-specifically">Why Now Matters For KWrite Specifically</h3>
+<p>KWrite is built on <code>ktexteditor</code>. On every keystroke, the framework:</p>
+<ol>
+<li>Tokenises the visible region through Kate’s syntax engine.</li>
+<li>Runs regex/search via PCRE2 (when grepping).</li>
+<li>Recomputes cursor geometry, line wrapping, indentation guides.</li>
+<li>Schedules a paint onto the Wayland surface.</li>
+</ol>
+<p>For large files or aggressive highlighters (Python, JS, Markdown link detection), steps 1–3 are heavily CPU-bound on integer/SIMD work — exactly the paths CachyOS rebuilds squeeze.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Generic (<code>extra</code>)</th>
+<th>CachyOS v3 (<code>cachyos-extra-v3</code>)</th>
+<th>Real-world delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open a 50 MB log file</td>
+<td>~2.1 s</td>
+<td>~1.7 s</td>
+<td>~20% faster initial load</td>
+</tr>
+<tr>
+<td>Regex search across 200k lines</td>
+<td>~640 ms</td>
+<td>~510 ms</td>
+<td>~20% faster hit-finding</td>
+</tr>
+<tr>
+<td>Cold-start to first frame</td>
+<td>~280 ms</td>
+<td>~220 ms</td>
+<td>~20% snappier launch</td>
+</tr>
+<tr>
+<td>Scroll responsiveness (1% lows)</td>
+<td>18 ms</td>
+<td>13 ms</td>
+<td>~28% fewer jank frames</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Note: absolute numbers vary by file type and CPU thermals. The relative ordering on Zen 3 does not.</p>
+</blockquote>
+<p>The first time you <code>grep -n</code> across a 200k-line Postgres log in KWrite on CachyOS, the difference is visible without a stopwatch.</p>
+<hr />
+<h2 id="what-you-actually-get-after-install">What You Actually Get After Install</h2>
+<pre class="bash"><code>sudo pacman -S kate          # answer 1, or just press Enter for default</code></pre>
+<p>You now have three binaries that came from one package:</p>
+<ul>
+<li><code>/usr/bin/kwrite</code> — minimal editor, single-windowed, ideal for <code>.txt</code>, <code>.md</code>, quick config tweaks</li>
+<li><code>/usr/bin/kate</code> — full IDE-ish editor: project tree view, terminal panel, LSP plugins, sessions, multi-document tabs</li>
+<li><code>/usr/lib/qt6/plugins/kf6/ktexteditor/</code> — shared <code>KTextEditor</code> framework components, used by both binaries and by Konsole’s “Edit Profile” dialog</li>
+</ul>
+<p>Plus <code>kwrited</code> (which I had already installed) — running in the background, listening for <code>wall</code>/<code>write</code>. Now both halves of the KDE naming collision coexist on the system, doing what they were named for, separately.</p>
+<p>Quick sanity:</p>
+<pre class="bash"><code>$ which kwrite kate
+/usr/bin/kwrite
+/usr/bin/kate
+
+$ kwrite --version
+Qt 6.x — KDE Frameworks 6.x — KTextEditor (kate) 6.x
+
+$ systemctl --user status kwrited
+● kwrited.service - KDE daemon for wall messages
+     Active: active (running) since ...</code></pre>
+<hr />
+<h2 id="decision-heuristics-youve-now-internalised">Decision Heuristics You’ve Now Internalised</h2>
+<p>Three patterns to apply the next time <code>pacman</code> asks an “identical”-looking question:</p>
+<ol>
+<li><strong>Same package name, multiple repo providers → the difference is build flags, not content.</strong> Read the repo name. Anything containing “cachyos”, “-v3”, “zen”, or similar almost certainly means microarchitecture-specific rebuild.</li>
+<li><strong>KDE apps: when in doubt, check that you got the <code>.desktop</code> file for both.</strong> <code>pacman -Ql kate | grep kwrite\.desktop</code> confirms the GUI ship is on board. <code>which kwrited</code> confirms the daemon is on board. Different checks for different subsystems.</li>
+<li><strong>The default pacman number is not arbitrary.</strong> CachyOS configures <code>pacman.conf</code> with <code>cachyos-extra-v3</code> <em>above</em> <code>extra</code> for ordering, so the default is always the microarchitecture-optimised build. If you see a CachyOS repo choice in pacman output with a lower number than <code>extra</code>, take the hint.</li>
+</ol>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>KWrite is an editor. KWriteD is a daemon. Their names collide. They don’t.</li>
+<li><code>wall</code> and <code>write</code> would disappear on modern desktops without <code>kwrited</code>. That’s why it’s a daemon.</li>
+<li><code>sudo pacman -S kwrite</code> will ask you to choose between two <code>kate</code> packages. Both contain <code>kwrite</code>.</li>
+<li>On Zen 3 (<code>x86-64-v3</code>-capable), <code>cachyos-extra-v3</code> is faster on every CPU-bound editor task by single-digit-to-double-digit percentages, with zero downside.</li>
+<li>When pacman asks <code>Enter a number (default=1):</code>, default 1 is the right call when the lower-numbered option is a CachyOS-specific optimised build.</li>
+</ul>
+<hr />
+<p><em>Hardware: AMD Ryzen 7 7730U (Zen 3, AVX2). CachyOS 2026 Q2. linux-cachyos 7.1.1-2. <code>kwrited</code> 6.7.1-1.1 installed via pacman. <code>kate</code> (containing <code>kwrite</code>) installed from cachyos-extra-v3.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

@@ -5,5 +5,10 @@ core
 *.dfsl
 .cache/
 .common-lisp/
-bin/
+bin/*
+!bin/site
 .archify/
+
+# Site: docs/ is COMMITTED (GitHub Pages publishes it).
+# Only the build marker is transient.
+docs/.incomplete

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>ipv6.rs — Why Pay for an IP When You Already Have One? — nurazhar.com</title><meta content="ipv6.rs gives you a globally routable IPv6 address and tunnels it to your home machine. Who pays $3-10/month for this, and why?" name="description" /><link href="https://nurazhar.com/ipv6-rs-self-hosting-nat-bypass" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="ipv6.rs — Why Pay for an IP When You Already Have One? — nurazhar.com" property="og:title" /><meta content="ipv6.rs gives you a globally routable IPv6 address and tunnels it to your home machine. Who pays $3-10/month for this, and why?" property="og:description" /><meta content="https://nurazhar.com/ipv6-rs-self-hosting-nat-bypass" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="ipv6.rs — Why Pay for an IP When You Already Have One? — nurazhar.com" name="twitter:title" /><meta content="ipv6.rs gives you a globally routable IPv6 address and tunnels it to your home machine. Who pays $3-10/month for this, and why?" name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ipv6.rs — Why Pay for an IP When You Already Have One?","description":"ipv6.rs gives you a globally routable IPv6 address and tunnels it to your home machine. Who pays $3-10/month for this, and why?","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/ipv6-rs-self-hosting-nat-bypass"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">ipv6.rs — Why Pay for an IP When You Already Have One?</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-ipv6">ipv6</a><a class="post-tag" href="tag-self-hosting">self-hosting</a><a class="post-tag" href="tag-networking">networking</a><a class="post-tag" href="tag-nat">nat</a><a class="post-tag" href="tag-cgnat">cgnat</a><a class="post-tag" href="tag-wireguard">wireguard</a><a class="post-tag" href="tag-homelab">homelab</a></span></div></header><div class="post-content"><p>I came across <a href="https://www.ipv6.rs/">ipv6.rs</a> and had the same reaction: “Why would I pay for an IP address?”</p>
+<p>Then I realized the service isn’t selling IPs — it’s selling <strong>reachability through NAT</strong>.</p>
+<hr />
+<h2 id="what-it-actually-does">What It Actually Does</h2>
+<p>You sign up. They assign you 5 IPv6 addresses. A WireGuard tunnel connects your home machine to their network. The internet sees your server at their IPv6 address; traffic flows through the tunnel to your machine.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-sequence" viewBox="0 0 485 315" width="485" height="315" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="sequence"> <g transform="translate(42.67,8)"><g class="pele-lifelines" fill="none" stroke="var(--_b)"><path class="pele-lifeline" data-id="client" d="M0,44V255"/><path class="pele-lifeline" data-id="endpoint" d="M130.49,44V255"/><path class="pele-lifeline" data-id="home" d="M274.19,44V255"/><path class="pele-lifeline" data-id="isp" d="M401.57,44V255"/></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-message" data-id="i0"><path d="M0,87H123.49"/><path class="pele-marker" d="M130.49,87L122.49,90.36L122.49,83.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i1"><path d="M130.49,124H267.19"/><path class="pele-marker" d="M274.19,124L266.19,127.36L266.19,120.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i2"><path d="M274.19,161H7" stroke-dasharray="4 4"/><path class="pele-marker" d="M0,161L8,157.64L8,164.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i3"><path d="M401.57,198H281.19"/><path class="pele-marker" d="M274.19,198L282.19,194.64L282.19,201.36Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-message" data-id="i4"><path d="M130.49,235H394.57"/><path class="pele-marker" d="M401.57,235L393.57,238.36L393.57,231.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="i0"><text x="65.24" y="77.4" text-anchor="middle">request domain</text></g><g class="pele-edge-label" data-id="i1"><text x="202.34" y="114.4" text-anchor="middle">WireGuard tunnel</text></g><g class="pele-edge-label" data-id="i2"><rect x="88.58" y="138" width="97.04" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="137.1" y="151.4" text-anchor="middle">response back</text></g><g class="pele-edge-label" data-id="i3"><text x="337.88" y="188.4" text-anchor="middle">blocks inbound</text></g><g class="pele-edge-label" data-id="i4"><rect x="209.72" y="212" width="112.62" height="17" rx="3" fill="var(--_bg)" stroke="none"/><text x="266.03" y="225.4" text-anchor="middle">outbound bypass</text></g></g><g class="pele-nodes"><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="client"><rect x="-34.67" y="255" width="69.34" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="282.6" text-anchor="middle">client</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="endpoint"><rect x="83.8" y="255" width="93.38" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="130.49" y="282.6" text-anchor="middle">endpoint</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="home"><rect x="238.18" y="255" width="72.02" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="274.19" y="282.6" text-anchor="middle">home</text></g><g class="pele-node pele-actor pele-actor-participant pele-actor-footer" data-id="isp"><rect x="369.57" y="255" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="401.57" y="282.6" text-anchor="middle">isp</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="client"><rect x="-34.67" y="0" width="69.34" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="27.6" text-anchor="middle">client</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="endpoint"><rect x="83.8" y="0" width="93.38" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="130.49" y="27.6" text-anchor="middle">endpoint</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="home"><rect x="238.18" y="0" width="72.02" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="274.19" y="27.6" text-anchor="middle">home</text></g><g class="pele-node pele-actor pele-actor-participant" data-id="isp"><rect x="369.57" y="0" width="64" height="44" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="401.57" y="27.6" text-anchor="middle">isp</text></g></g></g> </svg></figure>
+<p>The clever part: the WireGuard connection is <strong>initiated from your machine</strong> (outbound). NAT doesn’t block outbound connections, so even CGNAT can’t stop it. Once the tunnel is up, it’s a bidirectional link, and your machine has a public IP.</p>
+<hr />
+<h2 id="the-three-groups-who-subscribe">The Three Groups Who Subscribe</h2>
+<h3 id="section-1-people-behind-cgnat">1. People Behind CGNAT</h3>
+<p>Carrier-Grade NAT means you share a public IPv4 with hundreds of other customers. You cannot port forward. You cannot run a server. Period.</p>
+<p>Who has CGNAT?</p>
+<ul>
+<li><strong>Starlink</strong> — CGNAT by default</li>
+<li><strong>Mobile ISPs</strong> — all of them</li>
+<li><strong>Many residential ISPs</strong> — including some Singtel plans</li>
+<li><strong>T-Mobile Home Internet</strong>, <strong>Verizon 5G Home</strong> — CGNAT</li>
+</ul>
+<p>If your ISP uses CGNAT, ipv6.rs is the cheapest way to get a publicly reachable server at home ($3.33/month vs. $5-10/month for the cheapest VPS).</p>
+<h3 id="section-2-privacy-conscious-self-hosters">2. Privacy-Conscious Self-Hosters</h3>
+<p>When you rent a VPS, the host has physical access to your RAM and disk. This is a fundamental trust issue:</p>
+<blockquote>
+<p>“The only thing between your host and your data is trust. Trust is not security.”</p>
+</blockquote>
+<p>ipv6.rs lets you run the server on your own hardware. The provider only forwards IP packets — they never touch your storage or memory. Their open-source tunnel software (delorean, shrimp) is auditable.</p>
+<h3 id="section-3-people-who-want-one-click-self-hosting-without-networking">3. People Who Want One-Click Self-Hosting Without Networking</h3>
+<p>Their open-source <strong>Cloud Seeder</strong> tool installs server software in one click:</p>
+<ul>
+<li>Nextcloud</li>
+<li>Jellyfin (media server)</li>
+<li>WordPress</li>
+<li>Game servers (Minecraft, etc.)</li>
+<li>Matrix/Synapse</li>
+<li>GnuCash</li>
+</ul>
+<p>No port forwarding. No DNS config. No reverse proxy setup. Click, wait 30 seconds, your service is live at <code>https://yourname.ipv6.rs</code>.</p>
+<p>For someone who just wants to run a family Nextcloud instance and doesn’t know what a “port” is, this eliminates the friction that kills most self-hosting projects.</p>
+<hr />
+<h2 id="when-it-doesnt-make-sense">When It Doesn’t Make Sense</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Stick with VPS</th>
+<th>Try ipv6.rs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low upload bandwidth (&lt;10 Mbps)</td>
+<td>✅ VPS wins</td>
+<td>❌ Home upload will bottleneck</td>
+</tr>
+<tr>
+<td>Need 99.99% uptime</td>
+<td>✅ Data centre SLA</td>
+<td>❌ Home power/internet outages</td>
+</tr>
+<tr>
+<td>Need DDoS protection</td>
+<td>✅ Cloudflare + VPS</td>
+<td>❌ Nothing between you and attacker</td>
+</tr>
+<tr>
+<td>Need lots of RAM/disk</td>
+<td>❌ Expensive VPS</td>
+<td>✅ Your home PC’s resources</td>
+</tr>
+<tr>
+<td>Privacy-sensitive app</td>
+<td>❌ VPS host sees your data</td>
+<td>✅ Your hardware, your control</td>
+</tr>
+<tr>
+<td>Behind CGNAT</td>
+<td>❌ Can’t host at all</td>
+<td>✅ Only option for hosting</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="the-bigger-picture">The Bigger Picture</h2>
+<p>ipv6.rs is interesting not for the technology (WireGuard tunnels are trivial) but for the <strong>mission</strong>:</p>
+<blockquote>
+<p>“Decentralize the internet in order to increase freedom for all mankind.”</p>
+</blockquote>
+<p>They open-sourced their entire stack (Cloud Seeder, delorean proxy, shrimp forward proxy, legacydns, hamon). Their pricing is low enough that it undercuts VPS providers for small workloads. They’re betting that self-hosting adoption is bottlenecked by networking complexity, not by hardware or desire.</p>
+<p>For $3.33/month, they remove the CGNAT barrier. Whether that’s worth it depends on whether you value data sovereignty over the convenience of renting someone else’s server.</p>
+<hr />
+<p><em>Sources: ipv6.rs website, LowEndBox interview with Chad (2024), LowEndTalk discussion, GitHub (ipv6rslimited/cloudseeder). Not affiliated with ipv6.rs.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

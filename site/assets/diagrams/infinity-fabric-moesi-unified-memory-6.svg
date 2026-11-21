@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1266 103" width="1266" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(110.93,51.5)"><rect x="-102.93" y="-43.5" width="205.86" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU</tspan><tspan x="0" y="5.6">(x86
+page tables
+4-level</tspan><tspan x="0" y="26.6">paging)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(368.34,51.5)"><rect x="-114.48" y="-33" width="228.96" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GPU
+(iGPU/RDNA)</tspan><tspan x="0" y="16.1">(GPU page tables via
+ATS)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(637.24,51.5)"><rect x="-114.42" y="-43.5" width="228.85" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">IOMMU</tspan><tspan x="0" y="5.6">•
+Translates GPU VA → PA</tspan><tspan x="0" y="26.6">• Enforces access
+pe…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(908.81,51.5)"><rect x="-117.14" y="-33" width="234.29" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">infinity
+Fabric</tspan><tspan x="0" y="16.1">(MOESI coherence
+domain)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1161.76,51.5)"><rect x="-95.81" y="-43.5" width="191.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Unified
+DRAM</tspan><tspan x="0" y="5.6">(one physical
+address</tspan><tspan x="0" y="26.6">space)</tspan></text></g></g>
+</svg>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Why I Ditched My Self-Hosted Runner for GitLab Shared Runners — and Made It Work on ARM Chromebooks — nurazhar.com</title><meta content="I moved my static site&apos;s GitLab Pages pipeline from a self-hosted shell runner to any shared runner, including ARM64 Chromebooks, by installing Babashka, pandoc, and a diagram renderer inside the CI job." name="description" /><link href="https://nurazhar.com/self-hosted-runner-to-shared-runners-chromebook-arm" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Why I Ditched My Self-Hosted Runner for GitLab Shared Runners — and Made It Work on ARM Chromebooks — nurazhar.com" property="og:title" /><meta content="I moved my static site&apos;s GitLab Pages pipeline from a self-hosted shell runner to any shared runner, including ARM64 Chromebooks, by installing Babashka, pandoc, and a diagram renderer inside the CI job." property="og:description" /><meta content="https://nurazhar.com/self-hosted-runner-to-shared-runners-chromebook-arm" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Why I Ditched My Self-Hosted Runner for GitLab Shared Runners — and Made It Work on ARM Chromebooks — nurazhar.com" name="twitter:title" /><meta content="I moved my static site&apos;s GitLab Pages pipeline from a self-hosted shell runner to any shared runner, including ARM64 Chromebooks, by installing Babashka, pandoc, and a diagram renderer inside the CI job." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why I Ditched My Self-Hosted Runner for GitLab Shared Runners — and Made It Work on ARM Chromebooks","description":"I moved my static site's GitLab Pages pipeline from a self-hosted shell runner to any shared runner, including ARM64 Chromebooks, by installing Babashka, pandoc, and a diagram renderer inside the CI job.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/self-hosted-runner-to-shared-runners-chromebook-arm"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Why I Ditched My Self-Hosted Runner for GitLab Shared Runners — and Made It Work on ARM Chromebooks</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-gitlab-ci">gitlab-ci</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-diagrams">diagrams</a><a class="post-tag" href="tag-chromebook">chromebook</a><a class="post-tag" href="tag-arm64">arm64</a><a class="post-tag" href="tag-devops">devops</a><a class="post-tag" href="tag-infrastructure">infrastructure</a><a class="post-tag" href="tag-dogfood">dogfood</a></span></div></header><div class="post-content"><p>I was convinced self-hosting my GitLab runner was the perfect hack. My laptop became the build box, the quota stayed at zero, and every deploy felt like a personal flex. Then my laptop went to sleep. A push sat in the queue for fifteen minutes before I noticed the fan had stopped. The runner died because the shell died, and I realized I had traded one problem for another.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 714 308" width="714" height="308" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-clusters"><g class="pele-cluster" data-id="after"><rect x="10.44" y="174" width="692.41" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="94.7" y="199.6" text-anchor="middle">Shared Any Runner</text></g><g class="pele-cluster" data-id="before"><rect x="8" y="8" width="697.29" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="92.25" y="33.6" text-anchor="middle">Self-Hosted Runner</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_pushb_queueb_0"><path d="M120.03,81L161.03,81"/><path class="pele-marker" d="M168.03,81L160.03,84.36L160.03,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_queueb_laptop_0"><path d="M309.87,81L414.22,81"/><path class="pele-marker" d="M421.22,81L413.22,84.36L413.22,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_laptop_pagesb_0"><path d="M555.93,81L596.93,81"/><path class="pele-marker" d="M603.93,81L595.93,84.36L595.93,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_pusha_queuea_0"><path d="M122.47,247L163.47,247"/><path class="pele-marker" d="M170.47,247L162.47,250.36L162.47,243.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_queuea_runnera_0"><path d="M312.31,247L432.23,247" stroke-width="2.5"/><path class="pele-marker" d="M439.23,247L431.23,250.36L431.23,243.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_runnera_pagesa_0"><path d="M553.49,247L594.49,247" stroke-width="2.5"/><path class="pele-marker" d="M601.49,247L593.49,250.36L593.49,243.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_queueb_laptop_0"><rect x="332.37" y="70.5" width="59.35" height="21" rx="3" fill="var(--_bg)"/><text x="362.05" y="85.9" text-anchor="middle">if awake</text></g><g class="pele-edge-label" data-id="L_queuea_runnera_0"><rect x="334.81" y="236.5" width="74.92" height="21" rx="3" fill="var(--_bg)"/><text x="372.27" y="251.9" text-anchor="middle">any runner</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="pushb" transform="translate(74.02,81)"><rect x="-46.02" y="-24" width="92.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">git push</text></g><g class="pele-node pele-shape-rect" data-id="queueb" transform="translate(238.95,81)"><rect x="-70.92" y="-24" width="141.84" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Pipeline queue</text></g><g class="pele-node pele-shape-rect" data-id="laptop" transform="translate(488.58,81)"><rect x="-67.35" y="-33" width="134.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">My laptop</tspan><tspan x="0" y="16.1">shell executor</tspan></text></g><g class="pele-node pele-shape-rect" data-id="pagesb" transform="translate(644.61,81)"><rect x="-40.68" y="-24" width="81.36" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Pages</text></g><g class="pele-node pele-shape-rect" data-id="pusha" transform="translate(76.46,247)"><rect x="-46.02" y="-24" width="92.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">git push</text></g><g class="pele-node pele-shape-rect" data-id="queuea" transform="translate(241.39,247)"><rect x="-70.92" y="-24" width="141.84" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Pipeline queue</text></g><g class="pele-node pele-shape-rect" data-id="runnera" transform="translate(496.36,247)"><rect x="-57.13" y="-33" width="114.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Any runner</tspan><tspan x="0" y="16.1">x86 or arm</tspan></text></g><g class="pele-node pele-shape-rect" data-id="pagesa" transform="translate(642.17,247)"><rect x="-40.68" y="-24" width="81.36" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Pages</text></g></g> </svg></figure>
+<hr />
+<h2 id="the-tradeoff-i-was-avoiding">The Tradeoff I Was Avoiding</h2>
+<p>Two weeks ago I wrote about how my <strong>self-hosted runner</strong> saved me from GitLab’s 400-minute quota. The logic was sound: GitLab only counts minutes on its own shared runners, so a runner on my own hardware burns nothing against the cap.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Shared runner</th>
+<th>Self-hosted runner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quota cost</strong></td>
+<td>Burns 400 min cap</td>
+<td>$0 against quota</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>Always on</td>
+<td>Dies when my shell dies</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>DinD + image pull</td>
+<td>Native tools, warm cache</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>Teams, always-on builds</td>
+<td>Hobby projects I babysit</td>
+</tr>
+</tbody>
+</table>
+<p>The hidden cost was babysitting. Every reboot, every shell crash, every laptop close — I had to remember to restart the runner. That is fine until you want to push from a coffee shop, a phone, or a <strong>Chromebook</strong> that does not even have the runner binary installed.</p>
+<hr />
+<h2 id="option-b-install-everything-in-ci">Option B: Install Everything in CI</h2>
+<p>I picked the option I originally called slower: install <strong>Babashka</strong>, <strong>pandoc</strong>, and the <strong>diagram renderer</strong> inside the CI job. That way the runner does not matter. Any GitLab runner with a Docker executor can pick up the job.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 192 634" width="192" height="634" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_debian_install_0"><path d="M95.81,74L95.81,115"/><path class="pele-marker" d="M95.81,122L92.45,114L99.17,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_install_babashka_0"><path d="M95.81,188L95.81,229"/><path class="pele-marker" d="M95.81,236L92.45,228L99.17,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_babashka_pandoc_0"><path d="M95.81,284L95.81,325"/><path class="pele-marker" d="M95.81,332L92.45,324L99.17,324Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_pandoc_renderer_0"><path d="M95.81,398L95.81,439"/><path class="pele-marker" d="M95.81,446L92.45,438L99.17,438Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_renderer_build_0"><path d="M95.81,512L95.81,553"/><path class="pele-marker" d="M95.81,560L92.45,552L99.17,552Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="debian" transform="translate(95.81,41)"><rect x="-59.78" y="-33" width="119.57" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Debian slim</tspan><tspan x="0" y="16.1">base image</tspan></text></g><g class="pele-node pele-shape-rect" data-id="install" transform="translate(95.81,155)"><rect x="-64.24" y="-33" width="128.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Install tools</tspan><tspan x="0" y="16.1">before_script</tspan></text></g><g class="pele-node pele-shape-rect" data-id="babashka" transform="translate(95.81,260)"><rect x="-87.81" y="-24" width="175.62" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Babashka plus JRE</text></g><g class="pele-node pele-shape-rect" data-id="pandoc" transform="translate(95.81,365)"><rect x="-45.13" y="-33" width="90.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Pandoc</tspan><tspan x="0" y="16.1">3.1</tspan></text></g><g class="pele-node pele-shape-rect" data-id="renderer" transform="translate(95.81,479)"><rect x="-51.34" y="-33" width="102.69" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Renderer</tspan><tspan x="0" y="16.1">0.7</tspan></text></g><g class="pele-node pele-shape-rect" data-id="build" transform="translate(95.81,593)"><rect x="-64.23" y="-33" width="128.46" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">bb build</tspan><tspan x="0" y="16.1">validate-links</tspan></text></g></g> </svg></figure>
+<p>The key insight: the tools are small. The whole install step adds roughly one minute, but it removes the requirement that a specific machine be online.</p>
+<hr />
+<h2 id="the-arm-chromebook-angle">The ARM / Chromebook Angle</h2>
+<p>This is the part I care about most. My daily driver is a <strong>Chromebook with an ARM chip</strong>. I want the same pipeline to work there without special-case setup. The good news is that every tool I need publishes <strong>aarch64</strong> binaries.</p>
+<p>Babashka’s install script auto-detects <code>uname -m</code>, so the same command works on both architectures. The diagram renderer’s release names follow the same <code>linux-amd64</code> / <code>linux-arm64</code> pattern, so I map <code>x86_64</code> to <code>amd64</code> and <code>aarch64</code> to <code>arm64</code> in a small shell case statement. Pandoc and the JRE come straight from Debian’s architecture-aware repositories. The result is a single <code>.gitlab-ci.yml</code> that runs on GitLab’s shared x86_64 runners <strong>and</strong> on a local ARM Chromebook running a GitLab runner.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Source</th>
+<th>x86_64</th>
+<th>ARM64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Babashka</strong></td>
+<td>GitHub release</td>
+<td><code>linux-amd64-static</code></td>
+<td><code>linux-aarch64-static</code></td>
+</tr>
+<tr>
+<td><strong>Renderer</strong></td>
+<td>GitHub release</td>
+<td><code>linux-amd64</code></td>
+<td><code>linux-arm64</code></td>
+</tr>
+<tr>
+<td><strong>pandoc</strong></td>
+<td>Debian apt</td>
+<td><code>amd64</code> package</td>
+<td><code>arm64</code> package</td>
+</tr>
+<tr>
+<td><strong>JRE</strong></td>
+<td>Debian apt</td>
+<td><code>amd64</code> package</td>
+<td><code>arm64</code> package</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="the-hidden-dependency-java">The Hidden Dependency: Java</h2>
+<p>The first time I tried this, the build crashed inside Babashka with a <code>NullPointerException</code>. The smoke tests passed — <code>bb --version</code> worked — but <code>bb build</code> failed immediately.</p>
+<p>The reason: my <code>bb.edn</code> declares a Maven dependency (<code>hiccup</code>). When Babashka resolves dependencies, it needs a <strong>Java runtime</strong>, even though Babashka itself is a native binary. The static <code>bb</code> binary does not bundle the JRE. Once I added <code>default-jre-headless</code> to the <code>before_script</code> install list, the build succeeded.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Installed package</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>curl</code></td>
+<td>Download install scripts and release archives</td>
+</tr>
+<tr>
+<td><code>ca-certificates</code></td>
+<td>HTTPS trust for GitHub downloads</td>
+</tr>
+<tr>
+<td><code>tar</code></td>
+<td>Extract renderer and Babashka archives</td>
+</tr>
+<tr>
+<td><code>pandoc</code></td>
+<td>Convert Markdown posts to HTML</td>
+</tr>
+<tr>
+<td><code>default-jre-headless</code></td>
+<td>Resolve <code>:deps</code> in <code>bb.edn</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="what-the-new-pipeline-looks-like">What the New Pipeline Looks Like</h2>
+<p>The <code>.gitlab-ci.yml</code> is now short and explicit. No tags, no assumption about the host, no custom Docker image. The job starts from <code>debian:stable-slim</code>, installs the five packages above, downloads the two pinned binaries, and runs <code>bb build</code> followed by <code>bb validate-links</code>.</p>
+<p>You can read the full file in the repository. The highlights are:</p>
+<ul>
+<li><code>image: debian:stable-slim</code> — works on x86_64 and ARM64.</li>
+<li>Pinned versions (<code>BB_VERSION</code>, renderer version) for reproducibility.</li>
+<li>A <code>case</code> statement maps <code>uname -m</code> to the correct release archive name.</li>
+<li>Smoke tests after each install so the failure is obvious.</li>
+<li>The same cache key as before, so warm builds still skip redundant work.</li>
+</ul>
+<hr />
+<h2 id="cost-and-speed-revisited">Cost and Speed Revisited</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Quota</th>
+<th>Cold build</th>
+<th>Warm build</th>
+<th>Reliability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Self-hosted shell</strong></td>
+<td>$0</td>
+<td>~80s</td>
+<td>~50s</td>
+<td>Tied to my laptop</td>
+</tr>
+<tr>
+<td><strong>Shared runner, install in CI</strong></td>
+<td>~1 min/push</td>
+<td>~2–3 min</td>
+<td>~1.5–2 min</td>
+<td>Always on</td>
+</tr>
+<tr>
+<td><strong>Custom CI image</strong></td>
+<td>~1 min/push</td>
+<td>~45s</td>
+<td>~45s</td>
+<td>Always on, more maintenance</td>
+</tr>
+</tbody>
+</table>
+<p>The shared-runner approach costs minutes, but it removes the single point of failure. For a blog with irregular commits, the 400-minute free tier is still plenty. If I ever publish multiple times per day, I can still fall back to the custom CI image later.</p>
+<hr />
+<h2 id="why-this-matters-on-a-chromebook">Why This Matters on a Chromebook</h2>
+<p>A Chromebook running Linux on ARM cannot easily run an amd64 self-hosted runner binary. With the new pipeline, it does not need to. I can:</p>
+<ol>
+<li>Install the ARM64 GitLab runner on the Chromebook if I want a local build.</li>
+<li>Or push from anywhere and let GitLab’s shared runners handle it.</li>
+</ol>
+<p>Both paths run the exact same job because the job itself installs the right architecture binaries. That is the real win: the build is no longer coupled to whichever machine happens to be awake.</p>
+<hr />
+<h2 id="the-lesson">The Lesson</h2>
+<p>Self-hosting is a great hack until the host goes to sleep. Installing tools in CI is slower per run, but it makes the pipeline a first-class citizen of the repository, not a pet process on my laptop. And because every tool ships aarch64 binaries, the same pipeline runs on x86_64 servers, ARM servers, and my ARM Chromebook without a single architecture check outside the install step.</p>
+<hr />
+<p><strong>Your CI should depend on your repository, not on which laptop remembered to stay awake.</strong></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

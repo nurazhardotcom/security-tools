@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1448 103" width="1448" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(70.46,51.5)"><rect x="-62.46" y="-33" width="124.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Failure
+1</tspan><tspan x="0" y="16.1">Runner
+Dies</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(280.74,51.5)"><rect x="-107.83" y="-33" width="215.66" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Failure
+2</tspan><tspan x="0" y="16.1">GitLab Pages
+Redundant</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(528.82,51.5)"><rect x="-100.25" y="-43.5" width="200.5" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Failure
+3</tspan><tspan x="0" y="5.6">Cloudflare Deploy
+Only</tspan><tspan x="0" y="26.6">Preview</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(786.62,51.5)"><rect x="-117.55" y="-43.5" width="235.1" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Laptop
+sleeps → runner sto…</tspan><tspan x="0" y="5.6">No CI → no Pages
+deploy</tspan><tspan x="0" y="26.6">Posts committed but
+n…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1058.86,51.5)"><rect x="-114.68" y="-43.5" width="229.36" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Site
+already on Cloudflare…</tspan><tspan x="0" y="5.6">GitLab Pages =
+dead</tspan><tspan x="0" y="26.6">weight But CI still
+build…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1326.69,51.5)"><rect x="-113.15" y="-43.5" width="226.3" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">wrangler
+deploy →</tspan><tspan x="0" y="5.6">*.nurazhar.pages.dev
+NOT</tspan><tspan x="0" y="26.6">nurazhar.com 24h of
+…</tspan></text></g></g>
+</svg>

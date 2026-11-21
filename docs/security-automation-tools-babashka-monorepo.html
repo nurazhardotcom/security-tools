@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Six Security Automation Tools in Babashka: A Modular Security Automation Monorepo — nurazhar.com</title><meta content="How I built six security automation assistants as a babashka monorepo with pure functions, a self-contained CSV parser, and 175 assertions of golden tests — zero external dependencies, zero linter warnings, zero bugs." name="description" /><link href="https://nurazhar.com/security-automation-tools-babashka-monorepo" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Six Security Automation Tools in Babashka: A Modular Security Automation Monorepo — nurazhar.com" property="og:title" /><meta content="How I built six security automation assistants as a babashka monorepo with pure functions, a self-contained CSV parser, and 175 assertions of golden tests — zero external dependencies, zero linter warnings, zero bugs." property="og:description" /><meta content="https://nurazhar.com/security-automation-tools-babashka-monorepo" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Six Security Automation Tools in Babashka: A Modular Security Automation Monorepo — nurazhar.com" name="twitter:title" /><meta content="How I built six security automation assistants as a babashka monorepo with pure functions, a self-contained CSV parser, and 175 assertions of golden tests — zero external dependencies, zero linter warnings, zero bugs." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Six Security Automation Tools in Babashka: A Modular Security Automation Monorepo","description":"How I built six security automation assistants as a babashka monorepo with pure functions, a self-contained CSV parser, and 175 assertions of golden tests — zero external dependencies, zero linter warnings, zero bugs.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/security-automation-tools-babashka-monorepo"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Six Security Automation Tools in Babashka: A Modular Security Automation Monorepo</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-security">security</a><a class="post-tag" href="tag-automation">automation</a><a class="post-tag" href="tag-iam">iam</a><a class="post-tag" href="tag-vulnerabilities">vulnerabilities</a><a class="post-tag" href="tag-csv">csv</a><a class="post-tag" href="tag-testing">testing</a><a class="post-tag" href="tag-monorepo">monorepo</a></span></div></header><div class="post-content"><p>A few weeks ago I asked myself the kind of question that usually ends in an abandoned side project: <strong>what can I build that is genuinely guaranteed to work?</strong></p>
+<p>Not “works on my machine.” Not “mostly works.” Actually deterministic — the same input, the same output, every time, provably. Most weekend projects rot because they depend on something flaky: a third-party API, a GUI, a half-working library. I wanted the opposite. I wanted <strong>boring</strong> — data in, data out, pure logic in between.</p>
+<p>The result is a six-tool security automation monorepo written in <strong>Babashka</strong> (Clojure for the shell), with a self-contained CSV parser, zero external dependencies, and 175 assertions of golden tests. This post is the full story: the design rules, the six tools, and the bugs I actually caught along the way.</p>
+<hr />
+<h2 id="section-1-the-design-rule-that-makes-zero-bugs-possible">1. The Design Rule That Makes “Zero Bugs” Possible</h2>
+<p>Every security automation idea has the same failure mode: it reaches for the network, the LLM, or fuzzy heuristics, and suddenly “correctness” is a moving target.</p>
+<p>So I set four hard constraints from the start:</p>
+<ul>
+<li><strong>Pure functions only</strong> — I/O happens exclusively in <code>-main</code> entry points; everything else is data in, data out.</li>
+<li><strong>Deterministic output</strong> — sorted maps, stable sorts, no hash-order leaks. Same CSV in, byte-identical CSV out.</li>
+<li><strong>Zero external dependencies</strong> — including the CSV handling. No <code>clojure.data.csv</code>, no HTTP calls, no LLM.</li>
+<li><strong>Tests assert the spec, not the implementation</strong> — golden fixtures over realistic sample data plus a boundary case for every rule.</li>
+</ul>
+<p>The fourth one is the interesting one. When a scoring formula changes, the golden tests fail loudly and you have to decide: was the code wrong, or was the spec wrong? Half the bugs I hit during this project were <strong>spec bugs</strong> — my expectations, not the code’s.</p>
+<pre class="clojure"><code>(defn read-csv-rows
+  "Parses CSV text into a seq of rows. RFC 4180 quoting: quoted fields,
+  escaped quotes, commas and newlines inside quotes. Lenient extras:
+  blank lines skipped, CRLF accepted, unclosed quotes kept literally."
+  [csv-text]
+  ...) ; a 60-line state machine, fully covered by tests</code></pre>
+<h2 id="section-2-why-babashka-and-why-a-monorepo">2. Why Babashka, and Why a Monorepo</h2>
+<p>Babashka is a single static binary that starts in ~10ms. That matters more than it sounds: a CLI that feels instant gets used; a CLI that costs a JVM boot doesn’t. For this kind of tooling — CSV in, CSV out, run it in a cron job or a CI pipeline — there is nothing better.</p>
+<p>And a monorepo? Because the tools are not six islands. They share the CSV layer, the scoring utilities, the test fixtures, and the <code>bb.edn</code> task runner. One repository, one <code>bb test</code> command, one lint pass, one place to document the <strong>shared rules</strong>. Each tool is a separate namespace under <code>src/security/</code>, and each one stays small enough to reason about completely.</p>
+<pre class="clojure"><code>{:paths ["src" "test"]
+ :tasks
+ {test       {:task (shell "bb -m security.test-runner")}
+  prioritize {:task (apply shell "bb -m security.prioritizer" *command-line-args*)}
+  triage     {:task (apply shell "bb -m security.triage" *command-line-args*)}
+  ...}}</code></pre>
+<p>One gotcha worth sharing: <strong>task keys must be symbols, not keywords</strong>. I wrote <code>:prioritize</code> and <code>bb tasks</code> silently showed nothing — keywords are ignored, and the only symptom was “No tasks found.” A whole afternoon of debugging distilled to a single typo-class mistake in an EDN file.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 437 672" width="437" height="672" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-clusters"><g class="pele-cluster" data-id="tools"><rect x="206.69" y="8" width="221.38" height="656" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="253.58" y="33.6" text-anchor="middle">Six Tools</text></g><g class="pele-cluster" data-id="core"><rect x="8" y="316" width="118.69" height="60" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="67.34" y="341.6" text-anchor="middle">security.core</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_core_prioritizer_0"><path d="M126.69,336C144.05,336 154.69,287.55 154.69,208.5C154.69,129.45 174.45,81 206.69,81L239.69,81"/><path class="pele-marker" d="M246.69,81L238.69,84.36L238.69,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_core_summarizer_0"><path d="M126.69,340C151.49,340 166.69,310.93 166.69,263.5C166.69,216.07 181.89,187 206.69,187L239.69,187"/><path class="pele-marker" d="M246.69,187L238.69,190.36L238.69,183.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_core_triage_0"><path d="M126.69,344L166.69,344C186.69,344 186.69,293 206.69,293L239.69,293"/><path class="pele-marker" d="M246.69,293L238.69,296.36L238.69,289.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_core_classifier_0"><path d="M126.69,348L166.69,348C186.69,348 186.69,399 206.69,399L239.69,399"/><path class="pele-marker" d="M246.69,399L238.69,402.36L238.69,395.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_core_tickets_0"><path d="M126.69,352C151.49,352 166.69,381.07 166.69,428.5C166.69,475.93 181.89,505 206.69,505L239.69,505"/><path class="pele-marker" d="M246.69,505L238.69,508.36L238.69,501.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_core_matcher_0"><path d="M126.69,356C144.05,356 154.69,404.45 154.69,483.5C154.69,562.55 174.45,611 206.69,611L239.69,611"/><path class="pele-marker" d="M246.69,611L238.69,614.36L238.69,607.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="prioritizer" transform="translate(307.37,81)"><rect x="-60.68" y="-33" width="121.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">prioritizer</tspan><tspan x="0" y="16.1">vuln scoring</tspan></text></g><g class="pele-node pele-shape-rect" data-id="summarizer" transform="translate(318.92,187)"><rect x="-72.23" y="-33" width="144.46" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">summarizer</tspan><tspan x="0" y="16.1">access reviews</tspan></text></g><g class="pele-node pele-shape-rect" data-id="triage" transform="translate(311.82,293)"><rect x="-65.13" y="-33" width="130.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">triage</tspan><tspan x="0" y="16.1">findings rules</tspan></text></g><g class="pele-node pele-shape-rect" data-id="classifier" transform="translate(327.38,399)"><rect x="-80.69" y="-33" width="161.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">classifier</tspan><tspan x="0" y="16.1">privilege requests</tspan></text></g><g class="pele-node pele-shape-rect" data-id="tickets" transform="translate(318.93,505)"><rect x="-72.24" y="-33" width="144.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">tickets</tspan><tspan x="0" y="16.1">policy to tickets</tspan></text></g><g class="pele-node pele-shape-rect" data-id="matcher" transform="translate(315.37,611)"><rect x="-68.68" y="-33" width="137.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">matcher</tspan><tspan x="0" y="16.1">job-role match</tspan></text></g></g> </svg></figure>
+<h2 id="section-3-the-six-tools">3. The Six Tools</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Input</th>
+<th>Output</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>prioritizer</strong></td>
+<td>CVEs + CVSS + exposure</td>
+<td>sorted by 0-10 score</td>
+<td>priority band, due date, rationale</td>
+</tr>
+<tr>
+<td><strong>summarizer</strong></td>
+<td>access review rows</td>
+<td>EDN report + flagged rows</td>
+<td>duplicates, orphans, unused &gt;90d</td>
+</tr>
+<tr>
+<td><strong>triage</strong></td>
+<td>security findings</td>
+<td>action per finding</td>
+<td>escalate / assign / snooze / close</td>
+</tr>
+<tr>
+<td><strong>classifier</strong></td>
+<td>privileged-access requests</td>
+<td>approve / escalate / deny</td>
+<td>risk keywords + justification</td>
+</tr>
+<tr>
+<td><strong>tickets</strong></td>
+<td>policy rows</td>
+<td>ticket CSV with acceptance criteria</td>
+<td>priority + owner + due date</td>
+</tr>
+<tr>
+<td><strong>matcher</strong></td>
+<td>roles + job titles</td>
+<td>best role + alternatives</td>
+<td>token-overlap confidence</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vulnerability-remediation-prioritizer">Vulnerability Remediation Prioritizer</h3>
+<p>The one I’d argue for first in any security team: <code>cve, cvss, severity, exploit_poc, asset_criticality, exposure</code> in, and a weighted 0-10 score out. CVSS contributes half, severity a quarter, asset criticality and exploit status and exposure the rest. Scores map to priority bands — ≥8 critical, ≥6.5 high, ≥4 medium, else low — with a due date and a rationale string on every row.</p>
+<pre class="clojure"><code>(def weights {:cvss 0.50 :severity 0.25 :criticality 0.15
+              :exploit 0.05 :exposure 0.05})</code></pre>
+<p>The whole thing is arithmetic over a lookup table. That’s what makes it <strong>provably correct</strong>: there is no hidden state, no environment, no randomness.</p>
+<h3 id="access-review-summarizer">Access Review Summarizer</h3>
+<p>Access reviews produce spreadsheets, and spreadsheets hide problems. This tool takes review rows and answers the three questions every IAM auditor actually asks: <strong>who has no owner?</strong> (orphaned access), <strong>who hasn’t touched their grant in 90+ days?</strong> (unused access), and <strong>which user+system+permission combos appear twice?</strong> (duplicate grants). Output is an EDN report plus a CSV of exactly the flagged rows, ready to paste into a review ticket.</p>
+<h3 id="security-findings-triage">Security Findings Triage</h3>
+<p>Triage is a rule table, and rule tables are where most security tools accumulate mystery. I made the order explicit and the reason always attached: resolved → auto-close; critical severity or CVSS ≥9 → escalate in 24h; high on a critical asset → escalate in 48h; medium older than 60 days → reassign. Every row comes back with an action, a priority, a due time, and a human-readable reason. <strong>Deterministic decisions are auditable decisions.</strong></p>
+<h3 id="privileged-access-request-classifier">Privileged-Access Request Classifier</h3>
+<p>This one is the most fun because it’s adversarial. Request rows carry role, privilege, justification, duration, and an emergency flag. Risk keywords like <code>root</code>, <code>admin</code>, <code>all</code>, <code>prod</code> escalate — unless the justification contains an incident ticket and it’s flagged emergency, which approves with a high-risk marker. Durations over 90 days get denied outright. Justifications shorter than 15 characters get escalated as insufficient. Rule order is the contract, and tests lock each branch.</p>
+<h3 id="policy-to-ticket-generator">Policy-to-Ticket Generator</h3>
+<p>Policies are obligations that need to become work items. Give it <code>policy_id, title, control, description, owner, risk_level</code> and it emits a ticket with a title, a multi-line description (including acceptance criteria), a priority derived from risk, a due date, and the owner. The multiline descriptions exercise the CSV writer’s quoting — commas and newlines inside quoted fields — which is exactly where naive CSV code dies.</p>
+<h3 id="iampam-job-matching-assistant">IAM/PAM Job-Matching Assistant</h3>
+<p>Match job titles to roles with token-overlap scoring: keyword overlap weighted 0.7, job-title-to-role-title overlap 0.3, ties broken alphabetically, top-3 alternatives listed. It’s the only “fuzzy” tool in the set, and even it is deterministic. The honest lesson: <strong>matching quality is never provably perfect, so the implementation is — every score is a pure function of the two strings.</strong></p>
+<h2 id="section-4-the-bugs-we-actually-caught">4. The Bugs We Actually Caught</h2>
+<p>A project like this generates a nice narrative if you let it. The truth is better: I wrote tests, the tests caught real bugs, and every bug was a <strong>deterministic, reproducible, fixable</strong> bug. Four of them are worth sharing:</p>
+<ol>
+<li><strong>Lowercase-after-regex.</strong> <code>(str/lower-case (str/replace s #"[^a-z0-9]" " "))</code> — the replace runs on the original string, so <code>"Linux Server Admin"</code> became <code>" inux erver dmin"</code>. The first letter of every word vanished. Order matters: lowercase first, then strip.</li>
+<li><strong>Blank-line detection ate empty fields.</strong> My CSV parser skipped lines where <code>field</code> was blank and <code>row</code> was empty — which also describes an explicit <code>""</code> field. A <code>touched</code> flag distinguishing “nothing was written” from “a quoted empty was written” fixed it.</li>
+<li><strong>Sets don’t preserve order.</strong> Filtering keyword matches through a set produced <code>"server admin linux"</code> instead of <code>"linux server admin"</code> — deterministic per run, but not per insertion order. Iterate the keyword vector, test membership in the set.</li>
+<li><strong>Keyword vs symbol task keys.</strong> Already told above. <code>bb tasks</code> says “No tasks found” and gives you nothing to work with.</li>
+</ol>
+<p>None of these were exotic. All of them would have shipped silently in a codebase without golden tests.</p>
+<h2 id="section-5-how-verification-actually-worked">5. How Verification Actually Worked</h2>
+<p>The final gate is three commands, and all three must be clean:</p>
+<pre class="bash"><code>bb run test                        # 50 tests, 175 assertions, 0 failures
+clj-kondo --lint src test          # 0 errors, 0 warnings
+clojure-lsp diagnostics            # No diagnostics found</code></pre>
+<p>The linters earned their keep too: unused bindings from destructuring, an unresolvable <code>clojure.set</code> reference, a required-but-unused namespace. Small things, but a clean lint pass is what lets a reviewer (or an AI agent) trust the code instead of auditing it.</p>
+<p>The most valuable part isn’t the tool count. It’s the template: a weekend project with a <strong>closed input space, deterministic output, and tests that pin the spec</strong> — that combination is rare and worth repeating.</p>
+<h2 id="the-takeaway">The Takeaway</h2>
+<p>Ask “what can I build that works 100%?” and the answer is the same every time: something small, pure, and fully pinned down by tests. Six tools later, the hardest part wasn’t the Clojure — it was deciding what “correct” means and writing it down as test assertions first.</p>
+<p>The repo is public: <strong>github.com/nurazhardotcom/security-tools</strong>. <code>bb run test</code>, then point any of the six tools at a CSV and watch it do the boring work deterministically.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

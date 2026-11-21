@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Collapsing Auth Entropy to Zero: Debugging GitHub Credential Conflicts on Linux — nurazhar.com</title><meta content="A visual walkthrough of debugging conflicting GitHub credentials — OAuth tokens, classic PATs, SSH keys, and rogue environment variables — and collapsing them into a single source of truth." name="description" /><link href="https://nurazhar.com/collapsing-auth-entropy-to-zero" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Collapsing Auth Entropy to Zero: Debugging GitHub Credential Conflicts on Linux — nurazhar.com" property="og:title" /><meta content="A visual walkthrough of debugging conflicting GitHub credentials — OAuth tokens, classic PATs, SSH keys, and rogue environment variables — and collapsing them into a single source of truth." property="og:description" /><meta content="https://nurazhar.com/collapsing-auth-entropy-to-zero" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Collapsing Auth Entropy to Zero: Debugging GitHub Credential Conflicts on Linux — nurazhar.com" name="twitter:title" /><meta content="A visual walkthrough of debugging conflicting GitHub credentials — OAuth tokens, classic PATs, SSH keys, and rogue environment variables — and collapsing them into a single source of truth." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Collapsing Auth Entropy to Zero: Debugging GitHub Credential Conflicts on Linux","description":"A visual walkthrough of debugging conflicting GitHub credentials — OAuth tokens, classic PATs, SSH keys, and rogue environment variables — and collapsing them into a single source of truth.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/collapsing-auth-entropy-to-zero"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Collapsing Auth Entropy to Zero: Debugging GitHub Credential Conflicts on Linux</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-linux">linux</a><a class="post-tag" href="tag-security">security</a><a class="post-tag" href="tag-github">github</a><a class="post-tag" href="tag-devops">devops</a><a class="post-tag" href="tag-cachyos">cachyos</a></span></div></header><div class="post-content"><p>A routine <code>git push</code> failed. What followed was a 20-minute rabbit hole through five layers of GitHub authentication, a rogue environment variable injected by an IDE, and the realization that <strong>credential entropy is a silent DevOps killer</strong>.</p>
+<p>This post documents the entire debugging journey with diagrams, commands, and the exact steps to reach <strong>zero auth entropy</strong> — one identity, two transports, no conflicts.</p>
+<hr />
+<h2 id="the-symptom">🔥 The Symptom</h2>
+<pre class="bash"><code>git push origin main</code></pre>
+<pre><code>remote: Invalid username or token.
+fatal: Authentication failed for 'https://gitlab.com/nurazhar/homepage.git/'</code></pre>
+<p>A simple push to a repo. Should take 2 seconds. Instead, it opened a can of worms.</p>
+<hr />
+<h2 id="the-credential-resolution-hierarchy">🗺️ The Credential Resolution Hierarchy</h2>
+<p>Before diving into commands, it helps to understand <strong>how GitHub CLI (<code>gh</code>) and Git resolve credentials</strong>. They don’t just check one place — they walk a priority chain, and the first match wins:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2221 82" width="2221" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(88.7,41)"><rect x="-80.7" y="-24" width="161.39" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Git Push Request</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(289.62,41)"><rect x="-80.23" y="-33" width="160.46" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GITHUB_TOKEN</tspan><tspan x="0" y="16.1">env var set?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(506.54,41)"><rect x="-96.68" y="-33" width="193.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Use GITHUB_TOKEN</tspan><tspan x="0" y="16.1">(highest priority)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(713.24,41)"><rect x="-70.02" y="-33" width="140.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">gh auth</tspan><tspan x="0" y="16.1">keyring token?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(905.29,41)"><rect x="-82.02" y="-33" width="164.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Use keyring token</tspan><tspan x="0" y="16.1">([REDACTED]</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1087.11,41)"><rect x="-59.8" y="-33" width="119.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">SSH key</tspan><tspan x="0" y="16.1">configured?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1265.94,41)"><rect x="-79.02" y="-33" width="158.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Use SSH</tspan><tspan x="0" y="16.1">(git@github.com)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1461.87,41)"><rect x="-76.91" y="-33" width="153.82" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">~/.git-credentials</tspan><tspan x="0" y="16.1">file exists?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1635.46,41)"><rect x="-56.68" y="-33" width="113.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Use stored</tspan><tspan x="0" y="16.1">credentials</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(1789.91,41)"><rect x="-57.77" y="-24" width="115.54" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">❌ Auth fails</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(1951.03,41)"><rect x="-63.35" y="-24" width="126.7" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Token valid?</text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2133.5,41)"><rect x="-79.11" y="-24" width="158.22" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">✅ Push succeeds</text></g></g> </svg></figure>
+<p><strong>The critical insight:</strong> If <code>GITHUB_TOKEN</code> is set — even to garbage — <code>gh</code> and Git will use it and <strong>never fall through</strong> to the perfectly valid keyring token below.</p>
+<hr />
+<h2 id="the-audit">🔍 The Audit</h2>
+<h3 id="step-1-check-gh-auth-status">Step 1: Check <code>gh auth status</code></h3>
+<pre class="bash"><code>gh auth status</code></pre>
+<pre><code>github.com
+  ✗ Failed to log in to github.com using token (GITHUB_TOKEN)
+  - Active account: true
+  - The token in GITHUB_TOKEN is invalid.
+
+  ✓ Logged in to github.com account nurazhardotcom (keyring)
+  - Active account: false        ← buried under the broken token
+  - Git operations protocol: https
+  - Token: [REDACTED]
+  - Token scopes: 'delete_repo', 'gist', 'read:org', 'repo', 'workflow'</code></pre>
+<p>Two accounts. The broken one is <strong>active</strong>. The valid one is <strong>inactive</strong>. That’s the bug.</p>
+<h3 id="step-2-find-the-rogue-token">Step 2: Find the rogue token</h3>
+<pre class="bash"><code>env | grep GITHUB_TOKEN</code></pre>
+<pre><code>GITHUB_TOKEN=[REDACTED]</code></pre>
+<p>A <strong>dummy placeholder token</strong> injected by the IDE process into every spawned shell. It’s not a real token — it’s a sentinel value — but <code>gh</code> doesn’t know that. It just sees <code>GITHUB_TOKEN</code> is set and tries to use it.</p>
+<h3 id="step-3-trace-the-source">Step 3: Trace the source</h3>
+<pre class="bash"><code>grep -rl "github_pat_antigravity" ~/.config/ ~/.local/</code></pre>
+<pre><code>~/ .local/share/antigravity-ide/resources/app/extensions/.../language_server_linux_x64
+~/ .local/bin/agy</code></pre>
+<p>It’s baked into the IDE binary. You can’t delete it — you have to <strong>override</strong> it.</p>
+<h3 id="step-4-check-ssh">Step 4: Check SSH</h3>
+<pre class="bash"><code>ssh -T git@github.com</code></pre>
+<pre><code>git@github.com: Permission denied (publickey).</code></pre>
+<p>SSH key exists on disk (<code>~/.ssh/id_ed25519</code>) but was <strong>never registered</strong> on GitHub. Dead weight.</p>
+<h3 id="step-5-check-git-credential-helper">Step 5: Check Git credential helper</h3>
+<pre class="bash"><code>git config --global credential.helper
+# (empty — none set)
+
+cat ~/.git-credentials
+# No such file</code></pre>
+<p>Clean. Nothing stale here.</p>
+<hr />
+<h2 id="the-entropy-map">📊 The Entropy Map</h2>
+<p>Here’s what the full credential landscape looked like <strong>before</strong> the fix:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1131 103" width="1131" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(113.58,51.5)"><rect x="-105.58" y="-43.5" width="211.15" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">🔴 GITHUB_TOKEN env</tspan><tspan x="0" y="5.6">var</tspan><tspan x="0" y="26.6">[REDACTED]</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(342.93,51.5)"><rect x="-83.78" y="-33" width="167.55" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">⚪ ~/.git-credentials</tspan><tspan x="0" y="16.1">Does not exist</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(563.15,51.5)"><rect x="-96.45" y="-33" width="192.9" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">⚪ Git credential helper</tspan><tspan x="0" y="16.1">Not configured</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(776.74,51.5)"><rect x="-77.14" y="-33" width="154.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">🟢 Keyring token</tspan><tspan x="0" y="16.1">[REDACTED]</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1008.15,51.5)"><rect x="-114.28" y="-43.5" width="228.56" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">🟡 SSH key</tspan><tspan x="0" y="5.6">~/.ssh/id_ed25519 EXISTS</tspan><tspan x="0" y="26.6">— Not registered</tspan></text></g></g> </svg></figure>
+<p>Five credential slots. One broken and blocking. One valid but buried. One half-configured. Two empty. <strong>Pure entropy.</strong></p>
+<hr />
+<h2 id="the-fix-4-commands">🔧 The Fix (4 Commands)</h2>
+<h3 id="section-1-switch-active-account-to-the-keyring-token">1. Switch active account to the keyring token</h3>
+<pre class="bash"><code>unset GITHUB_TOKEN
+gh auth switch --user nurazhardotcom
+# ✓ Switched active account for github.com to nurazhardotcom</code></pre>
+<h3 id="section-2-override-the-dummy-token-permanently-in-fish-config">2. Override the dummy token permanently in fish config</h3>
+<pre class="bash"><code>echo 'set -gx GITHUB_TOKEN (gh auth token 2&gt;/dev/null)' &gt;&gt; ~/.config/fish/config.fish</code></pre>
+<p>Every new shell now reads the <strong>real</strong> token from <code>gh auth</code>, overriding whatever the IDE injects.</p>
+<h3 id="section-3-register-the-ssh-key-on-github">3. Register the SSH key on GitHub</h3>
+<pre class="bash"><code>gh auth refresh -h github.com -s admin:public_key
+# (authorize in browser)
+
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "CachyOS laptop"
+# ✓ Public key added to your account</code></pre>
+<h3 id="section-4-verify-everything">4. Verify everything</h3>
+<pre class="bash"><code>unset GITHUB_TOKEN &amp;&amp; gh auth status
+# ✓ Logged in to github.com account nurazhardotcom (keyring)
+# - Active account: true
+
+ssh -T git@github.com
+# Hi nurazhardotcom! You've successfully authenticated</code></pre>
+<hr />
+<h2 id="the-final-state-zero-entropy">✅ The Final State — Zero Entropy</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 896 103" width="896" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(114.46,51.5)"><rect x="-106.46" y="-43.5" width="212.93" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">🟢 config.fish override</tspan><tspan x="0" y="5.6">set -gx GITHUB_TOKEN</tspan><tspan x="0" y="26.6">(gh auth token) Neutrali…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(328.28,51.5)"><rect x="-67.35" y="-24" width="134.7" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">🎯 github.com</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(546.54,51.5)"><rect x="-110.91" y="-33" width="221.82" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">🟢 Keyring token (HTTPS)</tspan><tspan x="0" y="16.1">[REDACTED]</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(792.38,51.5)"><rect x="-94.92" y="-43.5" width="189.84" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">🟢 SSH key</tspan><tspan x="0" y="5.6">~/.ssh/id_ed25519</tspan><tspan x="0" y="26.6">Registered on GitHub</tspan></text></g></g> </svg></figure>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Credential</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keyring token</strong> (HTTPS)</td>
+<td>✅ Active, valid, primary</td>
+</tr>
+<tr>
+<td><strong>SSH key</strong></td>
+<td>✅ Registered on GitHub</td>
+</tr>
+<tr>
+<td><strong><code>config.fish</code> override</strong></td>
+<td>✅ Neutralizes IDE dummy token</td>
+</tr>
+<tr>
+<td><strong>Classic PAT</strong></td>
+<td>🗑️ Deleted — nothing depends on it</td>
+</tr>
+<tr>
+<td><strong><code>~/.git-credentials</code></strong></td>
+<td>✅ Does not exist</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One identity. Two transports. No conflicts. Zero entropy.</strong></p>
+<hr />
+<h2 id="lessons-learned">🧠 Lessons Learned</h2>
+<ol>
+<li><strong>Environment variables win.</strong> If <code>GITHUB_TOKEN</code> is set, <code>gh</code> and Git will use it — even if it’s garbage. Always check <code>env | grep GITHUB</code> before debugging auth failures.</li>
+</ol>
+<ol>
+<li><strong>IDEs inject things.</strong> Development environments often set environment variables for their own internal use. These can silently override your carefully configured credentials.</li>
+</ol>
+<ol>
+<li><strong>Audit all five credential slots.</strong> When auth fails, don’t just re-generate a token. Check the full chain: env vars → keyring → SSH → credential files → credential helper.</li>
+</ol>
+<ol>
+<li><strong>SSH keys need two halves.</strong> A key on disk without a matching registration on GitHub is dead weight. Always verify with <code>ssh -T git@github.com</code>.</li>
+</ol>
+<ol>
+<li><strong><code>gh auth status</code> is your friend.</strong> It shows you the complete picture — which accounts exist, which is active, and what’s broken.</li>
+</ol>
+<hr />
+<h2 id="quick-reference-auth-debugging-cheatsheet">📋 Quick Reference: Auth Debugging Cheatsheet</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 234 580" width="234" height="580" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M116.9,56L116.9,97"/><path class="pele-marker" d="M116.9,104L113.54,96L120.26,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M116.9,170L116.9,211"/><path class="pele-marker" d="M116.9,218L113.54,210L120.26,210Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M116.9,266L116.9,307"/><path class="pele-marker" d="M116.9,314L113.54,306L120.26,306Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M116.9,362L116.9,403"/><path class="pele-marker" d="M116.9,410L113.54,402L120.26,402Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n5_0"><path d="M116.9,458L116.9,499"/><path class="pele-marker" d="M116.9,506L113.54,498L120.26,498Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(116.9,32)"><rect x="-68.26" y="-24" width="136.51" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">gh auth status</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(116.9,137)"><rect x="-53.43" y="-33" width="106.86" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">env | grep</tspan><tspan x="0" y="16.1">GITHUB</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(116.9,242)"><rect x="-98.14" y="-24" width="196.29" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ssh -T git@github.com</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(116.9,338)"><rect x="-89.81" y="-24" width="179.62" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">cat ~/.git-credentials</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(116.9,434)"><rect x="-108.9" y="-24" width="217.81" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">git config credential.help…</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(116.9,539)"><rect x="-73.14" y="-33" width="146.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Fix the broken</tspan><tspan x="0" y="16.1">link in the chain</tspan></text></g></g> </svg></figure>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh auth status</code></td>
+<td>OAuth/keyring tokens, active account</td>
+</tr>
+<tr>
+<td>`env \</td>
+<td>grep GITHUB`</td>
+<td>Environment variable overrides</td>
+</tr>
+<tr>
+<td><code>ssh -T git@github.com</code></td>
+<td>SSH key registration</td>
+</tr>
+<tr>
+<td><code>cat ~/.git-credentials</code></td>
+<td>Stored plaintext credentials</td>
+</tr>
+<tr>
+<td><code>git config credential.helper</code></td>
+<td>Credential helper configuration</td>
+</tr>
+</tbody>
+</table>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

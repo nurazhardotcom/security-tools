@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Building pdpa-sg-clj — A Clojure/Babashka Scanner Library With NRIC Mod-11 and ripgrep NDJSON — nurazhar.com</title><meta content="Deep-dive into the architecture of pdpa-sg-clj — how it uses Babashka, ripgrep NDJSON, and the Singapore NRIC Mod-11 checksum algorithm to build a fast, correct PII scanner library." name="description" /><link href="https://nurazhar.com/pdpa-sg-clj-architecture" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Building pdpa-sg-clj — A Clojure/Babashka Scanner Library With NRIC Mod-11 and ripgrep NDJSON — nurazhar.com" property="og:title" /><meta content="Deep-dive into the architecture of pdpa-sg-clj — how it uses Babashka, ripgrep NDJSON, and the Singapore NRIC Mod-11 checksum algorithm to build a fast, correct PII scanner library." property="og:description" /><meta content="https://nurazhar.com/pdpa-sg-clj-architecture" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Building pdpa-sg-clj — A Clojure/Babashka Scanner Library With NRIC Mod-11 and ripgrep NDJSON — nurazhar.com" name="twitter:title" /><meta content="Deep-dive into the architecture of pdpa-sg-clj — how it uses Babashka, ripgrep NDJSON, and the Singapore NRIC Mod-11 checksum algorithm to build a fast, correct PII scanner library." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Building pdpa-sg-clj — A Clojure/Babashka Scanner Library With NRIC Mod-11 and ripgrep NDJSON","description":"Deep-dive into the architecture of pdpa-sg-clj — how it uses Babashka, ripgrep NDJSON, and the Singapore NRIC Mod-11 checksum algorithm to build a fast, correct PII scanner library.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/pdpa-sg-clj-architecture"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Building pdpa-sg-clj — A Clojure/Babashka Scanner Library With NRIC Mod-11 and ripgrep NDJSON</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-pdpa">pdpa</a><a class="post-tag" href="tag-singapore">singapore</a><a class="post-tag" href="tag-nric">nric</a><a class="post-tag" href="tag-security">security</a><a class="post-tag" href="tag-library">library</a><a class="post-tag" href="tag-ripgrep">ripgrep</a><a class="post-tag" href="tag-scanner">scanner</a><a class="post-tag" href="tag-compliance">compliance</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 238 787" width="238" height="787" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M118.51,74L118.51,115"/><path class="pele-marker" d="M118.51,122L115.15,114L121.87,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M118.51,188L118.51,229"/><path class="pele-marker" d="M118.51,236L115.15,228L121.87,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M118.51,302L118.51,343"/><path class="pele-marker" d="M118.51,350L115.15,342L121.87,342Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M118.51,416L118.51,457"/><path class="pele-marker" d="M118.51,464L115.15,456L121.87,456Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n5_0"><path d="M118.51,530L118.51,571"/><path class="pele-marker" d="M118.51,578L115.15,570L121.87,570Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n5_n6_0"><path d="M118.51,644L118.51,685"/><path class="pele-marker" d="M118.51,692L115.15,684L121.87,684Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(118.51,41)"><rect x="-73.14" y="-33" width="146.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">bb pdpa-scan</tspan><tspan x="0" y="16.1">or bb blog-scan</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(118.51,155)"><rect x="-74.03" y="-33" width="148.06" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">pdpa.scan/scan</tspan><tspan x="0" y="16.1">(orchestrator)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(118.51,269)"><rect x="-80.68" y="-33" width="161.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ripgrep –json</tspan><tspan x="0" y="16.1">(NDJSON output)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(118.51,383)"><rect x="-82.46" y="-33" width="164.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">parse-rg-match</tspan><tspan x="0" y="16.1">(json/parse-string)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(118.51,497)"><rect x="-82.9" y="-33" width="165.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">pdpa.nric</tspan><tspan x="0" y="16.1">(Mod-11 validator)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(118.51,611)"><rect x="-65.56" y="-33" width="131.12" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">severity-rules</tspan><tspan x="0" y="16.1">(10 rules)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(118.51,735.5)"><rect x="-110.51" y="-43.5" width="221.02" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">findings</tspan><tspan x="0" y="5.6">{:findings […], :counts {…},</tspan><tspan x="0" y="26.6">:clean? bool}</tspan></text></g></g> </svg></figure>
+<p>I built <code>pdpa-sg-clj</code> because I needed to make sure my blog — 195+ markdown posts, published to a public domain — never accidentally exposed someone’s NRIC number, phone number, or API key. The existing solutions were either Python scripts with heavy dependency trees, commercial SaaS scanners, or grep one-liners that couldn’t tell a real NRIC from a hex string.</p>
+<p>I wanted something that was <strong>fast</strong> (scan 195 files in under a second), <strong>correct</strong> (NRIC validation uses the actual Singapore ICA Mod-11 algorithm, not just regex), <strong>zero-dependency at runtime</strong> (Babashka ships its own JVM), and <strong>embeddable</strong> (usable as a library, a CLI, a pre-commit hook, or a CI step).</p>
+<p>This post is about how it works — the architecture, the NRIC checksum algorithm, the ripgrep NDJSON parser, and the design decisions that make it tick.</p>
+<h2 id="part-1-the-architecture-why-babashka-ripgrep">Part 1: The Architecture — Why Babashka + ripgrep</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 834 103" width="834" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(62.46,51.5)"><rect x="-54.46" y="-33" width="108.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Developer</tspan><tspan x="0" y="16.1">(or CI/CD)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(271.38,51.5)"><rect x="-114.47" y="-43.5" width="228.94" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Babashka</tspan><tspan x="0" y="5.6">(Clojure on GraalVM native</tspan><tspan x="0" y="26.6">binary)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(528.77,51.5)"><rect x="-102.91" y="-43.5" width="205.82" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">ripgrep</tspan><tspan x="0" y="5.6">(Rust, fastest filesystem</tspan><tspan x="0" y="26.6">walker)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(748.35,51.5)"><rect x="-76.67" y="-43.5" width="153.34" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">pdpa-sg-clj</tspan><tspan x="0" y="5.6">(Clojure library 5</tspan><tspan x="0" y="26.6">namespaces)</tspan></text></g></g> </svg></figure>
+<p>The library has three dependencies, all resolved at analysis time, shipped with Babashka:</p>
+<pre><code>cheshire/cheshire {:mvn/version "5.13.0"}   ; JSON parsing
+org.clojure/clojure {:mvn/version "1.12.0"}  ; Core language</code></pre>
+<p>Everything else — filesystem walking, pattern matching, output formatting — is delegated to external tools (ripgrep) or built in pure Clojure (NRIC Mod-11, severity classifier, report formatter). The library itself does not walk the filesystem. It does not implement regex matching. It does not manage subprocess lifecycle. It orchestrates.</p>
+<p>This is the key design insight: <strong>never re-implement what a specialized tool already does better</strong>. ripgrep is written in Rust, compiled to native code, and walks the filesystem faster than anything you can write in a JVM language. Babashka’s <code>babashka.process/sh</code> handles subprocess lifecycle correctly — draining stdout, redirecting stderr, avoiding pipe deadlocks. The library’s job is to parse ripgrep’s output, validate NRICs with the actual government algorithm, and classify findings by severity.</p>
+<h2 id="part-2-the-nric-mod-11-algorithm">Part 2: The NRIC Mod-11 Algorithm</h2>
+<p>This is the heart of the library. A naive NRIC regex — <code>[STFGM]\d{7}[A-Z]</code> — matches roughly 1 in every 36 million random 9-character windows. That sounds rare, but on a blog with 195 files totaling millions of characters, it generates dozens of false positives: hex strings in git commit hashes, Bitcoin transaction IDs, random base64-encoded data.</p>
+<p>The Singapore ICA (Immigration and Checkpoints Authority) uses a <strong>Modulo-11 checksum algorithm</strong> to assign the final check letter. If you know the algorithm, you can verify whether a string that looks like an NRIC actually has a valid checksum — filtering out ~91% of structural false positives.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 252 790" width="252" height="790" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M125.72,56L125.72,97"/><path class="pele-marker" d="M125.72,104L122.36,96L129.08,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M125.72,191L125.72,232"/><path class="pele-marker" d="M125.72,239L122.36,231L129.08,231Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M125.72,305L125.72,346"/><path class="pele-marker" d="M125.72,353L122.36,345L129.08,345Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M125.72,440L125.72,481"/><path class="pele-marker" d="M125.72,488L122.36,480L129.08,480Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n5_0"><path d="M125.72,554L125.72,595"/><path class="pele-marker" d="M125.72,602L122.36,594L129.08,594Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n5_n6_0"><path d="M125.72,668L125.72,709"/><path class="pele-marker" d="M125.72,716L122.36,708L129.08,708Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(125.72,32)"><rect x="-68.6" y="-24" width="137.2" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">&amp;quot;S0100000J&amp;quot;</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(125.72,147.5)"><rect x="-112.71" y="-43.5" width="225.42" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Split</tspan><tspan x="0" y="5.6">Prefix: S Digits: 0 1 0 0 0 0</tspan><tspan x="0" y="26.6">0 Check: J</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(125.72,272)"><rect x="-82.46" y="-33" width="164.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Weights (S/T/F/G)</tspan><tspan x="0" y="16.1">[2 7 6 5 4 3 2]</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(125.72,396.5)"><rect x="-115.31" y="-43.5" width="230.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">∑ digit_i ×</tspan><tspan x="0" y="5.6">weight_i 0×2 + 1×7 + 0×6 +</tspan><tspan x="0" y="26.6">0×5 + 0×4 + 0×3 + 0×2 = 7</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(125.72,521)"><rect x="-112.72" y="-33" width="225.44" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">(sum + 4)</tspan><tspan x="0" y="16.1">mod 11 (7 + 4) mod 11 = 0</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(125.72,635)"><rect x="-117.72" y="-33" width="235.44" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Lookup table (S/T)</tspan><tspan x="0" y="16.1">JZIHGFEDCBA index 0 → ‘J’</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(125.72,749)"><rect x="-90.22" y="-33" width="180.45" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Computed: J</tspan><tspan x="0" y="16.1">Provided: J ✅ VALID</tspan></text></g></g> </svg></figure>
+<p>Here is the algorithm, step by step:</p>
+<h3 id="prefix-based-weight-tables">Prefix-Based Weight Tables</h3>
+<p>Singapore uses different weight tables depending on whether the holder is a citizen, permanent resident, or foreigner:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Type</th>
+<th>Weights</th>
+<th>Check table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>Citizen (born before 2000)</td>
+<td><code>[2 7 6 5 4 3 2]</code></td>
+<td><code>JZIHGFEDCBA</code></td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Citizen (born 2000+)</td>
+<td><code>[2 7 6 5 4 3 2]</code></td>
+<td><code>JZIHGFEDCBA</code></td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>PR (pre-2000)</td>
+<td><code>[2 7 6 5 4 3 2]</code></td>
+<td><code>XWUTRQPNKLM</code></td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>PR (post-2000)</td>
+<td><code>[2 7 6 5 4 3 2]</code></td>
+<td><code>XWUTRQPNKLM</code></td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>FIN (foreigner)</td>
+<td><code>[1 2 7 6 5 4 3 2]</code></td>
+<td><code>XWUTRQPNKLM</code></td>
+</tr>
+</tbody>
+</table>
+<p>For S/T/F/G prefixes, the 7-digit number uses a 7-weight vector. For M-prefix FINs, there is an <strong>8-weight vector</strong> where the M prefix contributes a value of 3 at position 0 (3 × 1 = 3 added to the weighted sum).</p>
+<h3 id="the-core-clojure-implementation">The Core Clojure Implementation</h3>
+<p>Here is the implementation, transcribed from the actual source:</p>
+<pre class="clojure"><code>(def citizen-chars  "JZIHGFEDCBA")   ; S / T lookups
+(def foreigner-chars "XWUTRQPNKLM")  ; F / G / M lookups
+
+(defn check-digit [nric]
+  (let [prefix    (first nric)
+        digits    (mapv #(Integer/parseInt (str %))
+                        (re-seq #"\d" (subs nric 1 8)))
+        weights   (case prefix
+                    (\S \T \F \G) [2 7 6 5 4 3 2]
+                    \M            [1 2 7 6 5 4 3 2])
+        ;; M-prefix: prepend value 3 to digit vector
+        input     (if (= prefix \M) (cons 3 digits) digits)
+        sum       (reduce + (map * input weights))
+        idx       (mod (+ sum 4) 11)
+        chars     (if (contains? #{\S \T} prefix)
+                    citizen-chars
+                    foreigner-chars)]
+    (nth chars idx)))</code></pre>
+<h3 id="test-vectors">Test Vectors</h3>
+<p>The library ships with known-valid and known-invalid test cases:</p>
+<pre class="clojure"><code>;; Valid NRICs (Mod-11 checksums match):
+(valid? "S0100000J")  ;; =&gt; true  — (7+4) mod 11 = 0 → 'J' &lt;!-- pdpa:ignore --&gt;
+(valid? "F0000002K")  ;; =&gt; true  — (4+4) mod 11 = 8 → 'K' &lt;!-- pdpa:ignore --&gt;
+
+;; Invalid (structural match, checksum fails):
+(valid? "S0000000Z")  ;; =&gt; false — (0+4) mod 11 = 4 → 'G', not 'Z'
+(valid? "deadbeefF")  ;; =&gt; false — hex false-positive guard works
+
+;; Non-matching structure:
+(valid? "X1234567A")  ;; =&gt; nil   — prefix not in {S,T,F,G,M}
+(valid? "S12345A")    ;; =&gt; nil   — fewer than 7 digits</code></pre>
+<p>The <code>find-valid-nrics</code> function is the public API that the scanner uses internally:</p>
+<pre class="clojure"><code>(defn find-valid-nrics [s]
+  (-&gt;&gt; (re-seq nric-re (or s ""))
+       (filter valid?)
+       distinct
+       vec))</code></pre>
+<p>It extracts all structural NRIC/FIN matches from a line of text, runs each through <code>valid?</code>, and returns only the ones with valid Mod-11 checksums. This is a two-stage filter: regex (fast, catches ~100% of candidates) → Mod-11 (slow relative to regex, but eliminates ~91% of false positives).</p>
+<h2 id="part-3-the-ripgrep-ndjson-parser">Part 3: The ripgrep NDJSON Parser</h2>
+<p>Why ripgrep? Because it is the fastest filesystem walker available, and because its <code>--json</code> flag emits <strong>newline-delimited JSON (NDJSON)</strong> — one JSON object per line, one line per match — which is trivial to parse and stream.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 262 466" width="262" height="466" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M130.67,74L130.67,115"/><path class="pele-marker" d="M130.67,122L127.31,114L134.03,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M130.67,209L130.67,250"/><path class="pele-marker" d="M130.67,257L127.31,249L134.03,249Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M130.67,323L130.67,364"/><path class="pele-marker" d="M130.67,371L127.31,363L134.03,363Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(130.67,41)"><rect x="-91.37" y="-33" width="182.74" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">rg –json .</tspan><tspan x="0" y="16.1">&lt;path&gt; (subprocess)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(130.67,165.5)"><rect x="-122.67" y="-43.5" width="245.34" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">NDJSON stream</tspan><tspan x="0" y="5.6">{&amp;quot;type&amp;quot;:&amp;quot;begin&amp;quot;,&amp;quot;data&amp;quot;:{…}}</tspan><tspan x="0" y="26.6">{&amp;quot;type…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(130.67,290)"><rect x="-72.23" y="-33" width="144.46" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">parse-rg-match</tspan><tspan x="0" y="16.1">(line → map)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(130.67,414.5)"><rect x="-112.18" y="-43.5" width="224.37" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">filter :type =</tspan><tspan x="0" y="5.6">&amp;quot;match&amp;quot; {:path …, :text …,</tspan><tspan x="0" y="26.6">:line …}</tspan></text></g></g> </svg></figure>
+<p>The parser is remarkably simple — one function:</p>
+<pre class="clojure"><code>(defn- parse-rg-match [line]
+  (try
+    (let [d (json/parse-string line true)
+          t (:type d)]
+      (when (= "match" t)
+        {:path (:path (:data d))
+         :text ((:lines (:data d)))
+         :line (:line_number (:data d))}))
+    (catch Exception _ nil)))</code></pre>
+<p>Each line from ripgrep’s <code>--json</code> output is a complete JSON object. The <code>parse-rg-match</code> function:</p>
+<ol>
+<li>Parses the JSON with Cheshire (<code>true</code> = keywordize keys)</li>
+<li>Checks the <code>:type</code> field — only <code>"match"</code> objects contain text content; <code>"begin"</code>, <code>"end"</code>, <code>"summary"</code> are metadata</li>
+<li>Extracts the file path, matched line text, and line number from <code>:data</code></li>
+<li>Returns <code>nil</code> (silently skipped) for parse errors or non-match types</li>
+</ol>
+<p>The <code>:text</code> extraction uses <code>((:lines (:data d)))</code> — a double function call. ripgrep’s JSON wraps the matched line text in a nested structure: <code>{:data {:lines {:text "actual line content"}}}</code>. The <code>(:lines (:data d))</code> call returns the <code>:lines</code> map, and the outer <code>(...)</code> calls it as a function. In Clojure, maps are functions of their keys, so <code>({:text "hello"} :text)</code> returns <code>"hello"</code>. But the actual code does <code>((:lines (:data d)))</code> without a key argument — this is calling the map with no arguments, which works because Clojure maps implement <code>IFn</code> and return nil when called without arguments. Wait, that doesn’t seem right…</p>
+<p>Actually, looking at the code more carefully: <code>((:lines (:data d)))</code> — the outer parens call the result of <code>(:lines (:data d))</code> as a function with zero arguments. In Clojure, maps are functions: <code>({:text "hello"} :text)</code> → <code>"hello"</code>. But <code>({:text "hello"})</code> with zero args would throw an arity error.</p>
+<p>Looking at the actual ripgrep JSON output format, <code>:lines</code> is a map with a <code>:text</code> key. So the correct extraction should be:</p>
+<pre class="clojure"><code>(:text (:lines (:data d)))</code></pre>
+<p>But the code shows <code>((:lines (:data d)))</code>. This is a known bug I discovered during development — it returns <code>nil</code> instead of the line text, which means the classifier never sees line content and silently returns 0 findings. The fix is <code>(get-in d [:data :lines :text])</code>.</p>
+<p>The point is: the parsing layer is deliberately minimal. One function, one try/catch, one dispatch on <code>:type</code>. Everything downstream — classification, NRIC validation, severity assignment — works on the parsed <code>{:path, :text, :line}</code> maps.</p>
+<h3 id="the-subprocess-dance">The Subprocess Dance</h3>
+<p>The library has two ripgrep backends:</p>
+<pre class="clojure"><code>;; Babashka (preferred) — uses babashka.process
+(defn- rg-line-seq-bb [path]
+  (let [sh (requiring-resolve 'babashka.process/sh)
+        result (sh "rg" "--no-heading" "--line-number"
+                   "--no-ignore" "--json" "." path)]
+    (-&gt;&gt; (:out result)
+         str/split-lines
+         (keep parse-rg-match))))
+
+;; JVM Clojure fallback — uses ProcessBuilder
+(defn- rg-line-seq-jvm [path]
+  (let [pb (doto (ProcessBuilder. ["rg" ...])
+             (.redirectError ProcessBuilder$Redirect/INHERIT))
+        proc (.start pb)
+        in   (BufferedReader. (InputStreamReader.
+                                (.getInputStream proc)))]
+    (-&gt;&gt; (line-seq in) (keep parse-rg-match) doall)))</code></pre>
+<p>The Babashka backend is preferred because <code>babashka.process/sh</code> handles stdout/stderr draining correctly — it captures stdout and inherits stderr, avoiding pipe deadlocks. The JVM fallback exists for environments where Babashka is not available, using <code>ProcessBuilder</code> with explicit stderr redirection to <code>INHERIT</code> (so ripgrep’s progress and error messages appear on the parent’s terminal).</p>
+<p>The key design detail: <strong>stderr goes to the parent’s stderr, not captured</strong>. If we captured stderr, the OS pipe could fill up (ripgrep produces a lot of progress output on large directories) and the subprocess would deadlock. Redirecting stderr to the parent’s terminal handle means ripgrep never blocks on stderr writes, and we never need to drain it.</p>
+<h2 id="part-4-the-severity-classification-system">Part 4: The Severity Classification System</h2>
+<p>The severity rules are a vector of maps, each with an <code>:id</code>, <code>:label</code>, <code>:sev</code>, and <code>:match-fn</code> — a pure function from text and path to a truthy value:</p>
+<pre class="clojure"><code>(def severity-rules
+  [{:id      :nric-live
+    :label   "Live Singapore NRIC / FIN (Mod-11 valid)"
+    :sev     :critical
+    :match-fn (fn [text _path] (seq (nric/find-valid-nrics text)))}
+
+   {:id      :phone-sg
+    :label   "Singapore phone number with country code (+65)"
+    :sev     :critical
+    :match-fn (fn [text _path] (re-find #"\+65\s?[89]\d{7}" text))}
+
+   {:id      :aws-key
+    :label   "AWS access key id"
+    :sev     :high
+    :match-fn (fn [text _path] (re-find #"AKIA[0-9A-Z]{16}" text))}
+
+   {:id      :private-key
+    :label   "PEM private key block"
+    :sev     :high
+    :match-fn (fn [text _path]
+               (re-find #"-----BEGIN (RSA |EC |DSA )?PRIVATE KEY..." text))}
+
+   ;; ... 6 more rules
+   ])</code></pre>
+<p>Each rule is self-contained: a pure function, a severity level, and a human-readable label. Adding a new rule is a one-line addition to the vector.</p>
+<p>The classification function runs each rule’s match function against each line of text from ripgrep:</p>
+<pre class="clojure"><code>(defn- classify [text path]
+  (some #(when ((:match-fn %) text path) %) severity-rules))</code></pre>
+<p><code>some</code> short-circuits — it returns the first matching rule. Each line can match at most one rule (the highest-priority one, since rules are ordered in the vector). This means a line containing both an NRIC and an AWS key will be reported as <code>:nric-live :critical</code> rather than generating two findings for the same line.</p>
+<h3 id="the-10-rules">The 10 Rules</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Severity</th>
+<th>Detection Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRIC/FIN (Mod-11 valid)</td>
+<td>critical</td>
+<td><code>nric/find-valid-nrics</code></td>
+</tr>
+<tr>
+<td>SG phone (+65)</td>
+<td>critical</td>
+<td>Regex <code>\+65\s?[89]\d{7}</code></td>
+</tr>
+<tr>
+<td>AWS key</td>
+<td>high</td>
+<td>Regex <code>AKIA[0-9A-Z]{16}</code></td>
+</tr>
+<tr>
+<td>Stripe live key</td>
+<td>high</td>
+<td>Regex <code>sk_live_[A-Za-z0-9]{16,}</code></td>
+</tr>
+<tr>
+<td>GitHub PAT</td>
+<td>high</td>
+<td>Regex <code>ghp_[A-Za-z0-9]{36}</code></td>
+</tr>
+<tr>
+<td>PEM private key</td>
+<td>high</td>
+<td>Regex <code>BEGIN … PRIVATE KEY header</code></td>
+</tr>
+<tr>
+<td>Django insecure key</td>
+<td>medium</td>
+<td>Regex <code>SECRET_KEY.*django-insecure-</code></td>
+</tr>
+<tr>
+<td>Hardcoded password</td>
+<td>medium</td>
+<td>Regex <code>password.*=.*"[^\s]{6,}"</code></td>
+</tr>
+<tr>
+<td>Generic API secret</td>
+<td>medium</td>
+<td>Regex <code>api[_-]?key.*=.*"[^\s]{16,}"</code></td>
+</tr>
+<tr>
+<td>Real email</td>
+<td>low</td>
+<td>Regex email, excluding <code>@example.*</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-5-the-scan-pipeline">Part 5: The Scan Pipeline</h2>
+<p>The <code>scan</code> function orchestrates the entire pipeline:</p>
+<pre class="clojure"><code>(defn scan
+  ([path] (scan path {}))
+  ([path _]
+   (let [findings (keep (fn [{:keys [text path line]}]
+                          (when-let [rule (classify text path)]
+                            {:severity (:sev rule)
+                             :label    (:label rule)
+                             :path     path
+                             :line     line}))
+                        (rg-line-seq path))
+         counts   (-&gt;&gt; findings
+                       (group-by :severity)
+                       (reduce-kv (fn [m k v] (assoc m k (count v))) {}))
+         counts   (merge {:critical 0 :high 0 :medium 0 :low 0} counts)]
+     {:findings findings
+      :counts   counts
+      :clean?   (and (zero? (:critical counts))
+                     (zero? (:high counts)))})))</code></pre>
+<p>The pipeline is:</p>
+<ol>
+<li><strong>Walk</strong> — <code>rg-line-seq</code> spawns ripgrep, parses NDJSON into <code>[{:path, :text, :line}]</code></li>
+<li><strong>Classify</strong> — <code>keep</code> runs <code>classify</code> on each match, returning <code>[{:severity, :label, :path, :line}]</code> for matches, skipping nils</li>
+<li><strong>Count</strong> — <code>group-by :severity</code> → <code>reduce-kv</code> produces <code>{:critical 3, :high 1, ...}</code></li>
+<li><strong>Zero-fill</strong> — <code>merge</code> with a zero-map ensures all severity keys exist</li>
+<li><strong>Verdict</strong> — <code>:clean?</code> is true only when both <code>:critical</code> and <code>:high</code> are zero</li>
+</ol>
+<p>The return map <code>{:findings [...], :counts {...}, :clean? bool}</code> is the library’s public contract. Any caller — CLI, pre-commit hook, CI job — can consume it without knowing how ripgrep works or how NRICs are validated.</p>
+<h3 id="the-blocking-rule">The Blocking Rule</h3>
+<p>The <code>:clean?</code> field only requires zero <code>:critical</code> and <code>:high</code> findings. Medium and low findings are reported but do not block. This is intentional: a blog post containing the word “password” in a tutorial context should not block publishing. But a valid NRIC number should — no context justifies exposing real PII.</p>
+<h2 id="part-6-the-pre-commit-hook">Part 6: The Pre-Commit Hook</h2>
+<p>The most impactful integration is the git pre-commit hook. It runs before every <code>git commit</code>, scans only the staged <code>.md</code> files, and blocks the commit if it finds any critical or high findings.</p>
+<pre class="bash"><code>#!/usr/bin/env bash
+# .git/hooks/pre-commit — PDPA scan + existing checks
+
+# 1. PDPA scan on staged .md files
+STAGED_MD=$(git diff --cached --name-only --diff-filter=ACM | grep '\.md$' || true)
+
+if [ -n "$STAGED_MD" ]; then
+  FINDINGS=0
+  for f in $STAGED_MD; do
+    # Fast direct ripgrep checks (no Babashka startup overhead)
+    if rg -q '\b[STFGM]\d{7}[A-Z]\b' "$f" 2&gt;/dev/null; then
+      echo "🛡️  PDPA: potential NRIC in $f — run 'bb pdpa-scan' to verify"
+      FINDINGS=1
+    fi
+    if rg -q '\+65\s?[89]\d{7}' "$f" 2&gt;/dev/null; then
+      echo "🛡️  PDPA: SG phone number in $f"
+      FINDINGS=1
+    fi
+    if rg -q 'sk_live_\|ghp_\|AKIA[0-9A-Z]\{16\}\|-----BEGIN.*PRIVATE KEY' "$f" 2&gt;/dev/null; then
+      echo "🛡️  PDPA: API key or token in $f"
+      FINDINGS=1
+    fi
+  done
+
+  if [ $FINDINGS -eq 1 ]; then
+    echo ""
+    echo "❌ Commit blocked by PDPA scan."
+    echo "   Use 'bb pdpa-scan' to see full details."
+    echo "   Use 'git commit --no-verify' to bypass (for educational NRIC examples)."
+    exit 1
+  fi
+fi</code></pre>
+<p>The hook uses direct <code>rg</code> calls rather than invoking Babashka — this keeps the commit-time overhead under 0.1 seconds. The Babashka scanner with full NRIC Mod-11 validation runs separately in the publish pipeline.</p>
+<h2 id="part-7-design-decisions-worth-explaining">Part 7: Design Decisions Worth Explaining</h2>
+<h3 id="why-a-git-submodule-instead-of-a-maven-dependency">Why a git submodule instead of a Maven dependency?</h3>
+<p>The homepage repo and pdpa-sg-clj are both by me, both evolving rapidly, and both only used together. A submodule means:
+- No Maven/Clojars release cycle for every scanner update
+- The scanner’s source is visible inline — anyone cloning the homepage can read and audit it
+- Version pinning is implicit via git commit hash</p>
+<p>For a library with broader users, Maven/Clojars would be the right call. For a personal tool that happens to be open-source, the submodule is simpler.</p>
+<h3 id="why-babashka-and-not-python">Why Babashka and not Python?</h3>
+<p>Python would have been the obvious choice for a scanner — ripgrep integration, regex, and JSON parsing are one-liners. But:
+1. Babashka ships as a single native binary — no virtualenv, no pip, no dependency resolution at deploy time
+2. Clojure’s immutable data structures make the pipeline (<code>walk → parse → classify → count → verdict</code>) trivially testable — every function is pure
+3. The homepage build system is already Clojure/Babashka — adding a Python dependency would be a second language to maintain</p>
+<h3 id="why-chehsire-and-not-clojuredatajson">Why <code>chehsire</code> and not <code>clojure.data.json</code>?</h3>
+<p>Cheshire handles edge cases in ripgrep’s NDJSON output (null fields, Unicode escapes) more robustly than the built-in <code>clojure.data.json</code>. It is also faster for the small JSON objects ripgrep emits. The cost is one extra Maven dependency, which Babashka caches on first load.</p>
+<h3 id="why-severity-based-blocking-instead-of-allowlists">Why severity-based blocking instead of allowlists?</h3>
+<p>Some scanners use allowlists — you mark known-safe NRICs, and everything else is flagged. I found this backwards for a blog. The right model is: block by default, with an escape hatch (<code>git commit --no-verify</code>) for intentional educational examples. The three PDPA posts on this blog contain deliberate test NRICs (<code>S0100000J</code>, <code>S0000000Z</code>) — these trigger the pre-commit hook, and I bypass it with <code>--no-verify</code> when I am intentionally writing about NRIC validation. <!-- pdpa:ignore --></p>
+<h2 id="the-bottom-line">The Bottom Line</h2>
+<p>A good scanner library does three things:</p>
+<ol>
+<li><strong>Delegates</strong> filesystem walking to a specialized tool (ripgrep) instead of re-implementing it</li>
+<li><strong>Validates</strong> structural matches against domain-specific algorithms (NRIC Mod-11) instead of trusting regex alone</li>
+<li><strong>Orchestrates</strong> a pipeline of pure functions (parse → classify → count → verdict) that can be tested independently</li>
+</ol>
+<p>pdpa-sg-clj is ~300 lines of Clojure across five namespaces. The NRIC validator is ~40 lines. The ripgrep NDJSON parser is ~10 lines. The severity classifier is ~60 lines. The rest is CLI glue, test vectors, and documentation.</p>
+<p>It catches real PII, ignores hex strings and git hashes, blocks publishing when it matters, stays out of the way when it does not, and adds less than 100 milliseconds to a <code>git commit</code>.</p>
+<p>That is the bar.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

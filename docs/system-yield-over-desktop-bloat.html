@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>System Yield over Desktop Bloat: Why I Migrated to Omarchy Linux & Terminal-Native Orchestration — nurazhar.com</title><meta content="Operating system performance is measured as target output divided by cognitive and material energy spent. Why an opinionated Arch-based Wayland setup with keyboard-first orchestration beats GUI desktops on that metric." name="description" /><link href="https://nurazhar.com/system-yield-over-desktop-bloat" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="System Yield over Desktop Bloat: Why I Migrated to Omarchy Linux &amp; Terminal-Native Orchestration — nurazhar.com" property="og:title" /><meta content="Operating system performance is measured as target output divided by cognitive and material energy spent. Why an opinionated Arch-based Wayland setup with keyboard-first orchestration beats GUI desktops on that metric." property="og:description" /><meta content="https://nurazhar.com/system-yield-over-desktop-bloat" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="System Yield over Desktop Bloat: Why I Migrated to Omarchy Linux &amp; Terminal-Native Orchestration — nurazhar.com" name="twitter:title" /><meta content="Operating system performance is measured as target output divided by cognitive and material energy spent. Why an opinionated Arch-based Wayland setup with keyboard-first orchestration beats GUI desktops on that metric." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"System Yield over Desktop Bloat: Why I Migrated to Omarchy Linux & Terminal-Native Orchestration","description":"Operating system performance is measured as target output divided by cognitive and material energy spent. Why an opinionated Arch-based Wayland setup with keyboard-first orchestration beats GUI desktops on that metric.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/system-yield-over-desktop-bloat"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">System Yield over Desktop Bloat: Why I Migrated to Omarchy Linux & Terminal-Native Orchestration</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-linux">linux</a><a class="post-tag" href="tag-arch">arch</a><a class="post-tag" href="tag-hyprland">hyprland</a><a class="post-tag" href="tag-wayland">wayland</a><a class="post-tag" href="tag-systemd">systemd</a><a class="post-tag" href="tag-terminal">terminal</a><a class="post-tag" href="tag-orchestration">orchestration</a><a class="post-tag" href="tag-llm">llm</a></span></div></header><div class="post-content"><p>Operating system performance is measured by <strong>System Yield</strong>: realized target output divided by the cognitive and material energy spent producing it. Desktop environments optimize for first-run impressions and inflate the denominator on every subsequent task. Moving to an opinionated Arch-based setup with Hyprland tiling and a keyboard-driven terminal reduces the denominator and turns the OS from a passive interface into an execution engine.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Desktop GUI (Windows/macOS/heavy GNOME/KDE)</th>
+<th>Omarchy + Hyprland + terminal-native</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context switches per task</td>
+<td>Window, app, and modal hops, each with a pointer move</td>
+<td>Workspace and pane focus, no pointer</td>
+</tr>
+<tr>
+<td>Configuration surface</td>
+<td>Settings wizards, registry or plist state, vendor toggles</td>
+<td>Plain-text files under <code>~/.config</code>, version-controllable</td>
+</tr>
+<tr>
+<td>Idle resource floor</td>
+<td>Background agents, telemetry, indexers, update daemons</td>
+<td>Units you wrote or explicitly enabled</td>
+</tr>
+<tr>
+<td>Failure diagnosis</td>
+<td>Event Viewer, Console.app, vendor dialogs</td>
+<td><code>journalctl</code>, <code>systemctl</code>, <code>ss</code>, <code>/proc</code></td>
+</tr>
+<tr>
+<td>Automation boundary</td>
+<td>Per-app macros, vendor APIs</td>
+<td>Any process reachable from a shell pipeline</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-cognitive-tax-of-gui-centric-computing">The Cognitive Tax of GUI-Centric Computing</h2>
+<p>GUI workflows impose a tax that does not appear on any benchmark: the cost of translating intent into pointer coordinates.</p>
+<ul>
+<li><strong>Modal friction:</strong> every dialog, wizard, and nested settings pane forces a context switch away from the task.</li>
+<li><strong>Non-introspectable state:</strong> GUI settings live in opaque stores. You cannot <code>grep</code> them, diff them, or reproduce them on a second machine.</li>
+<li><strong>Vendor-owned defaults:</strong> notifications, sync prompts, and onboarding flows are product decisions you pay for in attention each time they fire.</li>
+<li><strong>Keyboard ceiling:</strong> most GUI apps expose a fraction of their functionality through shortcuts. The rest requires pointer navigation.</li>
+</ul>
+<p>A POSIX environment inverts each of these. Intent maps directly to a command, state is text, and the same config reproduces on any node. The cost per action drops to a keystroke and a read.</p>
+<h2 id="architecture-stack">Architecture &amp; Stack</h2>
+<p>The stack is deliberately small. Each layer has one owner and one responsibility.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>Arch Linux via Omarchy</td>
+<td>Rolling base, opinionated defaults, no vendor services by default</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Wayland + Hyprland</td>
+<td>Keyboard-driven tiling compositor, workspaces as first-class objects</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>Fish or Bash</td>
+<td>Scripted, scriptable interactive shell with reproducible config</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>systemd</td>
+<td>Unit discipline: every long-running process is a unit with logs and restart policy</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>SSH over a Tailscale overlay</td>
+<td>Encrypted node-to-node reach without public ingress</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hyprland-bindings-as-control-surface">Hyprland Bindings as Control Surface</h3>
+<p>Window management is config, not interaction. A representative fragment:</p>
+<pre class="ini"><code># ~/.config/hypr/bindings.conf (excerpt)
+bind = SUPER, Return, exec, $terminal
+bind = SUPER, 1, workspace, 1
+bind = SUPER SHIFT, 1, movetoworkspace, 1
+bind = SUPER, H, movefocus, l
+bind = SUPER, L, movefocus, r</code></pre>
+<p>Focus, placement, and workspace moves are single chords. No pointer path exists in the critical loop.</p>
+<h3 id="systemd-unit-discipline">systemd Unit Discipline</h3>
+<p>Background work is a unit, not a forgotten process. A user-scope service with explicit restart policy:</p>
+<pre class="ini"><code># ~/.config/systemd/user/nightly-sync.service
+[Unit]
+Description=Nightly repository sync
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env bb /home/%u/bin/sync.bb</code></pre>
+<p>Inspection uses the same primitives every time:</p>
+<pre class="bash"><code>systemctl --user list-units --type=service --state=running
+systemctl --user status nightly-sync.service
+journalctl --user -u nightly-sync.service -b --no-pager</code></pre>
+<h3 id="remote-nodes-over-overlay-networking">Remote Nodes Over Overlay Networking</h3>
+<p>Remote machines are addressed by name over an encrypted overlay, reached with the same tools as local ones:</p>
+<pre class="bash"><code>ssh build-node.example 'journalctl -p err -b --no-pager | tail -n 50'</code></pre>
+<p>Access control is an SSH key and a tailnet ACL, not a public port. Nothing listens on the internet.</p>
+<h2 id="the-terminal-as-an-llm-orchestration-harness">The Terminal as an LLM Orchestration Harness</h2>
+<p>The terminal is the common interface for every tool in the workflow. An LLM agent is one more process that reads stdin, writes stdout, and respects exit codes. This is the property that makes the terminal a control plane rather than a window.</p>
+<ul>
+<li><strong>Kilo</strong> runs inside a terminal pane and operates on the working tree directly.</li>
+<li><strong>Babashka (<code>bb</code>)</strong> scripts handle repository data without a build system or a runtime install.</li>
+<li><strong>POSIX pipelines</strong> (<code>grep</code>, <code>awk</code>, <code>sed</code>, <code>sort</code>, <code>uniq</code>) provide deterministic filtering around nondeterministic model output.</li>
+</ul>
+<p>A representative pipeline: find recent error signatures across services, count them, and hand the top offenders to a model for triage.</p>
+<pre class="bash"><code>journalctl -p err -b --no-pager -o short-iso \
+  | awk '{ $1=""; $2=""; print }' \
+  | sed -E 's/[0-9a-f]{8,}/&lt;hex&gt;/g; s/[0-9]+/N/g' \
+  | sort | uniq -c | sort -rn | head -n 20</code></pre>
+<p>Structured data uses Babashka with the bundled <code>cheshire</code> JSON library:</p>
+<pre class="bash"><code>cat deploy-report.json | bb -e \
+  '(require (quote [cheshire.core :as json]))
+   (let [m (json/parse-string (slurp *in*) true)]
+     (doseq [f (:failures m)] (println (:unit f) (:reason f))))'</code></pre>
+<p>The design rule: the model proposes, deterministic tools verify. Grep and Babashka produce the evidence; the model interprets it. Every model action is reproducible from a shell history and a log.</p>
+<h2 id="bare-metal-mastery-vs-abstraction">Bare-Metal Mastery vs. Abstraction</h2>
+<p>Abstraction layers are useful only while they work. When they fail, the operator needs primitives.</p>
+<ul>
+<li><strong>File permissions:</strong> <code>ls -l</code>, <code>stat</code>, <code>chmod</code>, and <code>getfacl</code> answer access questions that GUI permission dialogs obscure.</li>
+<li><strong>Process management:</strong> <code>ps</code>, <code>lsof</code>, <code>ss -tlnp</code>, and <code>/proc/&lt;pid&gt;/</code> expose the actual state of the machine.</li>
+<li><strong>Log analysis:</strong> <code>journalctl -u</code>, <code>-p</code>, <code>-b</code>, and <code>--since</code> produce scoped, timestamped evidence in seconds.</li>
+</ul>
+<p>Knowing these primitives changes the failure mode. A GUI admin tool shows a status icon and a “Fix” button. A primitive shows the cause, and the fix is a one-line change you can commit.</p>
+<p>The cost is real. Primitives have a steeper learning curve, and an incorrect <code>chmod -R</code> or a wrong <code>systemctl</code> target can break a session. The mitigation is discipline: read before writing, keep configs in version control, and prefer reversible operations.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The operating system is a malleable component of the operator’s workflow, not a fixed consumer product. A keyboard-first tiling compositor, systemd-managed services, and a terminal that hosts both deterministic tools and language models reduce the energy required per unit of output.</p>
+<p>System Yield is not a measured quantity in this setup, and no benchmark claims it. It is a decision rule: when a change adds a modal dialog, a hidden state store, or an unobservable background process, it lowers yield and gets rejected.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

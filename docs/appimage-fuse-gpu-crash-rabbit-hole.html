@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Debugging the AppImage/FUSE/GPU Launch Failure on AMD — nurazhar.com</title><meta content="Freebuff Desktop (an Electron AppImage) wouldn&apos;t launch on my AMD laptop. Three hours later: FUSE missing, extracted AppImage bug, Wayland GPU crash, X11 fallback. Here&apos;s the full autopsy." name="description" /><link href="https://nurazhar.com/appimage-fuse-gpu-crash-rabbit-hole" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Debugging the AppImage/FUSE/GPU Launch Failure on AMD — nurazhar.com" property="og:title" /><meta content="Freebuff Desktop (an Electron AppImage) wouldn&apos;t launch on my AMD laptop. Three hours later: FUSE missing, extracted AppImage bug, Wayland GPU crash, X11 fallback. Here&apos;s the full autopsy." property="og:description" /><meta content="https://nurazhar.com/appimage-fuse-gpu-crash-rabbit-hole" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Debugging the AppImage/FUSE/GPU Launch Failure on AMD — nurazhar.com" name="twitter:title" /><meta content="Freebuff Desktop (an Electron AppImage) wouldn&apos;t launch on my AMD laptop. Three hours later: FUSE missing, extracted AppImage bug, Wayland GPU crash, X11 fallback. Here&apos;s the full autopsy." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Debugging the AppImage/FUSE/GPU Launch Failure on AMD","description":"Freebuff Desktop (an Electron AppImage) wouldn't launch on my AMD laptop. Three hours later: FUSE missing, extracted AppImage bug, Wayland GPU crash, X11 fallback. Here's the full autopsy.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/appimage-fuse-gpu-crash-rabbit-hole"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Debugging the AppImage/FUSE/GPU Launch Failure on AMD</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-appimage">appimage</a><a class="post-tag" href="tag-fuse">fuse</a><a class="post-tag" href="tag-electron">electron</a><a class="post-tag" href="tag-amd">amd</a><a class="post-tag" href="tag-gpu">gpu</a><a class="post-tag" href="tag-debugging">debugging</a><a class="post-tag" href="tag-linux">linux</a></span></div></header><div class="post-content"><p>I wanted the Freebuff Desktop GUI. It’s an Electron app distributed as an AppImage. Should be simple: download, <code>chmod +x</code>, run.</p>
+<p>Three hours later I understood <strong>AppImage internals, FUSE, Electron’s ozone platforms, AMDGPU driver bugs, and why extracted AppImages have a latent window-creation bug</strong>.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 239 103" width="239" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(119.17,51.5)"><rect x="-111.17" y="-43.5" width="222.34" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Freebuff Desktop</tspan><tspan x="0" y="5.6">AppImage download ~153</tspan><tspan x="0" y="26.6">MB</tspan></text></g></g> </svg></figure>
+<hr />
+<h2 id="step-1-the-fuse-requirement">Step 1: The FUSE Requirement</h2>
+<p>AppImages are <strong>read-only squashfs filesystems</strong> that mount via FUSE (Filesystem in Userspace) at runtime.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 221 82" width="221" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(110.5,41)"><rect x="-102.5" y="-33" width="204.99" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">AppImage = squashfs +</tspan><tspan x="0" y="16.1">ELF …</tspan></text></g></g> </svg></figure>
+<p><strong>My system had no <code>fuse2</code> package.</strong> Arch/CachyOS doesn’t install it by default.</p>
+<pre class="bash"><code>$ ./freebuff.AppImage --no-sandbox
+dlopen(): error loading libfuse.so.2
+AppImages require FUSE to run.</code></pre>
+<p>Fix: <code>sudo pacman -S fuse2</code></p>
+<hr />
+<h2 id="step-2-the-mounted-appimage-runs-but-no-window">Step 2: The Mounted AppImage Runs But No Window</h2>
+<p>With FUSE installed, the AppImage mounts and runs:</p>
+<pre class="bash"><code>$ ./freebuff.AppImage --no-sandbox
+[orchestrator] Freebuff Desktop orchestrator on http://localhost:36967
+[orchestrator] Open projects: 0 thread(s) across 1 project(s)</code></pre>
+<p><strong>The backend (orchestrator) starts. The Electron frontend (window) never appears.</strong></p>
+<p>No error. No crash. Just… no window.</p>
+<hr />
+<h2 id="step-3-extraction-the-standard-debug-path">Step 3: Extraction — The Standard Debug Path</h2>
+<p>AppImages support <code>--appimage-extract</code> to unpack the squashfs:</p>
+<pre class="bash"><code>$ ./freebuff.AppImage --appimage-extract
+$ cd squashfs-root
+$ ./@codebufffreebuff-desktop --no-sandbox</code></pre>
+<p>Now I see the <strong>real crash</strong>:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 246 82" width="246" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(122.93,41)"><rect x="-114.93" y="-33" width="229.86" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GPU process launch failed:</tspan><tspan x="0" y="16.1">error_code=1002</tspan></text></g></g> </svg></figure>
+<p><strong>This is a known AMDGPU + Wayland + Electron issue.</strong> The GPU process sandbox initialization fails on Vega 7 (Barcelo) with the current Mesa/amdgpu stack on Wayland.</p>
+<hr />
+<h2 id="step-4-switch-to-x11-same-crash">Step 4: Switch to X11 — Same Crash</h2>
+<p>I logged out, selected “Plasma (X11)” at SDDM, logged in. Same crash:</p>
+<pre class="bash"><code>$ ./@codebufffreebuff-desktop --no-sandbox --ozone-platform=x11
+[ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=1002</code></pre>
+<p><strong>X11 doesn’t fix the GPU process crash</strong> because Electron’s GPU process is separate from the display server. The crash happens in <code>gpu-process</code> sandbox initialization, before any Wayland/X11 connection.</p>
+<hr />
+<h2 id="step-5-force-software-rendering">Step 5: Force Software Rendering</h2>
+<pre class="bash"><code>$ ./@codebufffreebuff-desktop \
+  --no-sandbox \
+  --disable-gpu \
+  --disable-software-rasterizer \
+  --no-zygote \
+  --ozone-platform=x11</code></pre>
+<p>Output:</p>
+<pre class="bash"><code>[orchestrator] Freebuff Desktop orchestrator on http://localhost:41849
+[orchestrator] Open projects: 0 thread(s) across 1 project(s)
+[updater] APPIMAGE env is not defined, current application is not an AppImage
+[94269:0716/084735.787300:ERROR:network_service_instance_impl.cc(613)] Network service crashed, restarting service.
+[94269:0716/084735.796301:ERROR:zygote_communication_linux.cc(297)] Failed to send GetTerminationStatus message to zygote
+[94269:0716/084735.797492:ERROR:zygote_communication_linux.cc(297)] Failed to send GetTerminationStatus message to zygote
+[94269:0716/084735.800769:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=1002
+[94269:0716/084735.801265:ERROR:gpu_process_host.cc(976)] GPU process launch failed: error_code=1002
+[FATAL:gpu_data_manager_impl_private.cc(423)] GPU process isn't usable. Goodbye.</code></pre>
+<p><strong>Still crashes</strong> — <code>--disable-gpu</code> disables <em>renderer</em> GPU, but the <strong>GPU process</strong> (separate process for WebGL, video decode, etc.) still tries to launch.</p>
+<hr />
+<h2 id="step-6-the-extracted-appimage-bug-missing-appimage-env">Step 6: The Extracted AppImage Bug — Missing <code>APPIMAGE</code> Env</h2>
+<p>The orchestrator starts, but <strong>no Electron window</strong>. I notice this line:</p>
+<pre class="bash"><code>[updater] APPIMAGE env is not defined, current application is not an AppImage</code></pre>
+<p>The <strong>AppImage runtime sets <code>APPIMAGE=/path/to/appimage</code></strong> when mounting. The extracted binary checks this env var to know “I’m running from an AppImage.”</p>
+<p>Without it, Electron’s internal logic for “where are my resources?” breaks silently.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 638 124" width="638" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(183.82,62)"><rect x="-175.82" y="-54" width="351.65" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">AppImage mounts via</tspan><tspan x="0" y="-4.9">FUSE</tspan><tspan x="0" y="16.1">→ sets</tspan><tspan x="0" y="37.1">APPIMAGE=/tmp/.mount_xxx/freebuff.AppI…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(514.35,62)"><rect x="-114.7" y="-33" width="229.41" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Runs from ~/squashfs-root/</tspan><tspan x="0" y="16.1">→ NO APPIMAGE env var</tspan></text></g></g> </svg></figure>
+<pre class="bash"><code>$ export APPIMAGE=~/Applications/freebuff.AppImage
+$ ./@codebufffreebuff-desktop --no-sandbox --disable-gpu --no-zygote
+[orchestrator] Freebuff Desktop orchestrator on http://localhost:33777
+[orchestrator] Open projects: 0 thread(s) across 1 project(s)
+[updater] Checking for update
+[updater] Generated new staging user ID: f3755d65-4b5b-5ca7-ac04-35d5e4a9e27a
+# WINDOW APPEARS ✅</code></pre>
+<hr />
+<h2 id="the-complete-failure-chain">The Complete Failure Chain</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 252 103" width="252" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(125.58,51.5)"><rect x="-117.58" y="-43.5" width="235.17" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Freebuff Desktop</tspan><tspan x="0" y="5.6">on AMD Barcelo (CachyOS,</tspan><tspan x="0" y="26.6">KDE)</tspan></text></g></g> </svg></figure>
+<hr />
+<h2 id="the-root-causes-all-three">The Root Causes (All Three)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Root Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distribution</strong></td>
+<td><code>fuse2</code> not installed by default on Arch/CachyOS</td>
+<td><code>sudo pacman -S fuse2</code></td>
+</tr>
+<tr>
+<td><strong>Hardware + Driver</strong></td>
+<td>AMDGPU + Vega 7 + Electron GPU process sandbox fails on Wayland (error 1002)</td>
+<td><code>--disable-gpu --no-zygote</code> + X11 session</td>
+</tr>
+<tr>
+<td><strong>AppImage Design</strong></td>
+<td>Extracted binary requires <code>APPIMAGE</code> env var for resource resolution</td>
+<td><code>export APPIMAGE=/path/to.AppImage</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="the-coordination-layer-why-this-is-so-fragile">The Coordination Layer: Why This Is So Fragile</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1035 124" width="1035" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(124.94,62)"><rect x="-116.94" y="-43.5" width="233.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Chromium + Node.js</tspan><tspan x="0" y="5.6">Single binary = 150-200 MB</tspan><tspan x="0" y="26.6">Relies on GPU proc…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(387.24,62)"><rect x="-105.37" y="-54" width="210.74" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Arch/CachyOS: minimal</tspan><tspan x="0" y="-4.9">base</tspan><tspan x="0" y="16.1">fuse2 = opt-in User must</tspan><tspan x="0" y="37.1">know</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(645.32,62)"><rect x="-112.71" y="-54" width="225.42" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Electron bug #XXXXX</tspan><tspan x="0" y="-4.9">AMDGPU GPU process</tspan><tspan x="0" y="16.1">crash Open since 2023 No</tspan><tspan x="0" y="37.1">f…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(912.08,62)"><rect x="-114.05" y="-43.5" width="228.1" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">KWin Wayland default</tspan><tspan x="0" y="5.6">But Electron apps crash on</tspan><tspan x="0" y="26.6">Wayland → Users bl…</tspan></text></g></g> </svg></figure>
+<p><strong>Electron’s GPU process sandbox</strong> is a security feature that crashes on AMD Vega 7. Known upstream bug, unfixed for years.</p>
+<p><strong>AppImage’s FUSE dependency</strong> isn’t in base Arch. Users hit <code>dlopen(): libfuse.so.2</code> and think the app is broken.</p>
+<p><strong>Extracted AppImage</strong> silently fails window creation if <code>APPIMAGE</code> env var missing. No error, no warning — just no window.</p>
+<hr />
+<h2 id="the-working-launch-script">The Working Launch Script</h2>
+<pre class="bash"><code>#!/bin/bash
+# ~/Applications/freebuff/launch.sh
+
+APPIMAGE_PATH="~/Applications/freebuff.AppImage"
+export APPIMAGE="$APPIMAGE_PATH"
+export LD_LIBRARY_PATH="~/Applications/freebuff/squashfs-root/usr/lib:${LD_LIBRARY_PATH}"
+
+# Force software rendering + X11 backend for AMD Vega 7
+exec "~/Applications/freebuff/squashfs-root/@codebufffreebuff-desktop" \
+  --no-sandbox \
+  --disable-gpu \
+  --disable-software-rasterizer \
+  --no-zygote \
+  --ozone-platform=x11 \
+  "$@"</code></pre>
+<p><strong>Or just run the AppImage directly with FUSE installed:</strong></p>
+<pre class="bash"><code>sudo pacman -S fuse2
+~/Applications/freebuff.AppImage --no-sandbox</code></pre>
+<hr />
+<h2 id="the-meta-lesson">The Meta-Lesson</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 190 82" width="190" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(94.93,41)"><rect x="-86.93" y="-33" width="173.86" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Linux desktop apps</tspan><tspan x="0" y="16.1">in 2026</tspan></text></g></g> </svg></figure>
+<p><strong>No single project owns the intersection.</strong> Electron team doesn’t fix Mesa bugs. AMD driver team doesn’t fix Electron’s GPU process sandbox. KDE doesn’t fix AppImage’s FUSE dependency. Distros don’t install FUSE by default.</p>
+<p>The user (me) debugs the intersection.</p>
+<hr />
+<h2 id="if-you-hit-this">If You Hit This</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dlopen(): error loading libfuse.so.2</code></td>
+<td><code>fuse2</code> not installed</td>
+<td><code>sudo pacman -S fuse2</code></td>
+</tr>
+<tr>
+<td>AppImage runs, no window, GPU crash (error 1002)</td>
+<td>AMDGPU + Electron GPU process</td>
+<td><code>--disable-gpu --no-zygote --ozone-platform=x11</code></td>
+</tr>
+<tr>
+<td>Extracted AppImage runs, orchestrator starts, no window</td>
+<td>Missing <code>APPIMAGE</code> env var</td>
+<td><code>export APPIMAGE=/path/to.AppImage</code></td>
+</tr>
+<tr>
+<td>Window appears but blurry on Wayland</td>
+<td>Fractional scaling + XWayland</td>
+<td>Use native Wayland or integer scaling</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Hardware: AMD Ryzen 7 7730U (Barcelo, 1002:15e7), Vega 7 iGPU. CachyOS July 2026. linux-cachyos 7.1.3-2. Mesa 24.1.4. Electron 28.x (Freebuff Desktop 0.0.21). Tested on KDE Plasma 6.7.2 (Wayland + X11 sessions).</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

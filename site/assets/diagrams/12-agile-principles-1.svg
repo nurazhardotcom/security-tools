@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 3001 103" width="3001" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(80.69,51.5)"><rect x="-72.69" y="-33" width="145.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Agile
+Manifesto</tspan><tspan x="0" y="16.1">4
+Values</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(306.54,51.5)"><rect x="-113.16" y="-43.5" width="226.32" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">1.
+Customer satisfaction</tspan><tspan x="0" y="5.6">through early &amp;
+continuous</tspan><tspan x="0" y="26.6">delivery</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(574.38,51.5)"><rect x="-114.68" y="-43.5" width="229.36" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">2.
+Welcome changing</tspan><tspan x="0" y="5.6">requirements — even late
+in</tspan><tspan x="0" y="26.6">development</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(839.09,51.5)"><rect x="-110.03" y="-43.5" width="220.06" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">3.
+Deliver working</tspan><tspan x="0" y="5.6">software frequently
+(every</tspan><tspan x="0" y="26.6">few
+weeks)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1096.94,51.5)"><rect x="-107.82" y="-43.5" width="215.63" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">4.
+Business people &amp;</tspan><tspan x="0" y="5.6">developers work
+together</tspan><tspan x="0" y="26.6">daily</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1359.67,51.5)"><rect x="-114.92" y="-43.5" width="229.84" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">5.
+Build projects around</tspan><tspan x="0" y="5.6">motivated individuals.
+Trust</tspan><tspan x="0" y="26.6">them.</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1616.18,51.5)"><rect x="-101.58" y="-43.5" width="203.17" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">6.
+Face-to-face</tspan><tspan x="0" y="5.6">conversation is
+most</tspan><tspan x="0" y="26.6">efficient
+communication</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1866.01,51.5)"><rect x="-108.25" y="-43.5" width="216.5" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">7.
+Working software</tspan><tspan x="0" y="5.6">is the primary measure
+of</tspan><tspan x="0" y="26.6">progress</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(2125.38,51.5)"><rect x="-111.12" y="-43.5" width="222.24" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">8.
+Sustainable pace</tspan><tspan x="0" y="5.6">— teams should maintain
+it</tspan><tspan x="0" y="26.6">indefinitely</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2381.84,51.5)"><rect x="-105.34" y="-43.5" width="210.69" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">9.
+Continuous attention</tspan><tspan x="0" y="5.6">to technical excellence
+—</tspan><tspan x="0" y="26.6">enhances
+agility</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2638.3,51.5)"><rect x="-111.11" y="-33" width="222.22" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">10.
+Simplicity</tspan><tspan x="0" y="16.1">— maximize work not
+done</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2891.01,51.5)"><rect x="-101.6" y="-43.5" width="203.2" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">11.
+Self-organizing</tspan><tspan x="0" y="5.6">teams produce the
+best</tspan><tspan x="0" y="26.6">architectures</tspan></text></g></g>
+</svg>

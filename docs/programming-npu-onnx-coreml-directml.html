@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Programming the NPU — ONNX Runtime, CoreML, DirectML, and Deploying to Apple ANE and XDNA 2 — nurazhar.com</title><meta content="How to actually program NPUs — the software stacks, runtime compilers, quantization pipelines, and practical gotchas for Apple ANE, AMD XDNA 2, Qualcomm Hexagon, and Intel AI Boost." name="description" /><link href="https://nurazhar.com/programming-npu-onnx-coreml-directml" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Programming the NPU — ONNX Runtime, CoreML, DirectML, and Deploying to Apple ANE and XDNA 2 — nurazhar.com" property="og:title" /><meta content="How to actually program NPUs — the software stacks, runtime compilers, quantization pipelines, and practical gotchas for Apple ANE, AMD XDNA 2, Qualcomm Hexagon, and Intel AI Boost." property="og:description" /><meta content="https://nurazhar.com/programming-npu-onnx-coreml-directml" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Programming the NPU — ONNX Runtime, CoreML, DirectML, and Deploying to Apple ANE and XDNA 2 — nurazhar.com" name="twitter:title" /><meta content="How to actually program NPUs — the software stacks, runtime compilers, quantization pipelines, and practical gotchas for Apple ANE, AMD XDNA 2, Qualcomm Hexagon, and Intel AI Boost." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Programming the NPU — ONNX Runtime, CoreML, DirectML, and Deploying to Apple ANE and XDNA 2","description":"How to actually program NPUs — the software stacks, runtime compilers, quantization pipelines, and practical gotchas for Apple ANE, AMD XDNA 2, Qualcomm Hexagon, and Intel AI Boost.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/programming-npu-onnx-coreml-directml"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Programming the NPU — ONNX Runtime, CoreML, DirectML, and Deploying to Apple ANE and XDNA 2</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-npu">npu</a><a class="post-tag" href="tag-onnx">onnx</a><a class="post-tag" href="tag-coreml">coreml</a><a class="post-tag" href="tag-directml">directml</a><a class="post-tag" href="tag-apple">apple</a><a class="post-tag" href="tag-amd">amd</a><a class="post-tag" href="tag-ai">ai</a><a class="post-tag" href="tag-ml">ml</a><a class="post-tag" href="tag-inference">inference</a><a class="post-tag" href="tag-hardware">hardware</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1347 82" width="1347" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(95.78,41)"><rect x="-87.78" y="-33" width="175.57" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ONNX Runtime</tspan><tspan x="0" y="16.1">(Common Runtime)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(287.56,41)"><rect x="-63.99" y="-33" width="127.98" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CoreML EP</tspan><tspan x="0" y="16.1">→ Apple ANE</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(465.31,41)"><rect x="-73.76" y="-33" width="147.52" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Vitis AI EP</tspan><tspan x="0" y="16.1">→ AMD XDNA 2</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(676.85,41)"><rect x="-97.78" y="-33" width="195.55" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">QNN EP</tspan><tspan x="0" y="16.1">→ Qualcomm Hexagon</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(887.07,41)"><rect x="-72.45" y="-33" width="144.9" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">OpenVINO EP</tspan><tspan x="0" y="16.1">→ Intel AI Boost</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1075.94,41)"><rect x="-76.42" y="-33" width="152.85" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">DirectML EP</tspan><tspan x="0" y="16.1">→ Windows NPU</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1265.68,41)"><rect x="-73.31" y="-33" width="146.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">WebNN EP</tspan><tspan x="0" y="16.1">→ Browser NPU</tspan></text></g></g> </svg></figure>
+<p>After writing the APU vs GPU vs NPU architecture deep dive, I kept getting the same question from readers: <strong>“Cool silicon, but how do I actually program the damn thing?”</strong></p>
+<p>Fair. Understanding that an NPU is a systolic array is one thing. Shipping a model that runs on it is another entirely.</p>
+<p>The answer depends on which NPU you’re targeting. Each vendor ships their own compiler, their own quantization pipeline, and their own set of silently-unsupported ops. This post maps the landscape.</p>
+<h2 id="the-common-denominator-onnx-runtime">The Common Denominator: ONNX Runtime</h2>
+<p>Every major NPU stack converges on <strong>ONNX Runtime (ORT)</strong> as the inference engine. You export your model to ONNX format, load it in ORT, and register the appropriate <strong>Execution Provider (EP)</strong> for your hardware.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 187 520" width="187" height="520" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M93.14,74L93.14,115"/><path class="pele-marker" d="M93.14,122L89.78,114L96.5,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M93.14,188L93.14,229"/><path class="pele-marker" d="M93.14,236L89.78,228L96.5,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M93.14,302L93.14,343"/><path class="pele-marker" d="M93.14,350L89.78,342L96.5,342Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M93.14,416L93.14,457"/><path class="pele-marker" d="M93.14,464L89.78,456L96.5,456Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(93.14,41)"><rect x="-49.56" y="-33" width="99.12" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">PyTorch</tspan><tspan x="0" y="16.1">(training)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(93.14,155)"><rect x="-65.12" y="-33" width="130.24" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ONNX Model</tspan><tspan x="0" y="16.1">(.onnx)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(93.14,269)"><rect x="-73.12" y="-33" width="146.24" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ONNX Runtime</tspan><tspan x="0" y="16.1">Session</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(93.14,383)"><rect x="-85.14" y="-33" width="170.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Execution Provider</tspan><tspan x="0" y="16.1">(NPU-specific)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(93.14,488)"><rect x="-71.78" y="-24" width="143.57" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">NPU Hardware</text></g></g> </svg></figure>
+<p>The magic happens in that EP → NPU arrow. Each EP compiles the ONNX operator graph into hardware-specific microcode. This is where the complexity lives.</p>
+<p>Here is a minimal ONNX Runtime session with an NPU execution provider:</p>
+<pre class="python"><code>import onnxruntime as ort
+
+# List available EPs
+print(ort.get_available_providers())
+# ['CPUExecutionProvider', 'CoreMLExecutionProvider', ...]
+
+# Create session with NPU EP
+sess = ort.InferenceSession(
+    "model.onnx",
+    providers=['CoreMLExecutionProvider', 'CPUExecutionProvider']
+)
+
+# Run inference
+outputs = sess.run(None, {"input": input_tensor})</code></pre>
+<p>The second provider (<code>CPUExecutionProvider</code>) is the fallback. If the NPU EP can’t handle an operator, ORT silently falls back to the CPU. <strong>This is the most common source of performance surprises</strong> — your model says it’s running on the NPU, but half the ops are actually on CPU.</p>
+<h2 id="apple-ane-the-black-box">Apple ANE: The Black Box</h2>
+<p>Apple’s Neural Engine is the most mature consumer NPU — it’s been shipping since the A11 in 2017 — but it’s also the most opaque. You don’t program the ANE directly. You feed it through CoreML and hope.</p>
+<h3 id="the-coreml-compiler-pipeline">The CoreML Compiler Pipeline</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 199 634" width="199" height="634" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M99.37,56L99.37,97"/><path class="pele-marker" d="M99.37,104L96.01,96L102.73,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M99.37,170L99.37,211"/><path class="pele-marker" d="M99.37,218L96.01,210L102.73,210Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M99.37,284L99.37,325"/><path class="pele-marker" d="M99.37,332L96.01,324L102.73,324Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M99.37,398L99.37,439"/><path class="pele-marker" d="M99.37,446L96.01,438L102.73,438Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n5_0"><path d="M99.37,512L99.37,553"/><path class="pele-marker" d="M99.37,560L96.01,552L102.73,552Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(99.37,32)"><rect x="-71.79" y="-24" width="143.58" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PyTorch Model</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(99.37,137)"><rect x="-58.9" y="-33" width="117.79" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">coremltools</tspan><tspan x="0" y="16.1">convert()</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(99.37,251)"><rect x="-86.47" y="-33" width="172.94" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Model Intermediate</tspan><tspan x="0" y="16.1">Language (MIL)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(99.37,365)"><rect x="-76.22" y="-33" width="152.45" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ANE Compiler</tspan><tspan x="0" y="16.1">(_ANECompiler)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(99.37,479)"><rect x="-66.9" y="-33" width="133.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">E5 Microcode</tspan><tspan x="0" y="16.1">Blob</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(99.37,593)"><rect x="-91.37" y="-33" width="182.74" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Apple Neural Engine</tspan><tspan x="0" y="16.1">(16-core, 38 TOPS)</tspan></text></g></g> </svg></figure>
+<p>The compiler is strict. Here is what silently gets your model rejected from the ANE:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Limit</th>
+<th>Symptom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Precision</strong></td>
+<td>FP16 only (some INT8)</td>
+<td>FP32 ops silently fall back to GPU</td>
+</tr>
+<tr>
+<td><strong>Tensor layout</strong></td>
+<td><code>[1, C, 1, S]</code> (channels-first, padded)</td>
+<td>Compile error or data corruption</td>
+</tr>
+<tr>
+<td><strong>Channel count</strong></td>
+<td>Max ~8K channels per layer</td>
+<td>32K-dim vocabulary projection rejected</td>
+</tr>
+<tr>
+<td><strong>Activation functions</strong></td>
+<td>GELU must be approximated (tanh poly)</td>
+<td>Compile rejection</td>
+</tr>
+<tr>
+<td><strong>Dynamic shapes</strong></td>
+<td>Not supported</td>
+<td>Static shapes only at compile time</td>
+</tr>
+<tr>
+<td><strong><code>concat</code> nodes</strong></td>
+<td>Limited support</td>
+<td>Runtime fallback to CPU</td>
+</tr>
+<tr>
+<td><strong>Minimum buffer</strong></td>
+<td>~49 KB per IOSurface</td>
+<td>Single-token inference needs padding</td>
+</tr>
+<tr>
+<td><strong>Weights</strong></td>
+<td>Baked at compile time</td>
+<td>Dynamic weights require recompilation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-to-verify-ane-execution">How to Verify ANE Execution</h3>
+<p>The question every developer asks: <strong>“Is my model actually running on the ANE?”</strong></p>
+<p>The answer is not trivial. Here is the verification toolchain:</p>
+<pre class="python"><code># 1. Xcode Performance tab (GUI)
+# Import .mlpackage into Xcode → Performance → Generate Report
+# Shows per-layer: ANE / GPU / CPU breakdown
+
+# 2. CoreML environment logging
+import os
+os.environ["COREML_STATISTICS"] = "1"
+# Dumps device placement per op during inference
+
+# 3. ONNX Runtime CoreML EP
+import onnxruntime as ort
+sess = ort.InferenceSession(
+    "model.onnx",
+    providers=['CoreMLExecutionProvider'],
+    provider_options=[{
+        'MLComputeUnits': 'CPUAndNeuralEngine',
+        'ModelFormat': 'MLProgram',
+        'RequireStaticInputShapes': True,
+    }]
+)
+
+# 4. Performance signature check
+# ANE: ~38 TOPS, extremely low idle power, massive perf drop if SRAM overflows
+# GPU: Higher latency, higher power, handles unsupported ops
+# CPU: Highest latency, no constraint issues</code></pre>
+<p>Key insight: <strong>MLX does not target the ANE.</strong> MLX is Apple’s open-source ML framework — NumPy-like Python API, unified memory, excellent for training and fine-tuning — but it runs exclusively on Metal (GPU). If you want ANE inference, you convert to CoreML via <code>coremltools</code>. The workflow is: <strong>train/fine-tune with MLX → export to CoreML → deploy to ANE</strong>.</p>
+<h3 id="real-world-example-deploying-a-transformer-to-ane">Real-World Example: Deploying a Transformer to ANE</h3>
+<pre class="python"><code>import coremltools as ct
+import torch
+
+# 1. Trace your PyTorch model
+model = MyTransformerModel().eval()
+traced = torch.jit.trace(model, example_input)
+
+# 2. Convert to CoreML (MIL)
+mlmodel = ct.convert(
+    traced,
+    inputs=[ct.TensorType(shape=(1, 512), name="input_ids")],
+    minimum_deployment_target=ct.target.iOS18,
+    compute_units=ct.ComputeUnit.CPU_AND_NEURAL_ENGINE
+)
+
+# 3. Inspect what ran where
+mlmodel.save("transformer.mlpackage")
+
+# Open in Xcode → Performance tab → check ANE %
+# If &lt; 80% ANE: find the fallback ops and refactor</code></pre>
+<h2 id="amd-xdna-2-the-spatial-array">AMD XDNA 2: The Spatial Array</h2>
+<p>AMD’s approach is fundamentally different from Apple’s. Where Apple hides the ANE behind CoreML’s opaque compiler, AMD exposes the XDNA 2 NPU through ONNX Runtime with the Vitis AI execution provider — and the compilation step is <strong>brutally honest</strong> about what it can and cannot run.</p>
+<h3 id="the-xdna-2-architecture">The XDNA 2 Architecture</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 662 654" width="662" height="654" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M311.81,74L311.81,115"/><path class="pele-marker" d="M311.81,122L308.45,114L315.17,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M311.81,188L311.81,229"/><path class="pele-marker" d="M311.81,236L308.45,228L315.17,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M311.81,302L311.81,343"/><path class="pele-marker" d="M311.81,350L308.45,342L315.17,342Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M311.81,416L311.81,457"/><path class="pele-marker" d="M311.81,464L308.45,456L315.17,456Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n8_0"><path d="M287.81,512C287.81,529.36 246,540 177.8,540C109.59,540 67.78,550.26 67.78,567L67.78,573"/><path class="pele-marker" d="M67.78,580L64.42,572L71.14,572Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n7_0"><path d="M303.81,512L303.81,540C303.81,553.5 229.58,553.5 229.58,567L229.58,573"/><path class="pele-marker" d="M229.58,580L226.22,572L232.94,572Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n6_0"><path d="M319.81,512L319.81,540C319.81,553.5 394.04,553.5 394.04,567L394.04,573"/><path class="pele-marker" d="M394.04,580L390.68,572L397.4,572Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n5_0"><path d="M335.81,512C335.81,529.36 381.25,540 455.38,540C529.52,540 574.96,550.26 574.96,567L574.96,573"/><path class="pele-marker" d="M574.96,580L571.6,572L578.32,572Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(311.81,41)"><rect x="-67.34" y="-33" width="134.69" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Python App</tspan><tspan x="0" y="16.1">(onnxruntime)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(311.81,155)"><rect x="-83.35" y="-33" width="166.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Vitis AI EP</tspan><tspan x="0" y="16.1">(Graph partitioner)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(311.81,269)"><rect x="-77.32" y="-33" width="154.64" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">XDNA Compiler</tspan><tspan x="0" y="16.1">(Graph → .xclbin)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(311.81,383)"><rect x="-95.8" y="-33" width="191.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">XDNA 2 Tile</tspan><tspan x="0" y="16.1">Grid (spatial dataflow)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(311.81,488)"><rect x="-67.8" y="-24" width="135.6" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">AI Engine Tile</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(574.96,613)"><rect x="-78.46" y="-33" width="156.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">DMA Engine</tspan><tspan x="0" y="16.1">(data movement)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(394.04,613)"><rect x="-62.46" y="-33" width="124.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Local SRAM</tspan><tspan x="0" y="16.1">(scratchpad)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(229.58,613)"><rect x="-62.01" y="-33" width="124.02" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Scalar RISC</tspan><tspan x="0" y="16.1">(control)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(67.78,613)"><rect x="-59.78" y="-33" width="119.57" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">VLIW SIMD</tspan><tspan x="0" y="16.1">(vector)</tspan></text></g></g> </svg></figure>
+<p>Each AI Engine tile contains a VLIW SIMD vector processor, a scalar RISC processor for control flow, local SRAM scratchpad, and DMA engines for inter-tile communication. Data flows <strong>spatially</strong> between adjacent tiles without hitting external DRAM. This is the key architectural difference from Apple’s ANE — XDNA 2’s dataflow is programmable, not fixed-function.</p>
+<h3 id="the-quantization-requirement">The Quantization Requirement</h3>
+<p>The XDNA 2 NPU runs INT8 operations natively. You must quantize your model before deployment:</p>
+<pre class="python"><code># AMD Quark quantization pipeline
+from quark.onnx import ModelQuantizer, QuantizationConfig
+
+config = QuantizationConfig(
+    quant_format=QuantFormat.QDQ,  # Quantize-Dequantize
+    activation_type=QuantType.QInt8,
+    weight_type=QuantType.QInt8,
+    calibrate_method=CalibrationMethod.MinMax,
+)
+
+quantizer = ModelQuantizer(config)
+quantizer.calibrate(model, calibration_data_loader)
+quantized_model = quantizer.quantize(model)
+
+# Export quantized ONNX
+quantizer.save(quantized_model, "model_quantized.onnx")</code></pre>
+<p>AMD recently shipped <strong>AMD Quark</strong> as the unified quantization toolkit (replacing the older Vitis AI Quantizer). It supports PyTorch and ONNX models, calibrates activations against a representative dataset, and emits QDQ-format ONNX graphs.</p>
+<h3 id="the-compilation-tax">The Compilation Tax</h3>
+<p>This is where XDNA 2 differs most from Apple ANE. First-time session initialization compiles the ONNX graph into an <code>.xclbin</code> binary — and <strong>this can take minutes</strong>.</p>
+<pre class="python"><code>import onnxruntime as ort
+
+# First run: compilation happens here
+# Can take 30-120 seconds depending on model size
+sess = ort.InferenceSession(
+    "model_quantized.onnx",
+    providers=['VitisAIExecutionProvider'],
+    provider_options=[{
+        'cache_dir': './xclbin_cache',   # Cache compiled binaries
+        'cache_key': 'model_v1',          # Cache key for invalidation
+    }]
+)
+
+# Subsequent runs: loads cached .xclbin (~instant)
+outputs = sess.run(None, {"input": input_tensor})</code></pre>
+<p>The <code>cache_dir</code> parameter is essential. Without it, every process restart triggers a full recompilation. With caching, subsequent runs load the compiled binary in under a second.</p>
+<h3 id="xdna-2-vs-apple-ane-practical-comparison">XDNA 2 vs Apple ANE: Practical Comparison</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Apple ANE (M4)</th>
+<th>AMD XDNA 2 (Strix Point)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Peak throughput</strong></td>
+<td>~38 TOPS (FP16)</td>
+<td>~50-60 TOPS (INT8)</td>
+</tr>
+<tr>
+<td><strong>Programming model</strong></td>
+<td>CoreML (black box)</td>
+<td>ONNX Runtime + Vitis AI EP</td>
+</tr>
+<tr>
+<td><strong>Quantization</strong></td>
+<td>Automatic (FP16 internal)</td>
+<td>Manual (AMD Quark → INT8)</td>
+</tr>
+<tr>
+<td><strong>Compilation time</strong></td>
+<td>Seconds</td>
+<td>30-120 seconds (first run)</td>
+</tr>
+<tr>
+<td><strong>Operator support</strong></td>
+<td>Curated (common ops only)</td>
+<td>Standard ONNX opset</td>
+</tr>
+<tr>
+<td><strong>Linux support</strong></td>
+<td>N/A (macOS only)</td>
+<td>Growing (primary: Windows)</td>
+</tr>
+<tr>
+<td><strong>LLM inference</strong></td>
+<td>Limited by channel count</td>
+<td>Better for large matmuls</td>
+</tr>
+<tr>
+<td><strong>Debugging tools</strong></td>
+<td>Xcode Performance tab (GUI)</td>
+<td>ONNX Runtime logging, Vitis Analyzer</td>
+</tr>
+<tr>
+<td><strong>Weights update</strong></td>
+<td>Recompile required</td>
+<td>Recompile required (cached)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="microsoft-directml-the-windows-npu-abstraction">Microsoft DirectML: The Windows NPU Abstraction</h2>
+<p>Microsoft’s approach is different again. Instead of a vendor-specific EP, DirectML sits as a <strong>hardware-agnostic DirectX 12 compute layer</strong> that targets NPUs alongside GPUs.</p>
+<h3 id="the-windows-ai-stack">The Windows AI Stack</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1293 103" width="1293" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(100.24,51.5)"><rect x="-92.24" y="-33" width="184.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Your Application</tspan><tspan x="0" y="16.1">(Python/C++/WinRT)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(296.26,51.5)"><rect x="-63.78" y="-33" width="127.57" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Windows ML</tspan><tspan x="0" y="16.1">(WinML API)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(473.17,51.5)"><rect x="-73.12" y="-33" width="146.24" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ONNX Runtime</tspan><tspan x="0" y="16.1">(DirectML EP)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(679.86,51.5)"><rect x="-93.58" y="-33" width="187.15" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">DirectML</tspan><tspan x="0" y="16.1">(DirectX 12 compute)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(913.68,51.5)"><rect x="-100.24" y="-33" width="200.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">MCDM Driver</tspan><tspan x="0" y="16.1">(NPU/GPU scheduling)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1169.28,51.5)"><rect x="-115.36" y="-43.5" width="230.72" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Intel AI Boost /</tspan><tspan x="0" y="5.6">Qualcomm Hexagon / AMD</tspan><tspan x="0" y="26.6">XDNA 2</tspan></text></g></g> </svg></figure>
+<p>The key innovation in Windows 11 24H2+ is the <strong>Windows Copilot Runtime</strong>. Instead of you manually bundling NPU-specific EPs into your app package, Windows ML dynamically discovers the hardware, fetches the appropriate EP via Windows Update, and routes execution transparently.</p>
+<pre class="python"><code># Windows: DirectML EP with ONNX Runtime
+import onnxruntime as ort
+
+sess = ort.InferenceSession(
+    "model.onnx",
+    providers=['DmlExecutionProvider', 'CPUExecutionProvider'],
+    sess_options=ort.SessionOptions()
+)
+
+# Key constraint: DirectML EP requires these settings
+sess.options.enable_mem_pattern = False
+sess.options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL</code></pre>
+<h3 id="directml-constraints">DirectML Constraints</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory patterns</strong></td>
+<td><code>enable_mem_pattern = False</code> (DML manages its own D3D12 resources)</td>
+</tr>
+<tr>
+<td><strong>Execution mode</strong></td>
+<td>Sequential only (<code>ORT_SEQUENTIAL</code>) — no parallel graph execution</td>
+</tr>
+<tr>
+<td><strong>Multi-threading</strong></td>
+<td>Cannot call <code>Run()</code> on same session from multiple threads</td>
+</tr>
+<tr>
+<td><strong>OPSET support</strong></td>
+<td>Tracks up to OPSET 20; some specialized ops (GridSample, DeformConv) unsupported</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>FP32/FP16 depending on driver and hardware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-dynamic-ep-discovery-model-windows-11-24h2">The Dynamic EP Discovery Model (Windows 11 24H2+)</h3>
+<p>In newer Windows builds, you don’t even need to specify the EP:</p>
+<pre class="python"><code># Windows 11 24H2+: EP auto-discovery
+# WinML queries hardware → finds best EP → downloads via Windows Update
+# No need to bundle vendor-specific DLLs in your app package
+
+import winml  # Windows ML Python bindings
+
+model = winml.Model.Load("model.onnx")
+# Runtime automatically selects: QNN EP (Snapdragon) /
+# OpenVINO EP (Intel) / Vitis AI EP (AMD) / DML EP (fallback)
+results = model.Evaluate(input_binding)</code></pre>
+<p>This is the most developer-friendly approach on any platform — but it’s Windows-only and requires Windows 11 24H2 or later.</p>
+<h2 id="the-onnx-opset-support-matrix">The ONNX Opset Support Matrix</h2>
+<p>Here is the uncomfortable truth about NPU programming: <strong>every EP supports a different subset of ONNX operators</strong>. If your model uses an op that your target EP doesn’t support, it silently falls back to CPU.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Operator</th>
+<th>CoreML EP</th>
+<th>Vitis AI EP</th>
+<th>QNN EP</th>
+<th>OpenVINO EP</th>
+<th>DirectML EP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conv2D</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>MatMul</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>LayerNorm</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>GELU</td>
+<td>⚠️ (approx)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>SiLU/Swish</td>
+<td>❌</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>⚠️ (fused only)</td>
+<td>⚠️ (select patterns)</td>
+<td>✅</td>
+<td>✅</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td>Reshape (dynamic)</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td>Concat</td>
+<td>⚠️ (limited)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Where</td>
+<td>❌</td>
+<td>⚠️</td>
+<td>❌</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Loop/If</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+<td>⚠️</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>GridSample</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p>The practical consequence: you design your model architecture <strong>around what your target EP supports</strong>, not around what’s mathematically optimal. This is the opposite of how ML research works.</p>
+<h2 id="the-practical-decision-matrix">The Practical Decision Matrix</h2>
+<p>Which stack should you use? Here is my honest assessment:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 901 216" width="901" height="216" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n2_0"><path d="M405.33,74C405.33,91.36 342.12,102 239,102C135.88,102 72.68,112.26 72.68,129L72.68,135"/><path class="pele-marker" d="M72.68,142L69.32,134L76.04,134Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n1_0"><path d="M421.33,74C421.33,98.8 389.37,114 337.23,114C285.09,114 253.14,119.99 253.14,129.75L253.14,135"/><path class="pele-marker" d="M253.14,142L249.78,134L256.5,134Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n5_0"><path d="M443.81,74L443.81,135"/><path class="pele-marker" d="M443.81,142L440.45,134L447.17,134Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n4_0"><path d="M466.29,74C466.29,98.8 498.33,114 550.62,114C602.9,114 634.94,119.99 634.94,129.75L634.94,135"/><path class="pele-marker" d="M634.94,142L631.58,134L638.3,134Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n3_0"><path d="M482.29,74C482.29,91.36 546.76,102 651.96,102C757.16,102 821.63,112.26 821.63,129L821.63,135"/><path class="pele-marker" d="M821.63,142L818.27,134L824.99,134Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(443.81,41)"><rect x="-82.48" y="-33" width="164.96" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">What platform</tspan><tspan x="0" y="16.1">are you targeting?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(253.14,166)"><rect x="-75.78" y="-24" width="151.55" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Windows (AMD)</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(72.68,166)"><rect x="-64.68" y="-24" width="129.36" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">macOS / iOS</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(821.63,175)"><rect x="-70.45" y="-33" width="140.9" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Cross-platform</tspan><tspan x="0" y="16.1">(Web)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(634.94,175)"><rect x="-76.24" y="-33" width="152.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Windows / Linux</tspan><tspan x="0" y="16.1">(Intel)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(443.81,175)"><rect x="-74.9" y="-33" width="149.79" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Windows ARM /</tspan><tspan x="0" y="16.1">Android</tspan></text></g></g> </svg></figure>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Target</th>
+<th>Stack</th>
+<th>Quantization</th>
+<th>Compilation</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apple devices</strong></td>
+<td>PyTorch → <code>coremltools</code> → CoreML</td>
+<td>Automatic (FP16)</td>
+<td>Seconds</td>
+<td>Mobile apps, macOS desktop</td>
+</tr>
+<tr>
+<td><strong>AMD laptops</strong></td>
+<td>PyTorch → ONNX → Quark (INT8) → Vitis AI EP</td>
+<td>Manual</td>
+<td>30-120s</td>
+<td>Windows AI PCs, edge inference</td>
+</tr>
+<tr>
+<td><strong>Qualcomm SoCs</strong></td>
+<td>PyTorch → ONNX → QNN EP (QDQ format)</td>
+<td>Strictly required</td>
+<td>Moderate</td>
+<td>Snapdragon X laptops, Android</td>
+</tr>
+<tr>
+<td><strong>Intel Ultra</strong></td>
+<td>PyTorch → ONNX → OpenVINO EP</td>
+<td>FP16/QDQ</td>
+<td>Low</td>
+<td>Windows/Linux laptops</td>
+</tr>
+<tr>
+<td><strong>Cross-platform</strong></td>
+<td>PyTorch → ONNX → DirectML EP</td>
+<td>FP32/FP16</td>
+<td>Low</td>
+<td>Windows desktop (any NPU)</td>
+</tr>
+<tr>
+<td><strong>Web apps</strong></td>
+<td>ONNX Runtime Web → WebNN EP</td>
+<td>Browser-dependent</td>
+<td>Low</td>
+<td>Browser-based inference</td>
+</tr>
+<tr>
+<td><strong>Research/training</strong></td>
+<td>MLX (Apple), PyTorch (all)</td>
+<td>N/A (GPU only)</td>
+<td>N/A</td>
+<td>Training, fine-tuning, experimentation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-future-where-npu-programming-is-heading">The Future: Where NPU Programming Is Heading</h2>
+<p>Three trends are worth watching:</p>
+<p><strong>1. WebNN.</strong> The W3C Web Neural Network API exposes NPU acceleration to browsers. ONNX Runtime Web already ships a WebNN EP. In 2026, Chromium-based browsers on Windows with NPU hardware can route inference through WebNN → DirectML → NPU, entirely within the browser sandbox. This makes NPU acceleration available to any web app without native SDKs.</p>
+<p><strong>2. Unified ONNX EP Discovery.</strong> Windows 11 24H2’s dynamic EP model is the template for where the industry is heading. Instead of developers hardcoding EP selection, the runtime queries available hardware, downloads the right compiler, and routes ops automatically. ONNX Runtime’s <code>get_available_providers()</code> plus session options like <code>provider_options</code> with automatic fallback chaining is the portable approximation.</p>
+<p><strong>3. LLM-Native NPUs.</strong> Every vendor is racing to make their NPU handle transformer inference efficiently. Apple’s ANE struggles with large channel counts (vocabulary projections still hit the GPU). AMD’s XDNA 2 handles larger matmuls but requires INT8 quantization. Qualcomm’s Hexagon NPU6 at 85 TOPS is currently the most transformer-friendly. But none of them run a 7B-parameter model end-to-end on the NPU alone — there is always CPU/GPU fallback for embedding lookups, KV-cache management, and token sampling.</p>
+<h2 id="the-bottom-line">The Bottom Line</h2>
+<p>Programming an NPU in 2026 means picking your platform, accepting your quantization tax, and designing your model architecture around operator support matrices rather than mathematical optimality. The ONNX Runtime EP model is the closest thing to a universal API, but each EP is a different compiler with a different set of silently-unsupported ops.</p>
+<p>If you are building for Apple: CoreML. For AMD Windows: Vitis AI EP + Quark. For Windows generally: DirectML or WinML auto-discovery. For the web: WebNN. For research: stay on GPU.</p>
+<p>And always, always <strong>verify your model is actually running on the NPU</strong> — not silently falling back to CPU while you wonder why your inference latency hasn’t improved.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>My Blog Now Scans Itself for PII Before Every Publish — Here's the Pipeline — nurazhar.com</title><meta content="How I integrated pdpa-sg-clj — a Singapore PDPA compliance toolkit — into my blog publishing workflow, so every post is scanned for NRIC numbers, phone numbers, API keys, and credentials before it goes live." name="description" /><link href="https://nurazhar.com/pdpa-sg-compliance-blog-pipeline" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="My Blog Now Scans Itself for PII Before Every Publish — Here&apos;s the Pipeline — nurazhar.com" property="og:title" /><meta content="How I integrated pdpa-sg-clj — a Singapore PDPA compliance toolkit — into my blog publishing workflow, so every post is scanned for NRIC numbers, phone numbers, API keys, and credentials before it goes live." property="og:description" /><meta content="https://nurazhar.com/pdpa-sg-compliance-blog-pipeline" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="My Blog Now Scans Itself for PII Before Every Publish — Here&apos;s the Pipeline — nurazhar.com" name="twitter:title" /><meta content="How I integrated pdpa-sg-clj — a Singapore PDPA compliance toolkit — into my blog publishing workflow, so every post is scanned for NRIC numbers, phone numbers, API keys, and credentials before it goes live." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"My Blog Now Scans Itself for PII Before Every Publish — Here's the Pipeline","description":"How I integrated pdpa-sg-clj — a Singapore PDPA compliance toolkit — into my blog publishing workflow, so every post is scanned for NRIC numbers, phone numbers, API keys, and credentials before it goes live.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/pdpa-sg-compliance-blog-pipeline"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">My Blog Now Scans Itself for PII Before Every Publish — Here's the Pipeline</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-pdpa">pdpa</a><a class="post-tag" href="tag-compliance">compliance</a><a class="post-tag" href="tag-singapore">singapore</a><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-automation">automation</a><a class="post-tag" href="tag-security">security</a><a class="post-tag" href="tag-publishing">publishing</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 241 622" width="241" height="622" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M120.26,74L120.26,115"/><path class="pele-marker" d="M120.26,122L116.9,114L123.62,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M120.26,209L120.26,250"/><path class="pele-marker" d="M120.26,257L116.9,249L123.62,249Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M120.26,344L120.26,385"/><path class="pele-marker" d="M120.26,392L116.9,384L123.62,384Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M120.26,479L120.26,520"/><path class="pele-marker" d="M120.26,527L116.9,519L123.62,519Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(120.26,41)"><rect x="-63.34" y="-33" width="126.69" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Write post</tspan><tspan x="0" y="16.1">in markdown</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(120.26,165.5)"><rect x="-112.26" y="-43.5" width="224.53" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">bb validate</tspan><tspan x="0" y="5.6">frontmatter, D2, paragraph</tspan><tspan x="0" y="26.6">length</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(120.26,300.5)"><rect x="-87.36" y="-43.5" width="174.72" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">bb pdpa-scan</tspan><tspan x="0" y="5.6">NRIC, phone, keys,</tspan><tspan x="0" y="26.6">passwords, emails</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(120.26,435.5)"><rect x="-90.92" y="-43.5" width="181.84" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">bb build</tspan><tspan x="0" y="5.6">compile D2, pandoc,</tspan><tspan x="0" y="26.6">generate HTML</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(120.26,570.5)"><rect x="-93.09" y="-43.5" width="186.18" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">wrangler deploy</tspan><tspan x="0" y="5.6">→ Cloudflare Pages →</tspan><tspan x="0" y="26.6">nurazhar.com</tspan></text></g></g> </svg></figure>
+<p>I live in Singapore. My blog is hosted on Cloudflare Pages, served globally. If I accidentally publish a post containing someone’s NRIC number, a Singapore phone number, my own API keys, or a client’s email address — I’ve violated the Personal Data Protection Act. The fines start at S$1 million.</p>
+<p>The obvious fix: don’t publish PII. The engineering fix: make it impossible to publish PII by putting a scanner in the pipeline.</p>
+<hr />
+<h2 id="what-pdpa-sg-clj-detects">What pdpa-sg-clj detects</h2>
+<p><a href="https://nurazhar.com/">pdpa-sg-clj</a> is a Clojure/Babashka toolkit I built that wraps ripgrep with Singapore-specific detection rules:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>What it detects</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>critical</strong></td>
+<td>Valid NRIC/FIN numbers</td>
+<td><code>S0100000J</code> (Mod-11 checksum verified) <!-- pdpa:ignore --></td>
+</tr>
+<tr>
+<td><strong>critical</strong></td>
+<td>SG phone numbers with +65</td>
+<td><code>+65 9123 4567</code></td>
+</tr>
+<tr>
+<td><strong>high</strong></td>
+<td>AWS access keys</td>
+<td><code>AKIA...</code></td>
+</tr>
+<tr>
+<td><strong>high</strong></td>
+<td>Stripe live keys</td>
+<td><code>sk_live_...</code></td>
+</tr>
+<tr>
+<td><strong>high</strong></td>
+<td>GitHub personal access tokens</td>
+<td><code>ghp_...</code></td>
+</tr>
+<tr>
+<td><strong>high</strong></td>
+<td>PEM private key blocks</td>
+<td><code>-----BEGIN RSA PRIVATE KEY-----</code> <!-- pdpa:ignore --></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Additional lower-severity detections:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>What it detects</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>medium</strong></td>
+<td>Hardcoded passwords</td>
+<td><code>password = "supersecret"</code> <!-- pdpa:ignore --></td>
+</tr>
+<tr>
+<td><strong>medium</strong></td>
+<td>Generic API secrets</td>
+<td><code>API_KEY = "sk-..."</code></td>
+</tr>
+<tr>
+<td><strong>low</strong></td>
+<td>Real email addresses</td>
+<td><code>alice@company.com</code> (not example/test domains)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The NRIC detection is particularly careful</strong> — it doesn’t just regex-match the <code>S1234567A</code> pattern. That would generate false positives on hex strings, git hashes, and BSV transaction IDs (all of which appear in my blog). Instead, it runs the <strong>Singapore ICA Modulo-11 checksum algorithm</strong> to verify the check digit is mathematically valid. A hex string like <code>deadbeefF</code> matches the structural pattern but fails the checksum — so it’s ignored.</p>
+<hr />
+<h2 id="the-pipeline-integration">The pipeline integration</h2>
+<p>The blog’s publish script (<code>scripts/publish.bb</code>) already had a validate step that checks frontmatter, diagram syntax, and paragraph length. I inserted the PDPA scan as <strong>Step 1.5</strong> — after validation but before the expensive build:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 247 622" width="247" height="622" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M123.14,74L123.14,115"/><path class="pele-marker" d="M123.14,122L119.78,114L126.5,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M123.14,209L123.14,250"/><path class="pele-marker" d="M123.14,257L119.78,249L126.5,249Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M123.14,344L123.14,385"/><path class="pele-marker" d="M123.14,392L119.78,384L126.5,384Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M123.14,479L123.14,520"/><path class="pele-marker" d="M123.14,527L119.78,519L126.5,519Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(123.14,41)"><rect x="-90.92" y="-33" width="181.84" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">bb scripts/publish.bb</tspan><tspan x="0" y="16.1">&lt;post-slug&gt;</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(123.14,165.5)"><rect x="-98.47" y="-43.5" width="196.94" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step 1: Validate</tspan><tspan x="0" y="5.6">bb validate-post.bb →</tspan><tspan x="0" y="26.6">frontmatter, D2, format</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(123.14,300.5)"><rect x="-92.7" y="-43.5" width="185.39" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step 1.5: PDPA</tspan><tspan x="0" y="5.6">bb pdpa-scan: NRIC,</tspan><tspan x="0" y="26.6">phone, keys, secrets</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(123.14,435.5)"><rect x="-115.14" y="-43.5" width="230.27" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step 2: Build</tspan><tspan x="0" y="5.6">bb build → D2 SVG, pandoc</tspan><tspan x="0" y="26.6">HTML</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(123.14,570.5)"><rect x="-111.57" y="-43.5" width="223.14" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Steps 3-5: Deploy</tspan><tspan x="0" y="5.6">git push → wrangler deploy</tspan><tspan x="0" y="26.6">→ nurazhar.com</tspan></text></g></g> </svg></figure>
+<p>The critical design decision: the scan runs on a <strong>single post</strong> during publish, not the entire repo. When I run <code>bb scripts/publish.bb check-suspend-fix-automation-fish</code>, the scanner only opens that one <code>.md</code> file. It takes ~0.2 seconds instead of 3 seconds for a full repo scan. The full-repo scan is available as <code>bb pdpa-scan</code> (no argument) for periodic audits.</p>
+<h3 id="the-blocking-rule">The blocking rule</h3>
+<p>Only <strong>critical</strong> and <strong>high</strong> findings block publishing:</p>
+<pre class="clojure"><code>(def clean? (and (zero? (:critical counts))
+                 (zero? (:high counts))))</code></pre>
+<p>Medium and low findings are printed as warnings but don’t block. This is a deliberate trade-off: my blog uses fake email addresses in code examples (<code>alice@example.com</code>), which the scanner correctly ignores. But if I accidentally paste a real client email into a post, I want to know — without the scanner blocking every post that contains an <code>@</code> sign.</p>
+<hr />
+<h2 id="how-its-wired">How it’s wired</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 473 550" width="473" height="550" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M231.32,95L231.32,136"/><path class="pele-marker" d="M231.32,143L227.96,135L234.68,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n3_0"><path d="M168.5,251C168.5,268.5 107.31,268.5 107.31,286L107.31,292"/><path class="pele-marker" d="M107.31,299L103.95,291L110.67,291Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M107.31,386L107.31,427"/><path class="pele-marker" d="M107.31,434L103.95,426L110.67,426Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M294.14,251C294.14,268.5 355.33,268.5 355.33,286L355.33,292"/><path class="pele-marker" d="M355.33,299L351.97,291L358.69,291Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(231.32,51.5)"><rect x="-76.7" y="-43.5" width="153.39" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">pdpa-sg-clj</tspan><tspan x="0" y="5.6">git submodule at</tspan><tspan x="0" y="26.6">pdpa-sg-clj/</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(231.32,197)"><rect x="-114.82" y="-54" width="229.63" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">bb.edn</tspan><tspan x="0" y="-4.9">:paths […,</tspan><tspan x="0" y="16.1">&amp;quot;pdpa-sg-clj/src&amp;quot;] cheshire</tspan><tspan x="0" y="37.1">d…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(355.33,342.5)"><rect x="-108.7" y="-43.5" width="217.41" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AGENTS.md</tspan><tspan x="0" y="5.6">PDPA section documents</tspan><tspan x="0" y="26.6">the scan for AI agents</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(107.31,342.5)"><rect x="-99.31" y="-43.5" width="198.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">scripts/pdpa-scan.bb</tspan><tspan x="0" y="5.6">thin wrapper: requires</tspan><tspan x="0" y="26.6">pdpa.scan → calls sca…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(107.31,488)"><rect x="-91.81" y="-54" width="183.62" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">scripts/publish.bb</tspan><tspan x="0" y="-4.9">Step 1.5: calls bb</tspan><tspan x="0" y="16.1">scripts/pdpa-scan.bb</tspan><tspan x="0" y="37.1">&lt;slug&gt;</tspan></text></g></g> </svg></figure>
+<p>Three files make it work:</p>
+<ol>
+<li><strong><code>pdpa-sg-clj/</code></strong> — a git submodule pointing at the toolkit repo</li>
+<li><strong><code>scripts/pdpa-scan.bb</code></strong> — a 70-line wrapper that calls <code>pdpa.scan/scan</code> on a single post and formats the output</li>
+<li><strong><code>scripts/publish.bb</code></strong> — one new step (1.5) that calls the wrapper and blocks on critical/high findings</li>
+</ol>
+<p>The <code>bb.edn</code> was updated to include <code>pdpa-sg-clj/src</code> in its classpath and add <code>cheshire</code> as a dependency (needed by <code>pdpa.scan</code> for ripgrep JSON parsing).</p>
+<h3 id="why-a-submodule-and-not-a-library-dependency">Why a submodule and not a library dependency</h3>
+<p>I chose a git submodule over a Maven/Clojars dependency for one reason: <strong>the scanner rules need to evolve with Singapore PDPA amendments.</strong> The Safe NRIC rule, for example, changes on 31 December 2026. When I update the detection rules in <code>pdpa-sg-clj</code>, a <code>git submodule update --remote</code> pulls the latest rules into every project that uses it. No version bump, no release cycle — the scanner is always current with the law.</p>
+<hr />
+<h2 id="what-happens-when-the-scanner-finds-something">What happens when the scanner finds something</h2>
+<p>If I accidentally write <code>S1234567A</code> in a post body (a syntactically valid NRIC — the checksum matches), the pipeline stops:</p>
+<pre><code>🛡️  PDPA SG Compliance Scan
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Scanning: draft-post.md
+  Findings: critical=1 high=0 medium=0 low=0
+
+  [CRITICAL] draft-post.md:42 — Live Singapore NRIC / FIN (Mod-11 valid)
+
+  ❌ PDPA scan BLOCKED — fix findings above before publishing
+     Use: bb redact &lt;file&gt;   (from pdpa-sg-clj submodule)
+     Or manually remove PII from the post.</code></pre>
+<p>The build never runs. The git push never happens. The PII never leaves my machine.</p>
+<p>The fix is one of:
+- <strong>Redact it</strong> — <code>bb redact draft-post.md</code> replaces the NRIC with <code>[REDACTED_NRIC]</code> and creates a <code>.redact.bak</code> backup
+- <strong>Replace it</strong> — substitute a fake NRIC like <code>S0000000Z</code> (structurally valid but checksum-fails — the scanner ignores it)
+- <strong>Remove it</strong> — just delete the line</p>
+<hr />
+<h2 id="the-11-obligation-checklist">The 11-obligation checklist</h2>
+<p>The scanner handles obligation #5 (Protection — prevent unauthorized disclosure). But pdpa-sg-clj also ships a full <a href="https://nurazhar.com/">11-obligation checklist</a> covering every requirement of the Singapore Personal Data Protection Act:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Obligation</th>
+<th>How my blog addresses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Consent</td>
+<td>No PII collected — no consent needed</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Purpose Limitation</td>
+<td>Contact form states purpose explicitly</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Notification</td>
+<td>Privacy policy published at <code>/privacy</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Accuracy</td>
+<td>Static content, reviewed before publish</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Protection</td>
+<td><strong>PDPA scanner in pipeline</strong> — this post</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Retention Limitation</td>
+<td>No user data stored (static site)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cross-border and governance obligations:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Obligation</th>
+<th>How my blog addresses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Transfer Limitation (§26)</td>
+<td>Cloudflare Pages serves globally; no user data transferred</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Access &amp; Correction</td>
+<td>Contact DPO for any concerns</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Withdrawal of Consent</td>
+<td>No consent collected — no withdrawal needed</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Data Breach Notification</td>
+<td>3-day PDPC window; monitoring via Cloudflare analytics</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Accountability / DPO</td>
+<td>DPO contact published, internal audit trail</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Most obligations are design-satisfied.</strong> For a static blog that doesn’t collect user data, most obligations are satisfied by design. The scanner covers the one vector where data could leak: <strong>my own writing.</strong></p>
+<hr />
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>The PDPA scan adds 0.2 seconds to my publish pipeline and prevents an entire class of compliance failures. It costs nothing to run. It blocks publishing when it finds something. It works because of three decisions:</p>
+<ol>
+<li><strong>Run on single post during publish</strong> — fast enough to be in the critical path</li>
+<li><strong>Block only on critical/high</strong> — doesn’t create noise from false positives</li>
+<li><strong>Submodule, not library</strong> — scanner rules stay current with the law without release cycles</li>
+</ol>
+<p>If you publish content in Singapore, the same pattern works for any static site generator. The scanner is a Babashka script that reads text files — it doesn’t care what generated them.</p>
+<hr />
+<p><em>Built with <a href="https://nurazhar.com/">pdpa-sg-clj v0.2.0</a> (MIT), Babashka 1.4, ripgrep. Singapore PDPA rules verified against 21 June 2026 amendments. Not legal advice — consult your DPO.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

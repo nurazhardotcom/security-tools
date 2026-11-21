@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 982 124" width="982" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(108.68,62)"><rect x="-100.68" y="-33" width="201.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">In-Memory
+Compilation</tspan><tspan x="0" y="16.1">(Sub…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(364.93,62)"><rect x="-115.57" y="-24" width="231.14" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Static
+Site Generator
+Proc…</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(631.86,62)"><rect x="-111.37" y="-24" width="222.74" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Clojure/Rust
+Shared
+Heap</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(878.58,62)"><rect x="-95.35" y="-54" width="190.7" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">In-Process
+Markdown</tspan><tspan x="0" y="-4.9">Parser</tspan><tspan x="0" y="16.1">(e.g.,
+markdown-clj
+or</tspan><tspan x="0" y="37.1">pulldown-cmark)</tspan></text></g></g>
+</svg>

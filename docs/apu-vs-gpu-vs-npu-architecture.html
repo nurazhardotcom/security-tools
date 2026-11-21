@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>APU vs GPU vs NPU — What Every Silicon Architecture Actually Does, Down to the Transistor — nurazhar.com</title><meta content="A technical deep dive into APU, GPU, and NPU architectures — memory hierarchies, interconnects, programming models, and why your laptop has all three on one chip." name="description" /><link href="https://nurazhar.com/apu-vs-gpu-vs-npu-architecture" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="APU vs GPU vs NPU — What Every Silicon Architecture Actually Does, Down to the Transistor — nurazhar.com" property="og:title" /><meta content="A technical deep dive into APU, GPU, and NPU architectures — memory hierarchies, interconnects, programming models, and why your laptop has all three on one chip." property="og:description" /><meta content="https://nurazhar.com/apu-vs-gpu-vs-npu-architecture" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="APU vs GPU vs NPU — What Every Silicon Architecture Actually Does, Down to the Transistor — nurazhar.com" name="twitter:title" /><meta content="A technical deep dive into APU, GPU, and NPU architectures — memory hierarchies, interconnects, programming models, and why your laptop has all three on one chip." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"APU vs GPU vs NPU — What Every Silicon Architecture Actually Does, Down to the Transistor","description":"A technical deep dive into APU, GPU, and NPU architectures — memory hierarchies, interconnects, programming models, and why your laptop has all three on one chip.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/apu-vs-gpu-vs-npu-architecture"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">APU vs GPU vs NPU — What Every Silicon Architecture Actually Does, Down to the Transistor</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-apu">apu</a><a class="post-tag" href="tag-gpu">gpu</a><a class="post-tag" href="tag-npu">npu</a><a class="post-tag" href="tag-amd">amd</a><a class="post-tag" href="tag-amdgpu">amdgpu</a><a class="post-tag" href="tag-apple-silicon">apple-silicon</a><a class="post-tag" href="tag-architecture">architecture</a><a class="post-tag" href="tag-memory">memory</a><a class="post-tag" href="tag-fabric">fabric</a><a class="post-tag" href="tag-soc">soc</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 590 373" width="590" height="373" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n3_0"><path d="M107.36,95C107.36,112.5 176.24,112.5 176.24,130L176.24,136"/><path class="pele-marker" d="M176.24,143L172.88,135L179.6,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n3_0"><path d="M363.43,95C363.43,112.5 294.55,112.5 294.55,130L294.55,136"/><path class="pele-marker" d="M294.55,143L291.19,135L297.91,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M235.4,230C235.4,247.5 307.48,247.5 307.48,265L307.48,271"/><path class="pele-marker" d="M307.48,278L304.12,270L310.84,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n4_0"><path d="M484.11,230C484.11,247.5 412.02,247.5 412.02,265L412.02,271"/><path class="pele-marker" d="M412.02,278L408.66,270L415.38,270Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(107.36,51.5)"><rect x="-99.36" y="-43.5" width="198.72" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU</tspan><tspan x="0" y="5.6">General-purpose serial</tspan><tspan x="0" y="26.6">compute</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(363.43,51.5)"><rect x="-116.71" y="-43.5" width="233.42" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">GPU</tspan><tspan x="0" y="5.6">Parallel compute thousands</tspan><tspan x="0" y="26.6">of ALUs</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(484.11,186.5)"><rect x="-97.56" y="-43.5" width="195.12" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">NPU</tspan><tspan x="0" y="5.6">Matrix multiply systolic</tspan><tspan x="0" y="26.6">arrays</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(235.4,186.5)"><rect x="-111.15" y="-43.5" width="222.3" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">APU</tspan><tspan x="0" y="5.6">CPU + GPU on die unified</tspan><tspan x="0" y="26.6">memory</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(359.75,321.5)"><rect x="-104.27" y="-43.5" width="208.54" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Modern SoC</tspan><tspan x="0" y="5.6">All four on one chip</tspan><tspan x="0" y="26.6">heterogeneous compute</tspan></text></g></g> </svg></figure>
+<p>The three acronyms get thrown around like they’re interchangeable. They’re not. An <strong>APU</strong> is an architectural decision about memory and die integration. A <strong>GPU</strong> is a parallel compute engine. An <strong>NPU</strong> is a matrix-multiply accelerator. Understanding the difference means understanding why your Ryzen laptop doesn’t need an external GPU, why Apple’s M-series chips run circles around Intel in AI workloads, and why AMD puts a tiny RISC-V core inside your display controller.</p>
+<p>This post goes to the silicon level.</p>
+<hr />
+<h2 id="the-gpu-a-parallel-machine-that-happened-to-render-triangles">The GPU — a parallel machine that happened to render triangles</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 483 445" width="483" height="445" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M191.12,74C191.12,91.5 125.13,91.5 125.13,109L125.13,115"/><path class="pele-marker" d="M125.13,122L121.77,114L128.49,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n2_0"><path d="M312.54,74C312.54,96.75 378.53,96.75 378.53,119.5L378.53,125.5"/><path class="pele-marker" d="M378.53,132.5L375.17,124.5L381.89,124.5Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M378.53,198.5L378.53,250"/><path class="pele-marker" d="M378.53,257L375.17,249L381.89,249Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M378.53,323L378.53,364"/><path class="pele-marker" d="M378.53,371L375.17,363L381.89,363Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(251.83,41)"><rect x="-112.71" y="-33" width="225.42" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Discrete GPU Die</tspan><tspan x="0" y="16.1">(e.g. Radeon RX 7900 XT)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(125.13,165.5)"><rect x="-117.13" y="-43.5" width="234.26" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Compute Units ×</tspan><tspan x="0" y="5.6">84 Each: 64 stream</tspan><tspan x="0" y="26.6">processors = 5,376 ALUs t…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(378.53,165.5)"><rect x="-96.27" y="-33" width="192.54" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">VRAM (GDDR6)</tspan><tspan x="0" y="16.1">20 GB up to 800 GB/s</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(378.53,290)"><rect x="-79.58" y="-33" width="159.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">PCIe 4.0 ×16</tspan><tspan x="0" y="16.1">~32 GB/s to CPU</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(378.53,404)"><rect x="-94" y="-33" width="188" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">System RAM (DDR5)</tspan><tspan x="0" y="16.1">attached to CPU</tspan></text></g></g> </svg></figure>
+<p>A modern discrete GPU like the Radeon RX 7900 XT contains <strong>thousands of arithmetic logic units</strong> organized into Compute Units. Each CU has 64 stream processors that execute the same instruction on different data — the SIMD (Single Instruction, Multiple Data) model. This is why GPUs are good at shaders, matrix multiplication, and anything embarrassingly parallel.</p>
+<p>The bottleneck is not compute — it’s <strong>memory</strong>. A discrete GPU has its own pool of high-bandwidth VRAM (GDDR6 or HBM) that sits on a separate card. To get data from the CPU to the GPU, you have to:</p>
+<ol>
+<li>Allocate CPU-side memory and fill it with data</li>
+<li>Allocate GPU-side VRAM through the driver</li>
+<li>DMA-transfer the data across the PCIe bus</li>
+<li>Execute the kernel</li>
+<li>DMA-transfer results back</li>
+</ol>
+<p>A PCIe 4.0 ×16 link maxes out at <strong>~32 GB/s</strong>. Meanwhile, the GPU’s internal VRAM bandwidth is <strong>800 GB/s</strong>. The PCIe link is 25× slower. Every frame rendered, every matrix multiplied — the data has to cross this bridge. This is why discrete GPUs have massive local VRAM: to minimize how often they touch the PCIe bus.</p>
+<hr />
+<h2 id="the-apu-kill-the-bus-share-the-memory">The APU — kill the bus, share the memory</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1596 103" width="1596" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(124.9,51.5)"><rect x="-116.9" y="-33" width="233.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">APU (e.g. Ryzen 7 7730U —</tspan><tspan x="0" y="16.1">…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(336.26,51.5)"><rect x="-54.46" y="-24" width="108.91" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Single Die</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(521.38,51.5)"><rect x="-90.66" y="-33" width="181.33" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">8× Zen 3 CPU cores</tspan><tspan x="0" y="16.1">16 threads</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(751.41,51.5)"><rect x="-99.36" y="-33" width="198.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">8× RDNA 2 CUs</tspan><tspan x="0" y="16.1">512 stream processors</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(985.7,51.5)"><rect x="-94.93" y="-33" width="189.86" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">infinity Fabric</tspan><tspan x="0" y="16.1">coherent interconnect</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1231.53,51.5)"><rect x="-110.9" y="-43.5" width="221.81" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Unified Memory Controller</tspan><tspan x="0" y="5.6">single physical address</tspan><tspan x="0" y="26.6">space</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1484.9,51.5)"><rect x="-102.46" y="-33" width="204.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">DDR4-3200 / LPDDR4x</tspan><tspan x="0" y="16.1">shared pool ~51 GB/s</tspan></text></g></g> </svg></figure>
+<p>An APU (Accelerated Processing Unit — AMD’s term; Intel calls it “processor graphics”) places the CPU cores and GPU cores <strong>on the same physical die</strong>, connected by a high-speed coherent fabric instead of an external PCIe bus.</p>
+<p>The critical difference is the memory model:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>CPU memory</th>
+<th>GPU memory</th>
+<th>Transfer mechanism</th>
+<th>Latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>discrete GPU</td>
+<td>System DDR</td>
+<td>Local VRAM</td>
+<td>PCIe DMA copy</td>
+<td>microseconds</td>
+</tr>
+<tr>
+<td>APU</td>
+<td>Unified DDR</td>
+<td>Unified DDR</td>
+<td><strong>Pointer pass</strong></td>
+<td>nanoseconds</td>
+</tr>
+</tbody>
+</table>
+<p><strong>With an APU, the CPU and GPU share a single physical address space.</strong> When the GPU needs data, the CPU doesn’t copy it — it passes a pointer. The GPU’s memory controller can access any page in system RAM directly through the Infinity Fabric. This eliminates the PCIe round-trip entirely.</p>
+<p>The trade-off: shared bandwidth. In a discrete GPU, the GPU has dedicated 800 GB/s GDDR6 pipes. In an APU, CPU and GPU compete for the same dual-channel DDR4 link at ~51 GB/s. The GPU gets less raw bandwidth, but it gains zero-copy access to CPU data structures. For laptop workloads — browser rendering, video decode, desktop compositing — the latency win from pointer-passing outweighs the bandwidth loss.</p>
+<h3 id="the-infinity-fabric-in-detail">The Infinity Fabric in detail</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1200 103" width="1200" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(115.15,51.5)"><rect x="-107.15" y="-33" width="214.3" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CPU Core Complex Die</tspan><tspan x="0" y="16.1">(Zen 3 cores + L3 cache)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(360.54,51.5)"><rect x="-98.24" y="-43.5" width="196.48" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">I/O Die</tspan><tspan x="0" y="5.6">Memory controller + IF</tspan><tspan x="0" y="26.6">roots</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(610.81,51.5)"><rect x="-112.02" y="-33" width="224.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GPU Compute Complex</tspan><tspan x="0" y="16.1">(RDNA 2 CUs + L2 cache)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(846.18,51.5)"><rect x="-83.34" y="-43.5" width="166.69" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">infinity Fabric links</tspan><tspan x="0" y="5.6">bidirectional,</tspan><tspan x="0" y="26.6">cache-coherent</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1080.42,51.5)"><rect x="-110.9" y="-43.5" width="221.81" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Unified Memory Controller</tspan><tspan x="0" y="5.6">page translation for both</tspan><tspan x="0" y="26.6">CPU and GPU</tspan></text></g></g> </svg></figure>
+<p>On a Ryzen APU, the <strong>Infinity Fabric</strong> operates as a cache-coherent interconnect using the <strong>MOESI protocol</strong> (Modified, Owned, Exclusive, Shared, Invalid). Both the CPU and GPU participate in the same coherence domain. When the GPU writes to a cache line that the CPU has cached, the fabric automatically invalidates the CPU’s copy. No driver intervention, no explicit flush — hardware maintains coherence at line granularity.</p>
+<p>This is what makes <strong>zero-copy buffer sharing</strong> possible in practice. The amdgpu kernel driver can map GPU-accessible buffers directly into userspace via the Graphics Address Remapping Table (GART), and those same physical pages are accessible to the CPU through its regular page tables. The GPU’s IOMMU context ensures that GPU memory accesses go through the same translation layer as CPU accesses.</p>
+<h3 id="the-bandwidth-reality">The bandwidth reality</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1014 82" width="1014" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(74.9,41)"><rect x="-66.9" y="-33" width="133.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Discrete GPU</tspan><tspan x="0" y="16.1">(RX 7900 XT)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(260.72,41)"><rect x="-78.91" y="-24" width="157.82" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">VRAM: 800 GB/s</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(462.11,41)"><rect x="-82.48" y="-24" width="164.96" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PCIe 4.0: 32 GB/s</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(675.06,41)"><rect x="-90.46" y="-24" width="180.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">APU (Ryzen 7730U)</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(905.33,41)"><rect x="-99.81" y="-33" width="199.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">DDR4 shared: 51 GB/s</tspan><tspan x="0" y="16.1">BUT zero-copy</tspan></text></g></g> </svg></figure>
+<p>The bandwidth comparison is nuanced:
+- <strong>Discrete GPU VRAM:</strong> 800 GB/s — pure win for shader-heavy workloads
+- <strong>Discrete GPU → CPU:</strong> 32 GB/s — the bottleneck for ML inference and data-intensive compute
+- <strong>APU unified memory:</strong> 51 GB/s shared — less peak than VRAM, but <strong>more effective bandwidth for CPU→GPU data flow</strong> because there’s no copy</p>
+<p>For a 7B-parameter LLM running inference, the model weights are ~14 GB in FP16. On a discrete GPU, loading the model means a 14 GB PCIe transfer at 32 GB/s = ~0.4 seconds just for the initial load. On an APU with 32 GB of shared DDR4, the weights can be mapped directly from disk to GPU-accessible pages — the CPU never touches them.</p>
+<hr />
+<h2 id="the-npu-when-matrix-multiply-gets-its-own-silicon">The NPU — when matrix multiply gets its own silicon</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 516 508" width="516" height="508" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M258.41,95L258.41,136"/><path class="pele-marker" d="M258.41,143L255.05,135L261.77,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M208.19,230C208.19,247.5 124.26,247.5 124.26,265L124.26,271"/><path class="pele-marker" d="M124.26,278L120.9,270L127.62,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n4_0"><path d="M124.26,365L124.26,406"/><path class="pele-marker" d="M124.26,413L120.9,405L127.62,405Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n3_0"><path d="M308.62,230C308.62,247.5 392.56,247.5 392.56,265L392.56,271"/><path class="pele-marker" d="M392.56,278L389.2,270L395.92,270Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(258.41,51.5)"><rect x="-107.36" y="-43.5" width="214.72" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">NPU (Neural Processing</tspan><tspan x="0" y="5.6">Unit) e.g. AMD Ryzen AI,</tspan><tspan x="0" y="26.6">Apple ANE, Intel NPU</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(258.41,186.5)"><rect x="-102.22" y="-43.5" width="204.43" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Systolic Array</tspan><tspan x="0" y="5.6">N × N grid of MAC units</tspan><tspan x="0" y="26.6">data flows in waves</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(124.26,321.5)"><rect x="-113.59" y="-43.5" width="227.18" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Multiply-Accumulate</tspan><tspan x="0" y="5.6">A × B + C → C one</tspan><tspan x="0" y="26.6">operation per cycle per cell</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(392.56,321.5)"><rect x="-114.71" y="-43.5" width="229.42" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Local SRAM scratchpad</tspan><tspan x="0" y="5.6">no external memory</tspan><tspan x="0" y="26.6">interface ~10-50 MB on-die</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(124.26,456.5)"><rect x="-116.26" y="-43.5" width="232.51" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Integer math only</tspan><tspan x="0" y="5.6">INT8 / INT4 precision 10-40</tspan><tspan x="0" y="26.6">TOPS (trillion o…</tspan></text></g></g> </svg></figure>
+<p>An NPU is not a GPU. It’s a <strong>systolic array</strong> — a fixed grid of multiply-accumulate (MAC) units where data pulses through in synchronized waves. Think of it as the systolic contraction of a heart: data enters from the left and top edges of the array, flows through the grid one cell at a time, and partial sums ripple through to the output.</p>
+<p>The key differences from a GPU:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Property</th>
+<th>GPU (SIMD)</th>
+<th>NPU (Systolic Array)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute model</td>
+<td>Same instruction, different data</td>
+<td>Same operation, flowing data</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>FP32, FP16, BF16, INT8</td>
+<td>INT8, INT4 (sometimes FP16)</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>External VRAM via memory controller</td>
+<td>On-die SRAM scratchpad</td>
+</tr>
+<tr>
+<td>Programmability</td>
+<td>General shader programs</td>
+<td>Fixed operation graph</td>
+</tr>
+<tr>
+<td>Peak throughput</td>
+<td>10-60 TFLOPS (FP16)</td>
+<td>10-50 TOPS (INT8)</td>
+</tr>
+<tr>
+<td>Power per op</td>
+<td>~0.5-2 pJ</td>
+<td>~0.05-0.2 pJ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The systolic array architecture eliminates three things that cost power in a GPU:</strong></p>
+<ol>
+<li><strong>Instruction fetch and decode</strong> — the NPU doesn’t run a program. The operation graph is compiled ahead of time and the array just executes.</li>
+<li><strong>Register file access</strong> — data stays in flight within the array. No register reads/writes.</li>
+<li><strong>External memory traffic</strong> — the scratchpad SRAM is on-die, accessed at L1 cache speeds (~1 TB/s per bank), not external DRAM.</li>
+</ol>
+<p>A 16×16 systolic array running at 2 GHz with INT8 precision delivers 16 × 16 × 2 GHz × 2 ops/MAC = <strong>1.024 TOPS</strong> for that single array. Stack multiple arrays and you hit 40+ TOPS at a fraction of the power of a GPU achieving the same throughput.</p>
+<h3 id="the-dataflow-pattern">The dataflow pattern</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 450 352" width="450" height="352" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n2_0"><path d="M110.03,74C110.03,91.5 173.84,91.5 173.84,109L173.84,115"/><path class="pele-marker" d="M173.84,122L170.48,114L177.2,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M346.98,74C346.98,91.5 283.18,91.5 283.18,109L283.18,115"/><path class="pele-marker" d="M283.18,122L279.82,114L286.54,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M228.51,209L228.51,250"/><path class="pele-marker" d="M228.51,257L225.15,249L231.87,249Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(110.03,41)"><rect x="-102.03" y="-33" width="204.06" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Input activations</tspan><tspan x="0" y="16.1">stream in from left edge</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(346.98,41)"><rect x="-94.92" y="-33" width="189.84" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Weights (pre-loaded)</tspan><tspan x="0" y="16.1">stationary in each cell</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(228.51,165.5)"><rect x="-106.67" y="-43.5" width="213.34" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Systolic Array Cells</tspan><tspan x="0" y="5.6">Each: W × A + sum_in →</tspan><tspan x="0" y="26.6">sum_out sum_out flows…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(228.51,300.5)"><rect x="-102.94" y="-43.5" width="205.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Partial sums emerge</tspan><tspan x="0" y="5.6">from bottom edge</tspan><tspan x="0" y="26.6">accumulated into output</tspan></text></g></g> </svg></figure>
+<p>The systolic array processes a matrix multiply in <strong>2N cycles</strong> for an NxN array: N cycles to fill the pipeline and N cycles to drain it. Once the pipeline is full, every cell produces a result every cycle. There is no instruction overhead, no branch prediction, no cache miss — just synchronized data movement.</p>
+<p>This is why NPUs claim <strong>10× better energy efficiency</strong> than GPUs for inference. Not because the silicon is magically better — because they eliminated the von Neumann bottleneck. There is no instruction stream to fetch, no program counter to advance, no register file to index. The computation <em>is</em> the dataflow.</p>
+<hr />
+<h2 id="the-modern-soc-all-four-on-one-piece-of-silicon">The modern SoC — all four on one piece of silicon</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2296 103" width="2296" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(111.82,51.5)"><rect x="-103.82" y="-33" width="207.63" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Modern SoC (e.g. Apple</tspan><tspan x="0" y="16.1">M4,…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(365.45,51.5)"><rect x="-109.82" y="-43.5" width="219.63" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU Complex</tspan><tspan x="0" y="5.6">8-16 cores performance +</tspan><tspan x="0" y="26.6">efficiency</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(614.18,51.5)"><rect x="-98.91" y="-43.5" width="197.82" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">GPU Complex</tspan><tspan x="0" y="5.6">16-40 CUs RDNA 3.5 /</tspan><tspan x="0" y="26.6">Apple GPU</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(868.45,51.5)"><rect x="-115.36" y="-33" width="230.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">NPU Block</tspan><tspan x="0" y="16.1">40-50 TOPS systolic arrays</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1128.09,51.5)"><rect x="-104.28" y="-43.5" width="208.56" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Media Engine</tspan><tspan x="0" y="5.6">8K encode/decode AV1,</tspan><tspan x="0" y="26.6">HEVC, VP9</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1377.95,51.5)"><rect x="-105.58" y="-43.5" width="211.17" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Display / ISP</tspan><tspan x="0" y="5.6">multiple 8K outputs HDR</tspan><tspan x="0" y="26.6">pipeline</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1638.47,51.5)"><rect x="-114.94" y="-43.5" width="229.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Secure Enclave</tspan><tspan x="0" y="5.6">PSP / Apple SEP hardware</tspan><tspan x="0" y="26.6">root of trust</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1903.89,51.5)"><rect x="-110.48" y="-43.5" width="220.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">System Fabric</tspan><tspan x="0" y="5.6">cache-coherent ring/mesh</tspan><tspan x="0" y="26.6">all blocks connect h…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(2171.07,51.5)"><rect x="-116.7" y="-43.5" width="233.41" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">LPDDR5x-8533</tspan><tspan x="0" y="5.6">unified memory pool 128-bit</tspan><tspan x="0" y="26.6">bus</tspan></text></g></g> </svg></figure>
+<p>Modern laptop SoCs (AMD Strix Point, Intel Lunar Lake, Apple M4) integrate <strong>all four compute paradigms</strong> on a single die connected by a coherent fabric:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Block</th>
+<th>What it does</th>
+<th>Example silicon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU</strong></td>
+<td>Serial, branch-heavy, OS kernel, browser JS</td>
+<td>Zen 5 / Lion Cove / Apple P-core</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Parallel floating-point, graphics, compute shaders</td>
+<td>RDNA 3.5 / Xe2 / Apple GPU</td>
+</tr>
+<tr>
+<td><strong>NPU</strong></td>
+<td>INT8/INT4 matrix multiply (AI inference)</td>
+<td>XDNA 2 / Intel NPU 4 / Apple ANE</td>
+</tr>
+<tr>
+<td><strong>Media Engine</strong></td>
+<td>Fixed-function video encode/decode</td>
+<td>VCN 4.0 / Intel QuickSync / Apple Media Engine</td>
+</tr>
+</tbody>
+</table>
+<p>The coherent fabric means <strong>every block sees the same memory</strong>. The NPU can operate on data produced by the GPU without a copy. The CPU can inspect NPU output without a DMA transfer. The media engine can write decoded frames directly into GPU-accessible buffers.</p>
+<p>This is the endgame of the APU concept: not just CPU+GPU, but every specialized compute engine sharing a single unified memory pool through a cache-coherent interconnect.</p>
+<hr />
+<h2 id="programming-models-how-you-talk-to-each-one">Programming models — how you talk to each one</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 244 415" width="244" height="415" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M121.6,95L121.6,136"/><path class="pele-marker" d="M121.6,143L118.24,135L124.96,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M121.6,251L121.6,292"/><path class="pele-marker" d="M121.6,299L118.24,291L124.96,291Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(121.6,51.5)"><rect x="-106.48" y="-43.5" width="212.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU Programming</tspan><tspan x="0" y="5.6">C, Rust, Zig, Go threads,</tspan><tspan x="0" y="26.6">SIMD intrinsics sy…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(121.6,197)"><rect x="-113.6" y="-54" width="227.2" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">GPU Programming</tspan><tspan x="0" y="-4.9">Vulkan, CUDA, HIP,</tspan><tspan x="0" y="16.1">OpenCL compute shaders,</tspan><tspan x="0" y="37.1">k…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(121.6,353)"><rect x="-106.02" y="-54" width="212.03" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">NPU Programming</tspan><tspan x="0" y="-4.9">ONNX Runtime, CoreML</tspan><tspan x="0" y="16.1">DirectML, OpenVINO</tspan><tspan x="0" y="37.1">comp…</tspan></text></g></g> </svg></figure>
+<p>Each compute engine has a fundamentally different programming model:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Model</th>
+<th>Abstraction</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU</strong></td>
+<td>Imperative, threads</td>
+<td>C ABI, OS scheduler</td>
+<td><code>gcc -O3 -march=native</code></td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Data-parallel kernels</td>
+<td>API (Vulkan/CUDA), driver compiles to ISA</td>
+<td><code>vkCmdDispatch(cmd_buf, groups_x, groups_y, 1)</code></td>
+</tr>
+<tr>
+<td><strong>NPU</strong></td>
+<td>Graph execution</td>
+<td>Model compiler (ONNX → NPU bytecode)</td>
+<td><code>session.Run(graph, inputs, outputs)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The GPU model requires the programmer to manage memory explicitly: allocate buffers, record command buffers, insert pipeline barriers, submit to queues, synchronize with fences. The NPU model is declarative: you describe the computation as a <strong>directed acyclic graph</strong> (DAG) of tensor operations, and the compiler maps it onto the systolic array. You never write a “shader” for an NPU — you write a model.</p>
+<hr />
+<h2 id="concrete-silicon-comparisons">Concrete silicon comparisons</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 765 373" width="765" height="373" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M387.84,95L387.84,136"/><path class="pele-marker" d="M387.84,143L384.48,135L391.2,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M322.24,230C322.24,247.5 121.34,247.5 121.34,265L121.34,271"/><path class="pele-marker" d="M121.34,278L117.98,270L124.7,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n3_0"><path d="M387.84,230L387.84,271"/><path class="pele-marker" d="M387.84,278L384.48,270L391.2,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n4_0"><path d="M453.44,230C453.44,247.5 648.56,247.5 648.56,265L648.56,271"/><path class="pele-marker" d="M648.56,278L645.2,270L651.92,270Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(387.84,51.5)"><rect x="-110.93" y="-43.5" width="221.86" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AMD Ryzen 7</tspan><tspan x="0" y="5.6">7730U (Barcelo, 2023) 8C</tspan><tspan x="0" y="26.6">Zen 3 + 8CU RDNA 2 …</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(387.84,186.5)"><rect x="-117.6" y="-43.5" width="235.2" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AMD Ryzen AI</tspan><tspan x="0" y="5.6">9 HX 370 (Strix Point, 2024)</tspan><tspan x="0" y="26.6">12C Zen 5 + 16C…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(121.34,321.5)"><rect x="-113.34" y="-43.5" width="226.67" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Apple M4</tspan><tspan x="0" y="5.6">(2024) 10C CPU + 10C</tspan><tspan x="0" y="26.6">GPU 16-core Neural Engi…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(387.84,321.5)"><rect x="-113.17" y="-43.5" width="226.34" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Intel Core Ultra</tspan><tspan x="0" y="5.6">7 258V (Lunar Lake, 2024)</tspan><tspan x="0" y="26.6">8C Lion Cove + 8 X…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(648.56,321.5)"><rect x="-107.55" y="-43.5" width="215.1" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">NVIDIA RTX 4060</tspan><tspan x="0" y="5.6">Laptop (discrete, 2023)</tspan><tspan x="0" y="26.6">3072 CUDA cores No N…</tspan></text></g></g> </svg></figure>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Chip</th>
+<th>CPU</th>
+<th>GPU</th>
+<th>NPU</th>
+<th>Memory</th>
+<th>Power</th>
+<th>NPU TOPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ryzen 7 7730U</td>
+<td>8C/16T Zen 3</td>
+<td>8 CU RDNA 2</td>
+<td>—</td>
+<td>DDR4-3200 shared</td>
+<td>15-28W</td>
+<td>0 (GPU only)</td>
+</tr>
+<tr>
+<td>Ryzen AI 9 HX 370</td>
+<td>12C/24T Zen 5</td>
+<td>16 CU RDNA 3.5</td>
+<td>XDNA 2</td>
+<td>LPDDR5x-7500 shared</td>
+<td>15-54W</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Apple M4</td>
+<td>10C (4P+6E)</td>
+<td>10C Apple GPU</td>
+<td>ANE 16-core</td>
+<td>LPDDR5x unified</td>
+<td>10-22W</td>
+<td>38</td>
+</tr>
+<tr>
+<td>Core Ultra 7 258V</td>
+<td>8C (4P+4E)</td>
+<td>8 Xe2 CUs</td>
+<td>NPU 4</td>
+<td>LPDDR5x-8533 shared</td>
+<td>8-30W</td>
+<td>48</td>
+</tr>
+<tr>
+<td>RTX 4060 Laptop</td>
+<td>— (needs host)</td>
+<td>3072 CUDA + 96 Tensor</td>
+<td>— (tensor cores)</td>
+<td>8 GB GDDR6 dedicated</td>
+<td>35-115W</td>
+<td>116 (FP16)</td>
+</tr>
+</tbody>
+</table>
+<p>The discrete NVIDIA GPU still wins in raw throughput — 116 TOPS from tensor cores — but at <strong>3-10× the power draw</strong>. For a laptop that runs on battery, the integrated NPU in Strix Point or Lunar Lake delivers better <strong>TOPS per watt</strong> because it doesn’t pay the PCIe tax.</p>
+<hr />
+<h2 id="what-runs-where-a-practical-map">What runs where — a practical map</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1164 124" width="1164" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(59.78,62)"><rect x="-51.78" y="-24" width="103.57" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Workload</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(261.6,62)"><rect x="-110.03" y="-43.5" width="220.06" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU wins</tspan><tspan x="0" y="5.6">OS kernel, browser layout</tspan><tspan x="0" y="26.6">branch-heavy code p…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(528.07,62)"><rect x="-116.44" y="-43.5" width="232.88" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">GPU wins</tspan><tspan x="0" y="5.6">real-time rendering</tspan><tspan x="0" y="26.6">FP32/FP16 matrix multiply…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(797.65,62)"><rect x="-113.14" y="-43.5" width="226.27" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">NPU wins</tspan><tspan x="0" y="5.6">LLM inference (INT4/INT8)</tspan><tspan x="0" y="26.6">Stable Diffusion UN…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1053.02,62)"><rect x="-102.24" y="-54" width="204.48" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Hybrid pipelines</tspan><tspan x="0" y="-4.9">Media Engine decode →</tspan><tspan x="0" y="16.1">NPU upscale → GPU</tspan><tspan x="0" y="37.1">compo…</tspan></text></g></g> </svg></figure>
+<p>In a modern SoC, real workloads don’t run on one engine — they chain across all of them:</p>
+<ol>
+<li><strong>Media Engine</strong> decodes a 4K AV1 video stream from YouTube into a GPU-accessible buffer</li>
+<li><strong>NPU</strong> runs a real-time super-resolution model on the decoded frames (upscaling 1080p → 4K)</li>
+<li><strong>GPU</strong> composites the upscaled frames with browser UI overlays using compute shaders</li>
+<li><strong>Display Engine</strong> scans out the final framebuffer to the panel at 120 Hz</li>
+</ol>
+<p>None of these stages involve a memory copy. Each block reads from and writes to the same unified memory pool through the coherent fabric. This pipeline would require <strong>four PCIe round-trips</strong> on a discrete GPU system. On an SoC, it’s four fabric transactions at L3 cache latency.</p>
+<hr />
+<h2 id="the-bits-you-actually-care-about">The bits you actually care about</h2>
+<p>After all the architecture, the practical summary:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>If you…</th>
+<th>You want…</th>
+<th>Because…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browse the web, compile, use a terminal</td>
+<td><strong>Any APU</strong></td>
+<td>CPU-limited, GPU just composites</td>
+</tr>
+<tr>
+<td>Play games at 1440p high settings</td>
+<td><strong>Discrete GPU</strong></td>
+<td>Need 800 GB/s VRAM bandwidth</td>
+</tr>
+<tr>
+<td>Run local LLMs (7B-13B)</td>
+<td><strong>SoC with NPU</strong></td>
+<td>NPU inference, unified memory avoids weight copies</td>
+</tr>
+<tr>
+<td>Train ML models</td>
+<td><strong>Discrete GPU (NVIDIA)</strong></td>
+<td>CUDA, FP16 tensor cores, 24 GB+ VRAM</td>
+</tr>
+</tbody>
+</table>
+<p>| Develop GPU compute (Vulkan, HIP) | <strong>Discrete GPU</strong> | Tooling, profiling, debuggability |
+| Edit 4K video | <strong>SoC with Media Engine</strong> | Hardware encode/decode at 10× real-time |
+| Build a thin Linux laptop | <strong>APU (AMD/Intel)</strong> | Single die, one heatsink, simple drivers |</p>
+<p>My Ryzen 7 7730U is a pure APU — no NPU, 8 RDNA 2 CUs. It runs my terminal, browser, and Clojure REPL perfectly. When I need LLM inference, I use the cloud. When I need to understand the GPU at the driver level, the APU’s simpler memory model (no VRAM, no PCIe) actually makes it <em>easier</em> to debug and profile than a discrete card. The amdgpu driver’s GART and IOMMU integration are cleaner to reason about when there’s only one memory pool.</p>
+<hr />
+<p><em>Hardware referenced: AMD Ryzen 7 7730U (Barcelo), AMD Ryzen AI 9 HX 370 (Strix Point), Intel Core Ultra 7 258V (Lunar Lake), Apple M4, NVIDIA RTX 4060 Laptop. Kernel: linux-cachyos 7.1.6, amdgpu driver.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

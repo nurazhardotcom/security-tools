@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2069 103" width="2069" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(122.9,51.5)"><rect x="-114.9" y="-43.5" width="229.81" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">130+
+Campuses</tspan><tspan x="0" y="5.6">Custom TPU/GPU
+Clusters</tspan><tspan x="0" y="26.6">Dedicated Power
+Subst…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(380.27,51.5)"><rect x="-102.46" y="-43.5" width="204.93" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AI/ML
+Workloads</tspan><tspan x="0" y="5.6">Vertex AI, TPU
+Pods</tspan><tspan x="0" y="26.6">Enterprise Cloud
+(GCP)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(637.22,51.5)"><rect x="-114.49" y="-43.5" width="228.98" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Exabyte-Scale
+Storage</tspan><tspan x="0" y="5.6">Colossus/Bigtable/Spanner</tspan><tspan x="0" y="26.6">Multi-Regional
+Repl…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(904.18,51.5)"><rect x="-112.46" y="-24" width="224.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Infrastructure
+Value:
+$10…</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1168.01,51.5)"><rect x="-111.37" y="-43.5" width="222.74" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Ground
+Gateway Stations</tspan><tspan x="0" y="5.6">Co-located at Google
+DCs</tspan><tspan x="0" y="26.6">Fiber Backhaul to
+In…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1429.42,51.5)"><rect x="-110.05" y="-43.5" width="220.1" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Packet
+Switching at L3/L4</tspan><tspan x="0" y="5.6">Sub-50ms Global
+Latency</tspan><tspan x="0" y="26.6">Direct-to-Cell
+(Futur…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1687.73,51.5)"><rect x="-108.26" y="-43.5" width="216.51" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">6,000+
+Starlink Satellites</tspan><tspan x="0" y="5.6">Laser Inter-Satellite
+Links</tspan><tspan x="0" y="26.6">On-Board Flight
+C…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1948.45,51.5)"><rect x="-112.46" y="-24" width="224.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Infrastructure
+Value: $15…</text></g></g>
+</svg>

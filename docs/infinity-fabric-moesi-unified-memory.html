@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Infinity Fabric and Cache Coherence — How AMD and Apple Build Unified Memory — nurazhar.com</title><meta content="Silicon-level deep dive into Infinity Fabric, MOESI/MESI/MESIF cache coherence protocols, Apple UltraFusion, and how unified memory actually works at the transistor level." name="description" /><link href="https://nurazhar.com/infinity-fabric-moesi-unified-memory" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Infinity Fabric and Cache Coherence — How AMD and Apple Build Unified Memory — nurazhar.com" property="og:title" /><meta content="Silicon-level deep dive into Infinity Fabric, MOESI/MESI/MESIF cache coherence protocols, Apple UltraFusion, and how unified memory actually works at the transistor level." property="og:description" /><meta content="https://nurazhar.com/infinity-fabric-moesi-unified-memory" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Infinity Fabric and Cache Coherence — How AMD and Apple Build Unified Memory — nurazhar.com" name="twitter:title" /><meta content="Silicon-level deep dive into Infinity Fabric, MOESI/MESI/MESIF cache coherence protocols, Apple UltraFusion, and how unified memory actually works at the transistor level." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Infinity Fabric and Cache Coherence — How AMD and Apple Build Unified Memory","description":"Silicon-level deep dive into Infinity Fabric, MOESI/MESI/MESIF cache coherence protocols, Apple UltraFusion, and how unified memory actually works at the transistor level.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/infinity-fabric-moesi-unified-memory"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Infinity Fabric and Cache Coherence — How AMD and Apple Build Unified Memory</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-amd">amd</a><a class="post-tag" href="tag-apple">apple</a><a class="post-tag" href="tag-infinity-fabric">infinity-fabric</a><a class="post-tag" href="tag-cache-coherence">cache-coherence</a><a class="post-tag" href="tag-moesi">moesi</a><a class="post-tag" href="tag-mesi">mesi</a><a class="post-tag" href="tag-unified-memory">unified-memory</a><a class="post-tag" href="tag-architecture">architecture</a><a class="post-tag" href="tag-cpu">cpu</a><a class="post-tag" href="tag-gpu">gpu</a><a class="post-tag" href="tag-hardware">hardware</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1534 124" width="1534" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(119.38,62)"><rect x="-111.38" y="-33" width="222.77" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">You wrote data to address</tspan><tspan x="0" y="16.1">…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(337.68,62)"><rect x="-66.91" y="-33" width="133.82" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CPU Core 3</tspan><tspan x="0" y="16.1">(L1/L2 cache)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(531.06,62)"><rect x="-86.46" y="-33" width="172.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GPU Compute Unit</tspan><tspan x="0" y="16.1">(local cache)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(752.43,62)"><rect x="-94.91" y="-54" width="189.82" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Cache Coherent</tspan><tspan x="0" y="-4.9">Interconnect</tspan><tspan x="0" y="16.1">(infinity Fabric / Apple</tspan><tspan x="0" y="37.1">Fabric)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(978.7,62)"><rect x="-91.36" y="-33" width="182.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Shared L3 /</tspan><tspan x="0" y="16.1">System Level Cache</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1193.41,62)"><rect x="-83.34" y="-33" width="166.69" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">LPDDR5X / DDR5</tspan><tspan x="0" y="16.1">(unified pool)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1421.02,62)"><rect x="-104.26" y="-43.5" width="208.53" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">…and the GPU reads it.</tspan><tspan x="0" y="5.6">How does it get the right</tspan><tspan x="0" y="26.6">value?</tspan></text></g></g> </svg></figure>
+<p>Every time your CPU writes to memory and your GPU reads from it — on the same APU, same SoC, same unified memory pool — there is a silent negotiation happening at nanosecond speed. Cache lines change state. Snoop probes traverse the fabric. Directories update. And somehow, after all of that, the GPU gets 42 instead of the stale 0 that main memory still holds.</p>
+<p>This post is about the silicon that makes that work.</p>
+<h2 id="part-1-cache-coherence-the-problem">Part 1: Cache Coherence — The Problem</h2>
+<p>Before we talk about fabrics, we need to understand what they solve. Here is the fundamental problem:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 844 427" width="844" height="427" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M275.92,56C275.92,78.75 81.81,78.75 81.81,101.5L81.81,107.5"/><path class="pele-marker" d="M81.81,114.5L78.45,106.5L85.17,106.5Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n2_0"><path d="M291.92,56C291.92,78.75 269.42,78.75 269.42,101.5L269.42,107.5"/><path class="pele-marker" d="M269.42,114.5L266.06,106.5L272.78,106.5Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n3_0"><path d="M411.2,56C411.2,78.75 433.7,78.75 433.7,101.5L433.7,107.5"/><path class="pele-marker" d="M433.7,114.5L430.34,106.5L437.06,106.5Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n4_0"><path d="M427.2,56C427.2,73.5 639.54,73.5 639.54,91L639.54,97"/><path class="pele-marker" d="M639.54,104L636.18,96L642.9,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n5_0"><path d="M639.54,191L639.54,232"/><path class="pele-marker" d="M639.54,239L636.18,231L642.9,231Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n5_n7_0"><path d="M589.94,305C589.94,322.5 539.21,322.5 539.21,340L539.21,346"/><path class="pele-marker" d="M539.21,353L535.85,345L542.57,345Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n5_n6_0"><path d="M689.14,305C689.14,322.5 739.86,322.5 739.86,340L739.86,346"/><path class="pele-marker" d="M739.86,353L736.5,345L743.22,345Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(351.56,32)"><rect x="-105.14" y="-24" width="210.29" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">The Coherence Problem</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(81.81,147.5)"><rect x="-73.81" y="-33" width="147.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Core A</tspan><tspan x="0" y="16.1">(L1: addr X = 0)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(269.42,147.5)"><rect x="-73.81" y="-33" width="147.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Core B</tspan><tspan x="0" y="16.1">(L1: addr X = 0)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(433.7,147.5)"><rect x="-50.46" y="-33" width="100.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">DRAM</tspan><tspan x="0" y="16.1">addr X: 0</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(639.54,147.5)"><rect x="-115.38" y="-43.5" width="230.75" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Core A writes</tspan><tspan x="0" y="5.6">42 to X (L1 now: 42, DRAM</tspan><tspan x="0" y="26.6">still: 0)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(639.54,272)"><rect x="-101.6" y="-33" width="203.2" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Core B reads X</tspan><tspan x="0" y="16.1">What value does it get?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(739.86,386)"><rect x="-95.54" y="-33" width="191.09" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Correct: 42</tspan><tspan x="0" y="16.1">(from Core A’s cache)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(539.21,386)"><rect x="-65.1" y="-33" width="130.21" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Stale: 0</tspan><tspan x="0" y="16.1">(from DRAM)</tspan></text></g></g> </svg></figure>
+<p>Without a coherence protocol, Core B reads 0 from DRAM — stale data. The CPU’s memory model breaks. Every multithreaded program becomes undefined behavior. This is not a theoretical problem; it is the reason your multi-core processor works at all.</p>
+<p>The solution is a <strong>cache coherence protocol</strong>: a set of rules that governs what happens when one cache writes to an address that other caches might also hold. Every core, every GPU compute unit, every accelerator that shares a memory space participates in this protocol.</p>
+<h2 id="part-2-moesi-the-five-state-protocol">Part 2: MOESI — The Five-State Protocol</h2>
+<p>AMD uses the <strong>MOESI</strong> protocol across its entire product line — Ryzen, EPYC, and APUs. It extends the simpler 4-state <strong>MESI</strong> protocol with a critical fifth state: <strong>Owned (O)</strong>.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1257 103" width="1257" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(120.69,51.5)"><rect x="-112.69" y="-43.5" width="225.38" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Modified (M)</tspan><tspan x="0" y="5.6">Dirty. Only copy. Can write</tspan><tspan x="0" y="26.6">silently.</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(377.18,51.5)"><rect x="-103.8" y="-43.5" width="207.6" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Owned (O)</tspan><tspan x="0" y="5.6">Dirty. Other caches may</tspan><tspan x="0" y="26.6">share. Owner must wri…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(619.01,51.5)"><rect x="-98.03" y="-43.5" width="196.06" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Exclusive (E)</tspan><tspan x="0" y="5.6">Clean. Only copy. Can</tspan><tspan x="0" y="26.6">upgrade to M silently.</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(865.3,51.5)"><rect x="-108.26" y="-43.5" width="216.51" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Shared (S)</tspan><tspan x="0" y="5.6">Clean. Other caches may</tspan><tspan x="0" y="26.6">hold copies. Read-onl…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1131.15,51.5)"><rect x="-117.6" y="-33" width="235.2" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Invalid (I)</tspan><tspan x="0" y="16.1">Not present. Stale or empty.</tspan></text></g></g> </svg></figure>
+<p>Here is what each state means in practice:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>State</th>
+<th>Dirty?</th>
+<th>Other copies?</th>
+<th>Can write silently?</th>
+<th>On eviction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M</strong> (Modified)</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Must write-back</td>
+</tr>
+<tr>
+<td><strong>O</strong> (Owned)</td>
+<td>Yes</td>
+<td>Yes (Shared copies)</td>
+<td>No</td>
+<td>Must write-back</td>
+</tr>
+<tr>
+<td><strong>E</strong> (Exclusive)</td>
+<td>No</td>
+<td>No</td>
+<td>Yes (upgrade to M)</td>
+<td>Silent drop</td>
+</tr>
+<tr>
+<td><strong>S</strong> (Shared)</td>
+<td>No</td>
+<td>Possibly</td>
+<td>No (invalidate first)</td>
+<td>Silent drop</td>
+</tr>
+<tr>
+<td><strong>I</strong> (Invalid)</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>No (must fetch)</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-the-owned-state-matters">Why the Owned State Matters</h3>
+<p>The <strong>Owned</strong> state is AMD’s secret weapon for producer-consumer workloads. Here is why.</p>
+<p>In a standard <strong>MESI</strong> protocol (used by ARM’s base implementation and many embedded designs), when Core A holds a Modified (dirty) line and Core B wants to read it:</p>
+<pre><code>MESI flow:
+1. Core B issues read request
+2. Core A must write-back dirty data to DRAM  ← costly
+3. Core A downgrades M → S
+4. Core B reads from DRAM                     ← costly
+5. Core B gets S state
+Total: 1 write-back + 1 DRAM read</code></pre>
+<p>In <strong>MOESI</strong>:</p>
+<pre><code>MOESI flow:
+1. Core B issues read request
+2. Core A transitions M → O (keeps dirty data)   ← no write-back!
+3. Core A sends dirty data directly to Core B     ← cache-to-cache
+4. Core B gets S state
+Total: 0 DRAM transactions</code></pre>
+<p>The savings are massive. A DRAM write-back costs ~80-90 ns on a typical DDR5 system. A cache-to-cache transfer over Infinity Fabric costs ~15-40 ns within the same CCD. For producer-consumer patterns — which describe approximately all multithreaded programs — MOESI eliminates the most expensive part of the coherence transaction.</p>
+<h3 id="intels-alternative-mesif">Intel’s Alternative: MESIF</h3>
+<p>Intel chose a different optimization. Instead of allowing dirty sharing (the O state), Intel added the <strong>Forward (F)</strong> state:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>State</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F</strong> (Forward)</td>
+<td>Clean. Designated responder for shared lines. Only one cache holds F at a time.</td>
+</tr>
+</tbody>
+</table>
+<p>When multiple cores share a cache line and a new core requests it, only the F-state cache responds. All other S-state caches stay silent. This eliminates redundant snoop responses without relaxing the rule that dirty data always has a single owner.</p>
+<p>The trade-off: MESIF avoids the complexity of dirty sharing but still requires write-backs when dirty lines are shared. MOESI eliminates those write-backs at the cost of more complex ownership tracking.</p>
+<h3 id="how-coherence-scales-snoop-filters-and-directories">How Coherence Scales: Snoop Filters and Directories</h3>
+<p>On a 4-core system, you can broadcast every coherence request to every core. It works. On a 128-core EPYC, broadcasting would saturate the interconnect.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1413 103" width="1413" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(105.58,51.5)"><rect x="-97.58" y="-43.5" width="195.17" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Broadcast Snooping</tspan><tspan x="0" y="5.6">(everyone hears every</tspan><tspan x="0" y="26.6">request)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(349.66,51.5)"><rect x="-106.49" y="-43.5" width="212.98" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Snoop Filter</tspan><tspan x="0" y="5.6">(targeted: only cores that</tspan><tspan x="0" y="26.6">might have the lin…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(590.62,51.5)"><rect x="-94.47" y="-43.5" width="188.94" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Directory-Based</tspan><tspan x="0" y="5.6">(home node tracks all</tspan><tspan x="0" y="26.6">sharers globally)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(820.86,51.5)"><rect x="-95.78" y="-33" width="191.55" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">4 cores: ~O(n²) traffic</tspan><tspan x="0" y="16.1">Fine for small SMP</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1056.01,51.5)"><rect x="-99.37" y="-43.5" width="198.74" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">8-64 cores: snoop filter</tspan><tspan x="0" y="5.6">Queries only relevant</tspan><tspan x="0" y="26.6">caches</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1299.86,51.5)"><rect x="-104.48" y="-43.5" width="208.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">64-128+ cores: directory</tspan><tspan x="0" y="5.6">Home node tracks exact</tspan><tspan x="0" y="26.6">sharing set per line</tspan></text></g></g> </svg></figure>
+<p>Modern AMD EPYC processors use a hybrid approach: <strong>MOESI with directory-based extensions</strong>. Each CCD maintains snoop-based MOESI coherence internally (fast, low-latency, ~8 cores sharing an L3). Cross-CCD traffic goes through the I/O Die’s directory structures, which track exactly which CCD holds each cache line. Instead of broadcasting to all CCDs, the directory sends targeted probes only to the relevant one.</p>
+<p>The result: ~15 ns intra-CCD coherence latency, ~80-150 ns cross-CCD coherence latency. The 10x penalty is the price of scaling beyond a single L3 domain.</p>
+<h2 id="part-3-infinity-fabric-amds-coherent-interconnect">Part 3: Infinity Fabric — AMD’s Coherent Interconnect</h2>
+<p>Infinity Fabric is not a bus. It is not a ring. It is a <strong>packet-switched network-on-chip</strong> that connects every component in an AMD processor. It has two independent planes:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1390 124" width="1390" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(123.8,62)"><rect x="-115.8" y="-43.5" width="231.6" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Scalable Data Fabric (SDF)</tspan><tspan x="0" y="5.6">• Cache line transfers •</tspan><tspan x="0" y="26.6">Memory read/write • …</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(395.6,62)"><rect x="-116" y="-54" width="232" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Scalable Control Fabric (S…</tspan><tspan x="0" y="-4.9">• Power management</tspan><tspan x="0" y="16.1">(DVFS) • Thermal</tspan><tspan x="0" y="37.1">monitorin…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(635.18,62)"><rect x="-83.58" y="-33" width="167.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CCD 0</tspan><tspan x="0" y="16.1">(8 Zen cores + L3)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(842.35,62)"><rect x="-83.58" y="-33" width="167.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CCD 1</tspan><tspan x="0" y="16.1">(8 Zen cores + L3)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1077.93,62)"><rect x="-111.99" y="-33" width="223.98" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">I/O Die</tspan><tspan x="0" y="16.1">(UMC × 2, PCIe, IF router)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1305.71,62)"><rect x="-75.79" y="-24" width="151.58" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">DDR5 Channels</text></g></g> </svg></figure>
+<h3 id="the-clock-triad-fclk-uclk-mclk">The Clock Triad: FCLK, UCLK, MCLK</h3>
+<p>Infinity Fabric performance depends on three clocks that must be kept in harmony:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Clock</th>
+<th>What it drives</th>
+<th>Typical Zen 4 speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FCLK</strong></td>
+<td>Infinity Fabric interconnect speed</td>
+<td>2000 MHz (IF 1:1 mode)</td>
+</tr>
+<tr>
+<td><strong>UCLK</strong></td>
+<td>Unified Memory Controller clock</td>
+<td>3000 MHz (DDR5-6000)</td>
+</tr>
+<tr>
+<td><strong>MCLK</strong></td>
+<td>DRAM bus clock</td>
+<td>3000 MHz (DDR5-6000, double data rate)</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>golden ratio</strong> for AMD systems has historically been FCLK:UCLK:MCLK at 1:1:1 — meaning the fabric, memory controller, and DRAM all run at the same base clock. When you overclock memory to DDR5-6400 (MCLK 3200, UCLK 3200) but leave FCLK at 2000, you enter <strong>2:1 mode</strong> — the fabric runs at half the memory speed. This introduces a latency penalty of roughly 8-12 ns per transaction because the slower fabric becomes the bottleneck for coherence traffic.</p>
+<p>Zen 5 relaxed this somewhat with better queue buffering, but the principle holds: <strong>fabric bandwidth gates everything</strong>.</p>
+<h3 id="the-iommu-and-heterogeneous-coherence">The IOMMU and Heterogeneous Coherence</h3>
+<p>On an AMD APU, the GPU is not just another PCIe device. It sits on the same Infinity Fabric as the CPU cores, sharing the same memory controller. But the GPU uses its own page tables, its own virtual memory space. How does it read data the CPU wrote?</p>
+<p>The <strong>IOMMU (I/O Memory Management Unit)</strong> bridges the gap:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1266 103" width="1266" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(110.93,51.5)"><rect x="-102.93" y="-43.5" width="205.86" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU</tspan><tspan x="0" y="5.6">(x86 page tables 4-level</tspan><tspan x="0" y="26.6">paging)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(368.34,51.5)"><rect x="-114.48" y="-33" width="228.96" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GPU (iGPU/RDNA)</tspan><tspan x="0" y="16.1">(GPU page tables via ATS)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(637.24,51.5)"><rect x="-114.42" y="-43.5" width="228.85" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">IOMMU</tspan><tspan x="0" y="5.6">• Translates GPU VA → PA</tspan><tspan x="0" y="26.6">• Enforces access pe…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(908.81,51.5)"><rect x="-117.14" y="-33" width="234.29" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">infinity Fabric</tspan><tspan x="0" y="16.1">(MOESI coherence domain)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1161.76,51.5)"><rect x="-95.81" y="-43.5" width="191.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Unified DRAM</tspan><tspan x="0" y="5.6">(one physical address</tspan><tspan x="0" y="26.6">space)</tspan></text></g></g> </svg></figure>
+<p>The key technology is <strong>ATS (Address Translation Services)</strong>. Without ATS, the GPU would need the CPU to translate every address for it — a round-trip that kills performance. With ATS, the GPU’s IOMMU caches translations locally. The GPU requests a translation once, caches it in its own ATC (Address Translation Cache), and uses it for subsequent accesses.</p>
+<p>But ATS alone does not solve coherence. The IOMMU also participates in the MOESI protocol: when the GPU reads an address through the IOMMU, the IOMMU issues a coherence probe on Infinity Fabric. If the CPU holds that line in Modified state, the probe triggers a cache-to-cache transfer — just like a CPU-to-CPU coherence transaction.</p>
+<p>This is what makes an APU fundamentally different from a discrete GPU. On a discrete GPU:</p>
+<ul>
+<li>CPU writes to host DRAM (local, fast)</li>
+<li>GPU needs that data: <strong>PCIe copy</strong> from host DRAM to GPU VRAM (32 GB/s over PCIe 4.0 x16)</li>
+<li>GPU reads from VRAM (local, fast)</li>
+<li>Total latency: <strong>~10 µs for the DMA transfer alone</strong></li>
+</ul>
+<p>On an APU:</p>
+<ul>
+<li>CPU writes to unified DRAM (local, fast)</li>
+<li>GPU reads from unified DRAM (local, fast, zero-copy)</li>
+<li>The IOMMU + Infinity Fabric handle address translation and coherence in hardware</li>
+<li>Total latency: <strong>~100 ns</strong> for the coherence probe + DRAM access</li>
+</ul>
+<p>That is a <strong>100x latency improvement</strong> for cross-engine data sharing. No PCIe bus. No DMA engine. No separate VRAM pool. Just a coherence probe on the fabric.</p>
+<h2 id="part-4-apples-approach-the-ultrafusion-monolith">Part 4: Apple’s Approach — The UltraFusion Monolith</h2>
+<p>Apple took a fundamentally different architectural bet. Instead of chiplets connected by a packet-switched fabric, Apple builds <strong>massive monolithic SoCs</strong> and, when they need more silicon than a single reticle limit allows, they fuse two dies with <strong>UltraFusion</strong>.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1758 103" width="1758" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(102.46,51.5)"><rect x="-94.46" y="-33" width="188.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Apple M-Series Ultra</tspan><tspan x="0" y="16.1">(Two Max dies fused)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(337.62,51.5)"><rect x="-100.69" y="-33" width="201.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">AMD Ryzen / EPYC</tspan><tspan x="0" y="16.1">(Multiple chiplets on IF)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(576.34,51.5)"><rect x="-98.03" y="-43.5" width="196.06" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">UltraFusion Interposer</tspan><tspan x="0" y="5.6">Silicon bridge 2.5 TB/s</tspan><tspan x="0" y="26.6">bidirectional Cross-d…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(822.42,51.5)"><rect x="-108.05" y="-43.5" width="216.1" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">infinity Fabric IFOP</tspan><tspan x="0" y="5.6">Substrate traces ~50-100</tspan><tspan x="0" y="26.6">GB/s per link Cross-…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1061.82,51.5)"><rect x="-91.35" y="-33" width="182.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Die 0</tspan><tspan x="0" y="16.1">(CPU + GPU + SLC)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1284.52,51.5)"><rect x="-91.35" y="-33" width="182.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Die 1</tspan><tspan x="0" y="16.1">(CPU + GPU + SLC)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1457.87,51.5)"><rect x="-42" y="-24" width="84" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">CCD 0</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1581.87,51.5)"><rect x="-42" y="-24" width="84" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">CCD 1</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1706.77,51.5)"><rect x="-42.9" y="-24" width="85.79" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">I/O Die</text></g></g> </svg></figure>
+<p>The difference is physical, not just philosophical:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Apple UltraFusion</th>
+<th>AMD Infinity Fabric (Chiplet)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Physical medium</strong></td>
+<td>Silicon interposer embedded in package</td>
+<td>Substrate traces (PCB-like routing)</td>
+</tr>
+<tr>
+<td><strong>Bandwidth</strong></td>
+<td>~2.5 TB/s bidirectional</td>
+<td>~50-100 GB/s per IFOP link</td>
+</tr>
+<tr>
+<td><strong>Cross-die latency</strong></td>
+<td>Near-zero (nanoseconds)</td>
+<td>~80-150 ns</td>
+</tr>
+<tr>
+<td><strong>OS view</strong></td>
+<td>Single monolithic processor</td>
+<td>NUMA nodes (multiple L3 domains)</td>
+</tr>
+<tr>
+<td><strong>Coherence scope</strong></td>
+<td>Single coherence domain</td>
+<td>Directory-based across CCDs</td>
+</tr>
+<tr>
+<td><strong>Memory model</strong></td>
+<td>True UMA (uniform access)</td>
+<td>NUMA (non-uniform, local vs remote)</td>
+</tr>
+<tr>
+<td><strong>Max scale</strong></td>
+<td>2 dies (Ultra)</td>
+<td>8-12 CCDs per socket, multi-socket</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-system-level-cache-slc">The System Level Cache (SLC)</h3>
+<p>Both architectures converge on a critical insight: <strong>you need a massive shared last-level cache to keep coherence traffic off the fabric</strong>. Apple calls it the System Level Cache. AMD calls it Infinity Cache (on RDNA GPUs) and the shared L3 per CCD (on Zen CPUs).</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 616 352" width="616" height="352" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n1_n3_0"><path d="M297.88,95L297.88,136"/><path class="pele-marker" d="M297.88,143L294.52,135L301.24,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M528.85,95C528.85,112.5 352.54,112.5 352.54,130L352.54,136"/><path class="pele-marker" d="M352.54,143L349.18,135L355.9,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n0_n3_0"><path d="M76.69,95C76.69,112.5 243.22,112.5 243.22,130L243.22,136"/><path class="pele-marker" d="M243.22,143L239.86,135L246.58,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M297.88,230L297.88,271"/><path class="pele-marker" d="M297.88,278L294.52,270L301.24,270Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(76.69,62)"><rect x="-68.69" y="-33" width="137.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Neural Engine</tspan><tspan x="0" y="16.1">(local SRAM)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(297.88,51.5)"><rect x="-112.5" y="-43.5" width="225.01" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU Cores</tspan><tspan x="0" y="5.6">(L1: 64 KB I + 64 KB D L2:</tspan><tspan x="0" y="26.6">1 MB per core)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(528.85,62)"><rect x="-78.46" y="-33" width="156.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GPU Cores</tspan><tspan x="0" y="16.1">(local L1 caches)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(297.88,186.5)"><rect x="-106.66" y="-43.5" width="213.31" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">System Level Cache</tspan><tspan x="0" y="5.6">(8-96 MB shared SRAM)</tspan><tspan x="0" y="26.6">Exclusive with CPU cac…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(297.88,311)"><rect x="-64.24" y="-33" width="128.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">LPDDR5X</tspan><tspan x="0" y="16.1">(unified pool)</tspan></text></g></g> </svg></figure>
+<p>The SLC is the coherence traffic sponge. When the GPU reads a texture that the CPU just wrote, the data is often still in the SLC — no DRAM access needed. When the Neural Engine loads model weights, they sit in the SLC, shared by all engines. The SLC hit rate directly determines how much coherence traffic reaches DRAM.</p>
+<p>Apple’s SLC is <strong>exclusive</strong> with respect to CPU caches: data evicted from L2 goes to the SLC, not duplicated. This avoids wasting cache capacity on redundant copies. The trade-off is slightly higher latency on L2 miss → SLC fill, but the capacity win is worth it for shared workloads.</p>
+<h2 id="part-5-the-coherence-tax">Part 5: The Coherence Tax</h2>
+<p>Unified memory is not free. Every cross-engine access pays a coherence tax:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1383 103" width="1383" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(86.46,51.5)"><rect x="-78.46" y="-33" width="156.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">AMD APU</tspan><tspan x="0" y="16.1">(Ryzen 7 7730U)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(290.28,51.5)"><rect x="-85.35" y="-33" width="170.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Discrete GPU</tspan><tspan x="0" y="16.1">(RTX 4060 + CPU)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(499.86,51.5)"><rect x="-84.22" y="-33" width="168.45" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Apple M4 Pro</tspan><tspan x="0" y="16.1">(UltraFusion UMA)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(739.44,51.5)"><rect x="-115.36" y="-43.5" width="230.72" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Zero-copy:</tspan><tspan x="0" y="5.6">GPU reads CPU buffer</tspan><tspan x="0" y="26.6">Coherence probe: ~15 ns …</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1003.74,51.5)"><rect x="-108.94" y="-43.5" width="217.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">PCIe copy:</tspan><tspan x="0" y="5.6">DMA to staging buffer: ~2</tspan><tspan x="0" y="26.6">µs PCIe transfer: ~…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1263.58,51.5)"><rect x="-110.91" y="-43.5" width="221.82" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">SLC-hit zero-copy:</tspan><tspan x="0" y="5.6">SLC hit (CPU wrote here):</tspan><tspan x="0" y="26.6">~5 ns GPU reads fro…</tspan></text></g></g> </svg></figure>
+<p>The numbers tell the story:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Latency</th>
+<th>Bandwidth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APU: CPU → GPU (zero-copy, MOESI)</td>
+<td>~100 ns</td>
+<td>~51 GB/s (DDR5-6400)</td>
+</tr>
+<tr>
+<td>Apple M4: CPU → GPU (SLC hit)</td>
+<td>~15 ns</td>
+<td>~120 GB/s (LPDDR5X)</td>
+</tr>
+<tr>
+<td>Apple M4: CPU → GPU (SLC miss)</td>
+<td>~100 ns</td>
+<td>~120 GB/s</td>
+</tr>
+<tr>
+<td>Discrete: CPU → GPU (PCIe 4.0 x16)</td>
+<td>~12 µs</td>
+<td>~32 GB/s</td>
+</tr>
+<tr>
+<td>Discrete: CPU → GPU (PCIe 5.0 x16)</td>
+<td>~10 µs</td>
+<td>~64 GB/s</td>
+</tr>
+</tbody>
+</table>
+<p>The latency gap is <strong>100-800x</strong> in favor of unified memory. The bandwidth comparison is more nuanced — DDR5-6400 at 51 GB/s shared across CPU and GPU can be a bottleneck compared to dedicated 272 GB/s GDDR6X on a discrete GPU. But for workloads where the CPU and GPU trade data back and forth (inference pipelines, video processing, ML training orchestration), the zero-copy advantage dominates.</p>
+<h2 id="the-bottom-line">The Bottom Line</h2>
+<p>Cache coherence is not an implementation detail. It is the <strong>architectural foundation</strong> that makes unified memory possible. MOESI’s Owned state eliminates write-backs when sharing dirty data. Infinity Fabric’s packet-switched SDF routes coherence probes at nanosecond speeds. Apple’s UltraFusion interposer makes cross-die coherence nearly free. The SLC absorbs coherence traffic before it hits DRAM.</p>
+<p>The APU in my laptop — a Ryzen 7 7730U — runs the same MOESI protocol as a 128-core EPYC server. The same state machine. The same five letters. Just scaled down to a single die where cross-CCD directory lookups don’t exist because there is only one CCD.</p>
+<p>Next time you pass a pointer from CPU to GPU on an APU and it just works, remember: a coherence probe traversed the fabric, a cache line changed state from Modified to Owned, a snoop filter decided who to notify, and somewhere in the IOMMU, an address was translated from GPU virtual to physical. All in under 100 nanoseconds.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

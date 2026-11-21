@@ -371,6 +371,7 @@ test/
   tools-test.lisp      CSV handling and generic analyzer behavior
   iam-test.lisp        IAM/PAM analyzer behavior and risk thresholds
   coherence-test.lisp  Registry, documentation, workflow, and module agreement
+  site-test.lisp       Published-tree contract: shell, links, Pages files
   run-tests.lisp       Test entry point used by CI
 data/                 Sample CSV inputs for all twelve commands
 run.lisp              Development CLI entry point
@@ -383,3 +384,34 @@ is handled in one place, rows preserve insertion order, and every report has
 stable key ordering. Exact CSV end-of-input behavior, tied rounding, identifier
 collisions, and policy boundaries are covered by tests rather than left to
 implementation defaults.
+
+---
+
+## The site in the same repository
+
+nurazhar.com is built here too: one SBCL process, no other runtime on the
+build path. `bin/site build` renders `site/posts/*.md` into `docs/`, which
+GitHub Pages serves at nurazhar.com.
+
+```sh
+bin/site build     # posts -> docs/ (no node, no pandoc, no network)
+bin/site check     # nine gates: links, dates, neutral, IP leak, PDPA, spelling
+bin/site doctor    # repository health
+```
+
+| Path | Role |
+|---|---|
+| `site/src/` | the generator: `matcher.lisp` (regular expressions), `json.lisp`, `markdown.lisp` (Markdown writer plus frontmatter), `templates.lisp`, `feeds.lisp`, `build.lisp` |
+| `site/gates/` | content gates, run by `bin/site check` |
+| `site/posts/` | 239 Markdown sources, 177 published |
+| `site/assets/` | stylesheet, vendored HTMX, committed diagram SVGs, redirect table |
+| `docs/` | the published tree: pages, fragments, redirect stubs, feeds, `llms.txt`, `build.json` |
+
+The generator depends on `uiop` alone. `cl-ppcre` and `yason` are replaced by
+`site/src/matcher.lisp` and `site/src/json.lisp`, so a checkout builds with
+SBCL and ASDF and nothing else. Diagrams are pre-rendered SVG committed under
+`site/assets/diagrams/`; `bin/site render-diagrams` refreshes them offline
+with node, and is the only command that needs it.
+
+`docs/` is committed: GitHub Pages publishes the branch, so the tree is the
+deploy record and `docs/build.json` names the commit that produced it.

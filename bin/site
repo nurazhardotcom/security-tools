@@ -1,0 +1,16 @@
+#!/usr/bin/env -S sbcl --script
+;;;; bin/site — the site build entry point. SBCL + ASDF + UIOP only.
+(require :asdf)
+(let* ((self (or *load-truename* (truename "bin/site")))
+       (bin (uiop:pathname-directory-pathname self))
+       (root (merge-pathnames "../" bin)))
+  (asdf:load-asd (merge-pathnames "security-tools.asd" root))
+  (handler-case
+      (progn
+        (asdf:load-system "security-tools/site-gates")
+        (uiop:chdir root)
+        (uiop:quit (funcall (symbol-function (find-symbol "MAIN" :nurazhar.site))
+                             (uiop:command-line-arguments))))
+    (error (e)
+      (format *error-output* "site: ~A~%" e)
+      (uiop:quit 1))))

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1943 103" width="1943" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(90.46,51.5)"><rect x="-82.46" y="-43.5" width="164.93" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Me</tspan><tspan x="0" y="5.6">(CachyOS
+/ KDE
+/</tspan><tspan x="0" y="26.6">Wayland)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(310.06,51.5)"><rect x="-97.14" y="-33" width="194.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Wait
+State</tspan><tspan x="0" y="16.1">(build / compile /
+paru)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(540.77,51.5)"><rect x="-93.57" y="-43.5" width="187.14" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">4-Desktop
+Cognitive</tspan><tspan x="0" y="5.6">Firewa…</tspan><tspan x="0" y="26.6">(KWin
+Special
+Rules)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(782.14,51.5)"><rect x="-107.81" y="-43.5" width="215.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Desktop
+1: DEV</tspan><tspan x="0" y="5.6">Konsole, Neovim, fish
+No</tspan><tspan x="0" y="26.6">browser
+allowed</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1045.31,51.5)"><rect x="-115.36" y="-43.5" width="230.72" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Desktop
+2: WEB</tspan><tspan x="0" y="5.6">Firefox (docs, localhost)
+No</tspan><tspan x="0" y="26.6">editor
+allowed</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1315.61,51.5)"><rect x="-114.94" y="-43.5" width="229.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Desktop
+3: OPS</tspan><tspan x="0" y="5.6">btop, journalctl, deploy
+logs</tspan><tspan x="0" y="26.6">No comms
+allowed</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1582.8,51.5)"><rect x="-112.26" y="-43.5" width="224.51" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Desktop
+4: COM</tspan><tspan x="0" y="5.6">Slack, Signal, email
+Muted</tspan><tspan x="0" y="26.6">during
+flow</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1834.86,51.5)"><rect x="-99.81" y="-33" width="199.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Sequential
+Execution</tspan><tspan x="0" y="16.1">(single-threaded
+focus)</tspan></text></g></g>
+</svg>

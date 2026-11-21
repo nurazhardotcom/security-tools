@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Your Agent Fleet Needs a Sheepdog — A Personal IAM Control Plane — nurazhar.com</title><meta content="When one assistant becomes dozens of sub-agents, the architecture breaks without a control plane. The sheepdog pattern — a personal IAM/PAM layer — is how you keep a fleet safe." name="description" /><link href="https://nurazhar.com/personal-agent-iam-sheepdog" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Your Agent Fleet Needs a Sheepdog — A Personal IAM Control Plane — nurazhar.com" property="og:title" /><meta content="When one assistant becomes dozens of sub-agents, the architecture breaks without a control plane. The sheepdog pattern — a personal IAM/PAM layer — is how you keep a fleet safe." property="og:description" /><meta content="https://nurazhar.com/personal-agent-iam-sheepdog" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Your Agent Fleet Needs a Sheepdog — A Personal IAM Control Plane — nurazhar.com" name="twitter:title" /><meta content="When one assistant becomes dozens of sub-agents, the architecture breaks without a control plane. The sheepdog pattern — a personal IAM/PAM layer — is how you keep a fleet safe." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Your Agent Fleet Needs a Sheepdog — A Personal IAM Control Plane","description":"When one assistant becomes dozens of sub-agents, the architecture breaks without a control plane. The sheepdog pattern — a personal IAM/PAM layer — is how you keep a fleet safe.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/personal-agent-iam-sheepdog"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Your Agent Fleet Needs a Sheepdog — A Personal IAM Control Plane</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-ai-agents">ai-agents</a><a class="post-tag" href="tag-identity">identity</a><a class="post-tag" href="tag-iam">iam</a><a class="post-tag" href="tag-pam">pam</a><a class="post-tag" href="tag-nhi">nhi</a><a class="post-tag" href="tag-security">security</a><a class="post-tag" href="tag-zero-trust">zero-trust</a><a class="post-tag" href="tag-mcp">mcp</a></span></div></header><div class="post-content"><p>The moment my butler had to spawn a scraper, a scheduler, and a payment bot at the same time, I felt the architecture snap. One assistant is fine. A dozen autonomous agents is a different species of problem — and nobody hands you the manual.</p>
+<p>The fix turns out to be an old idea wearing new clothes: <strong>a personal IAM/PAM control plane</strong>. One root authority that mints credentials, checks permissions, and can kill access at machine speed. Think of it as the sheepdog that keeps a hundred wolves in a working line.</p>
+<h2 id="the-bottleneck">The Bottleneck</h2>
+<p>The problem isn’t the agents. It’s the <strong>credential explosion</strong> — every sub-agent needs its own token, key, and session state, and you cannot hand out master keys like candy.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1043 82" width="1043" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(40.23,41)"><rect x="-32.23" y="-24" width="64.46" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">You</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(176.7,41)"><rect x="-64.24" y="-24" width="128.48" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Browsing bot</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(356.3,41)"><rect x="-75.35" y="-24" width="150.7" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Finance scraper</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(525.66,41)"><rect x="-54.02" y="-24" width="108.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Scheduler</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(694.14,41)"><rect x="-74.46" y="-24" width="148.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Execution script</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(921.76,41)"><rect x="-113.15" y="-33" width="226.3" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">API keys, tokens, sessions</tspan><tspan x="0" y="16.1">minted by hand</tspan></text></g></g> </svg></figure>
+<p>Every edge is a secret you manage manually. Scale past a handful and the <strong>blast radius</strong> becomes the problem: one leaked key is one leaked everything.</p>
+<h2 id="the-sheepdog">The Sheepdog</h2>
+<p>The answer is a single root authority between you and the fleet. Four layers, each with one job:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1029 103" width="1029" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(123.81,51.5)"><rect x="-115.81" y="-33" width="231.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Root identity (human)</tspan><tspan x="0" y="16.1">Master keys / hardware key</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(390.1,51.5)"><rect x="-110.49" y="-33" width="220.98" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">The sheepdog</tspan><tspan x="0" y="16.1">Agent IAM / PAM daemon</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(647.06,51.5)"><rect x="-106.47" y="-33" width="212.94" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">The fleet</tspan><tspan x="0" y="16.1">Task-specific sub-agents</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(906.91,51.5)"><rect x="-113.38" y="-43.5" width="226.75" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Access control</tspan><tspan x="0" y="5.6">ReBAC + ephemeral token</tspan><tspan x="0" y="26.6">mint</tspan></text></g></g> </svg></figure>
+<p>The sheepdog <strong>never gives a sub-agent the master key</strong>. It mints short-lived, least-privilege credentials and logs every action. You hold the root; the fleet never touches it.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Component</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Root identity</strong></td>
+<td>Master keys / hardware key</td>
+<td>The ultimate root of trust</td>
+</tr>
+<tr>
+<td><strong>Sheepdog</strong></td>
+<td>Controller daemon</td>
+<td>Orchestrate, govern, log, revoke</td>
+</tr>
+<tr>
+<td><strong>The fleet</strong></td>
+<td>Sub-agents</td>
+<td>Do the work with scoped power</td>
+</tr>
+<tr>
+<td><strong>Access control</strong></td>
+<td>ReBAC + token mint</td>
+<td>Decide, mint, expire</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-a-credential-gets-minted">How a Credential Gets Minted</h2>
+<p>The interesting part is the handshake. A sub-agent never asks you for permission — it asks the sheepdog, and the sheepdog answers with a <strong>just-in-time credential</strong>:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 135 64" width="135" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(67.34,32)"><rect x="-59.34" y="-24" width="118.69" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">D2 diagram</text></g></g> </svg></figure>
+<p>Every token carries a <strong>time-to-live</strong>, a scope, and an audit ID. When the task ends — or the agent misbehaves — the sheepdog kills it instantly. No orphaned keys, no standing access.</p>
+<h2 id="relationships-not-roles">Relationships, Not Roles</h2>
+<p>Enterprise IAM runs on roles. Agent fleets run better on <strong>relationship-based access control (ReBAC)</strong> — the model Google’s Zanzibar made famous, now open source in OpenFGA and Ory Keto.</p>
+<p>The difference is the question you ask. RBAC asks “what role does this agent have?” ReBAC asks “what is this agent’s <em>relationship</em> to the resource?”</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 852 64" width="852" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(61.14,32)"><rect x="-53.14" y="-24" width="106.27" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">sheepdog</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(202.95,32)"><rect x="-48.68" y="-24" width="97.36" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">calendar</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(344.31,32)"><rect x="-52.68" y="-24" width="105.36" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">payments</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(519.02,32)"><rect x="-82.02" y="-24" width="164.05" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Bot_B (scheduler)</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(742.19,32)"><rect x="-101.15" y="-24" width="202.3" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Bot_A (sheepdog child)</text></g></g> </svg></figure>
+<p>The classic rule from the brief: <strong>Bot_B can read the calendar, but cannot execute payments unless Bot_A co-signs.</strong> That’s a relationship tuple, not a role assignment — and it’s exactly the granularity a fleet needs.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Question</th>
+<th>Fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>What role?</td>
+<td>Humans, stable org charts</td>
+</tr>
+<tr>
+<td><strong>ABAC</strong></td>
+<td>What attributes?</td>
+<td>Static policy, data classification</td>
+</tr>
+<tr>
+<td><strong>ReBAC</strong></td>
+<td>What relationship?</td>
+<td>Agents, delegated chains, dynamic grants</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-three-hard-problems">The Three Hard Problems</h2>
+<p>The tooling exists — MCP for the protocol, DIDs and verifiable credentials for the crypto, OpenFGA and Ory Keto for the policy engine. The frontier is in three places nobody has fully solved:</p>
+<h3 id="section-1-multi-hop-delegation-tracing">1. Multi-hop Delegation Tracing</h3>
+<p>Master bot tells Bot_A to plan a flight. Bot_A spawns Bot_B to scrape prices. Who authorized what, down the chain — <strong>without leaking credentials at each hop</strong>? The audit trail must reconstruct intent, not just actions.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 718 82" width="718" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(63.79,41)"><rect x="-55.79" y="-24" width="111.58" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Master bot</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(233.61,41)"><rect x="-74.02" y="-24" width="148.05" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Bot_A (planner)</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(421.65,41)"><rect x="-74.02" y="-24" width="148.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Bot_B (scraper)</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(622.38,41)"><rect x="-86.71" y="-33" width="173.42" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Delegation chain</tspan><tspan x="0" y="16.1">hashed + anchored</tspan></text></g></g> </svg></figure>
+<h3 id="section-2-the-credential-zero-dilemma">2. The Credential-Zero Dilemma</h3>
+<p>A bot needs some boot token just to talk to the local daemon — before it has earned any task permission. <strong>Bootstrap trust is the unsolved chicken-and-egg</strong>: every agent fleet papers over it differently, and none cleanly.</p>
+<h3 id="section-3-session-revocation-at-machine-speed">3. Session Revocation at Machine Speed</h3>
+<p>A sub-agent hits an execution loop or a prompt injection. The sheepdog must kill its ephemeral tokens <strong>instantly, across every environment it touched</strong> — the PAM break-glass discipline, applied at agent speed. This is where privileged access management meets agent governance, and where your CyberArk instincts transfer directly.</p>
+<h2 id="what-exists-today">What Exists Today</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Open source</th>
+<th>Maturity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocol</td>
+<td><strong>MCP</strong> (Anthropic, OSS)</td>
+<td>Shipping, fast-moving</td>
+</tr>
+<tr>
+<td>Credential backbone</td>
+<td><strong>W3C DIDs + Verifiable Credentials</strong></td>
+<td>Mature spec</td>
+</tr>
+<tr>
+<td>Policy engine</td>
+<td><strong>OpenFGA, Ory Keto, SpiceDB</strong> (Zanzibar model)</td>
+<td>Production-grade</td>
+</tr>
+<tr>
+<td>Personal agent IAM</td>
+<td>Nothing complete yet</td>
+<td><strong>The gap</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That last row is the opportunity. Enterprise vendors are racing on the enterprise side; the <strong>personal, local-first control plane</strong> is still under active development by a handful of builders. Which means the people who figure out the three hard problems get to define the pattern.</p>
+<h2 id="the-takeaway">The Takeaway</h2>
+<p>Your fleet doesn’t need more trust — it needs <strong>one place that decides, mints, and revokes</strong>. Build the sheepdog, hold the root keys yourself, and let every agent earn its access one scoped, short-lived token at a time. That’s the whole discipline, and it’s the same one privileged access management taught us decades ago — just pointed at a hundred agents instead of a hundred humans.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

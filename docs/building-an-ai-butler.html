@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Building an AI Butler: A Post-Mortem From Inside the Architecture — nurazhar.com</title><meta content="I shipped a Hermes-class personal AI butler in Clojure/Babashka. Five risks hit me while building. Three had architectural fixes. Two did not. Vector at the end." name="description" /><link href="https://nurazhar.com/building-an-ai-butler" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Building an AI Butler: A Post-Mortem From Inside the Architecture — nurazhar.com" property="og:title" /><meta content="I shipped a Hermes-class personal AI butler in Clojure/Babashka. Five risks hit me while building. Three had architectural fixes. Two did not. Vector at the end." property="og:description" /><meta content="https://nurazhar.com/building-an-ai-butler" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Building an AI Butler: A Post-Mortem From Inside the Architecture — nurazhar.com" name="twitter:title" /><meta content="I shipped a Hermes-class personal AI butler in Clojure/Babashka. Five risks hit me while building. Three had architectural fixes. Two did not. Vector at the end." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Building an AI Butler: A Post-Mortem From Inside the Architecture","description":"I shipped a Hermes-class personal AI butler in Clojure/Babashka. Five risks hit me while building. Three had architectural fixes. Two did not. Vector at the end.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/building-an-ai-butler"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Building an AI Butler: A Post-Mortem From Inside the Architecture</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-ai">ai</a><a class="post-tag" href="tag-agents">agents</a><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-hermes-agent">hermes-agent</a><a class="post-tag" href="tag-post-mortem">post-mortem</a><a class="post-tag" href="tag-self-hosting">self-hosting</a></span></div></header><div class="post-content"><p>If a senior engineer pulled me aside and told me “you’re going to build
+your own personal AI agent,” I’d ask one question before I’d let them
+go: <strong>what’s the substrate?</strong></p>
+<p>The wrong answer is “let me figure that out later.” Because the
+substrate decides everything downstream: startup cost, distribution
+shape, library reach, threading model, debugging surface, deployment
+shape, and whether sub-agent fan-out is cheap or expensive.</p>
+<p>Here’s the substrate I picked, the five risks that hit me while
+building on it, and the three that are bullet-shaped fixes you can ship
+this week.</p>
+<h2 id="the-substrate-clojure-on-babashka-single-binary-2-ms-startup">The substrate: Clojure on Babashka, single binary, ~2 ms startup</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td>Clojure, ~95% of the language surface</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Babashka 1.4 (GraalVM native image, single binary)</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>~2 ms cold, no JVM tuning, no classpath contention</td>
+</tr>
+<tr>
+<td>Concurrency model</td>
+<td>core.async channels + future for sub-agent fan-out</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>one <code>butler</code> script + <code>src/butler/*.clj</code> tree</td>
+</tr>
+<tr>
+<td>Native libs you get</td>
+<td>http-client, fs, httpkit, cheshire, jsoup, sci, nrepl</td>
+</tr>
+</tbody>
+</table>
+<p>The trade-off you’re paying: no arbitrary JVM libraries (no JDBC, no
+Kafka client, no Quartz). Anything not in the bundle gets shelled out.
+For my FTS5 use case, that means a Python bridge
+(<code>scripts/sqlite_bridge.py</code>) the butler calls via
+<code>clojure.java.shell/sh</code>. Yes, Python. Believe it.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 587 497" width="587" height="497" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_cli_router_0"><path d="M60.68,74C60.68,91.5 196.27,91.5 196.27,109L196.27,115"/><path class="pele-marker" d="M196.27,122L192.91,114L199.63,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_repl_router_0"><path d="M212.27,74L212.27,115"/><path class="pele-marker" d="M212.27,122L208.91,114L215.63,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_tg_router_0"><path d="M362.97,74C362.97,91.5 236.95,91.5 236.95,109L236.95,115"/><path class="pele-marker" d="M236.95,122L233.59,114L240.31,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_router_tools_0"><path d="M200.94,188C200.94,241.75 133.15,241.75 133.15,295.5L133.15,301.5"/><path class="pele-marker" d="M133.15,308.5L129.79,300.5L136.51,300.5Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_tools_memory_0"><path d="M133.15,374.5L133.15,415.5"/><path class="pele-marker" d="M133.15,422.5L129.79,414.5L136.51,414.5Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_router_naraya_0"><path d="M228.95,188C228.95,212.8 240.73,228 259.95,228C279.18,228 290.96,238.64 290.96,256L290.96,301.5"/><path class="pele-marker" d="M290.96,308.5L287.6,300.5L294.32,300.5Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_router_openrouter_0"><path d="M244.95,188C244.95,205.36 282.24,216 343.08,216C403.92,216 441.2,231.2 441.2,256L441.2,301.5"/><path class="pele-marker" d="M441.2,308.5L437.84,300.5L444.56,300.5Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_router_naraya_0"><rect x="267.9" y="258" width="46.12" height="21" rx="3" fill="var(--_bg)"/><text x="290.96" y="273.4" text-anchor="middle">POST</text></g><g class="pele-edge-label" data-id="L_router_openrouter_0"><rect x="418.14" y="258" width="46.12" height="21" rx="3" fill="var(--_bg)"/><text x="441.2" y="273.4" text-anchor="middle">POST</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="cli" transform="translate(60.68,41)"><rect x="-52.68" y="-33" width="105.36" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CLI butler</tspan><tspan x="0" y="16.1">gateway</tspan></text></g><g class="pele-node pele-shape-rect" data-id="router" transform="translate(218.94,155)"><rect x="-70.01" y="-33" width="140.02" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">LLM router</tspan><tspan x="0" y="16.1">priority failover</tspan></text></g><g class="pele-node pele-shape-rect" data-id="naraya" transform="translate(290.96,341.5)"><rect x="-48.67" y="-33" width="97.34" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Naraya</tspan><tspan x="0" y="16.1">priority 1</tspan></text></g><g class="pele-node pele-shape-rect" data-id="repl" transform="translate(212.27,41)"><rect x="-58.91" y="-33" width="117.82" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">REPL 1667</tspan><tspan x="0" y="16.1">gateway</tspan></text></g><g class="pele-node pele-shape-rect" data-id="tools" transform="translate(133.15,341.5)"><rect x="-69.14" y="-33" width="138.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Tool registry</tspan><tspan x="0" y="16.1">spec validated</tspan></text></g><g class="pele-node pele-shape-rect" data-id="openrouter" transform="translate(441.2,341.5)"><rect x="-61.58" y="-33" width="123.15" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">OpenRouter</tspan><tspan x="0" y="16.1">priority 2</tspan></text></g><g class="pele-node pele-shape-rect" data-id="tg" transform="translate(362.97,41)"><rect x="-51.78" y="-33" width="103.57" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Telegram</tspan><tspan x="0" y="16.1">gateway</tspan></text></g><g class="pele-node pele-shape-rect" data-id="memory" transform="translate(133.15,455.5)"><rect x="-66.9" y="-33" width="133.79" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Memory store</tspan><tspan x="0" y="16.1">sqlite</tspan></text></g><g class="pele-node pele-shape-rect" data-id="ollama" transform="translate(516.76,50)"><rect x="-62.01" y="-24" width="124.02" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Ollama local</text></g></g> </svg></figure>
+<p>The line that matters more than the others: the dashed boundary around
+<code>external</code>. Everything inside that boundary is local, single-binary,
+audit-friendly, offline-tolerant. Everything outside is a network call
+you’ve delegated.</p>
+<h2 id="the-five-risks">The five risks</h2>
+<p>I’m going to walk through them in order of how much they actually hurt
+me while building, not in order of glamour.</p>
+<h3 id="risk-1-stateless-persistence-the-unsolved-problem">Risk 1: stateless persistence (the unsolved problem)</h3>
+<p><strong>The symptom.</strong> You’re at the kitchen counter on Tuesday morning.
+You’re paying 2,000 dollars to fix a water heater. Ask your butler
+“can I afford it?” Your butler has no idea what you discussed on
+Friday. The discretionary cash calculation that worked Friday morning
+is unreachable on Tuesday morning. Every session is a first date.</p>
+<p><strong>Why it bites.</strong> A butler with no memory of yesterday is a chatbot.
+You feel the friction immediately: the third day in a row you stop
+trusting the answer because the context that produced it is gone. You
+cave, fall back to “let me check the spreadsheet,” and the butler
+becomes unused.</p>
+<p><strong>The architectural fix.</strong> Persist the volatile tier to a single EDN
+bundle at session close, load it on session open. Pin yesterday’s
+summary into today’s volatile tier so the LLM sees it from message
+one.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1159 336" width="1159" height="336" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-clusters"><g class="pele-cluster" data-id="morning"><rect x="752.9" y="114" width="397.84" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="818.47" y="139.6" text-anchor="middle">Morning Wake</text></g><g class="pele-cluster" data-id="store"><rect x="462.7" y="114" width="195.17" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="501.61" y="139.6" text-anchor="middle">Bundle</text></g><g class="pele-cluster" data-id="night"><rect x="8" y="8" width="406.7" height="320" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="73.13" y="33.6" text-anchor="middle">Session Close</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_close_memdump_0"><path d="M162.7,171C180.2,171 180.2,81 197.7,81L203.7,81"/><path class="pele-marker" d="M210.7,81L202.7,84.36L202.7,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_close_traces_0"><path d="M162.7,187L228.14,187"/><path class="pele-marker" d="M235.14,187L227.14,190.36L227.14,183.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_close_volatile_0"><path d="M162.7,203C192.42,203 192.42,284 222.14,284L228.14,284"/><path class="pele-marker" d="M235.14,284L227.14,287.36L227.14,280.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_memdump_bundle_0"><path d="M374.7,81L414.7,81C438.7,81 438.7,171 462.7,171L495.7,171" stroke-width="2.5"/><path class="pele-marker" d="M502.7,171L494.7,174.36L494.7,167.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_traces_bundle_0"><path d="M350.27,187L495.7,187"/><path class="pele-marker" d="M502.7,187L494.7,190.36L494.7,183.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_volatile_bundle_0"><path d="M350.27,284L414.7,284C438.7,284 438.7,203 462.7,203L495.7,203"/><path class="pele-marker" d="M502.7,203L494.7,206.36L494.7,199.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_bundle_wake_0"><path d="M617.87,187L785.9,187" stroke-width="2.5"/><path class="pele-marker" d="M792.9,187L784.9,190.36L784.9,183.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_wake_resume_0"><path d="M928.48,187L969.48,187"/><path class="pele-marker" d="M976.48,187L968.48,190.36L968.48,183.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_bundle_wake_0"><rect x="680.37" y="176.5" width="43.03" height="21" rx="3" fill="var(--_bg)"/><text x="701.89" y="191.9" text-anchor="middle">04:00</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="close" transform="translate(95.35,187)"><rect x="-67.35" y="-33" width="134.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Session close</tspan><tspan x="0" y="16.1">23:55</tspan></text></g><g class="pele-node pele-shape-rect" data-id="memdump" transform="translate(292.7,81)"><rect x="-82" y="-33" width="164" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Memory summary</tspan><tspan x="0" y="16.1">top facts</tspan></text></g><g class="pele-node pele-shape-rect" data-id="traces" transform="translate(292.7,187)"><rect x="-57.57" y="-33" width="115.14" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Tool traces</tspan><tspan x="0" y="16.1">last calls</tspan></text></g><g class="pele-node pele-shape-rect" data-id="volatile" transform="translate(292.7,284)"><rect x="-57.57" y="-24" width="115.14" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Volatile tier</text></g><g class="pele-node pele-shape-rect" data-id="bundle" transform="translate(560.29,187)"><rect x="-57.58" y="-33" width="115.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">bundle.edn</tspan><tspan x="0" y="16.1">EDN blob</tspan></text></g><g class="pele-node pele-shape-rect" data-id="wake" transform="translate(860.69,187)"><rect x="-67.79" y="-33" width="135.58" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Morning wake</tspan><tspan x="0" y="16.1">04:00</tspan></text></g><g class="pele-node pele-shape-rect" data-id="resume" transform="translate(1053.61,187)"><rect x="-77.13" y="-33" width="154.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Resume session</tspan><tspan x="0" y="16.1">context back</tspan></text></g></g> </svg></figure>
+<p>Code shape, not pseudocode — what you’d actually write:</p>
+<pre class="clojure"><code>(defn save-bundle! [profile session-id]
+  (let [bundle {:memory-summary (memory/recall profile "" 10)
+                :recent-traces (tools/execution-traces 50)
+                :volatile-snapshot (context/last-volatile! session-id)
+                :saved-at (java.time.Instant/now)}]
+    (-&gt;&gt; bundle
+         (with-out-str (clojure.pprint/pprint))
+         (spit (profiles/data-dir profile "bundles" session-id ".edn")))
+    :saved))
+
+(defn load-bundle [profile]
+  (let [latest (latest-bundle-file profile)
+        bundle (when latest (clojure.edn/read-string (slurp latest)))]
+    (when bundle
+      (context/pin-to-volatile!
+        (:volatile-snapshot bundle)))))</code></pre>
+<p>The scheduler does the closing side. An init-on-boot hook does the
+opening side. Two functions, one EDN blob per profile per night.</p>
+<p><strong>Severity: high.</strong> This is the structural change between “chatbot
+with a Clojure accent” and “thing that knows me.” Ship this week.</p>
+<h3 id="risk-2-tool-breadth-seduction">Risk 2: tool breadth seduction</h3>
+<p><strong>The symptom.</strong> You read the Hermes Agent docs. They have 70+
+built-in tools across 28 toolsets. You feel the dopamine. You add a
+PDF tool. Then a webfetch tool. Then a calendar tool. Then a contacts
+tool. After 30 days you have 11 tools and use 4 of them daily. Seven
+tools are dead code you still have to maintain.</p>
+<p><strong>Why it bites.</strong> Each tool is Clojure code. Clojure code is specs,
+tests, edge cases, calls into Java, error handling for malformed
+arguments, result sanitization so prompt injection doesn’t land in
+your LLM context. Each line of that has maintenance entropy. Entropy
+compounds when nobody calls the tool.</p>
+<p><strong>The cure.</strong> Not code. Discipline. When you feel the urge to add a
+tool, ask: <em>“Did yesterday’s routine fail without this?”</em> If no,
+defer. Re-check in 30 days. If still no, never add.</p>
+<p>For me that’s true for seven of the eleven. The four that fire:
+<code>can_afford</code>, <code>search_memory</code>, <code>shell</code>, <code>read_file</code>. The rest are
+demo-grade and will rot unless the daily routine forces them awake.</p>
+<p><strong>Severity: medium.</strong> Doesn’t kill the project. Slows it down. The
+hard part isn’t deleting the tools in your code; it’s deleting the
+dream of the tools you planned to add tomorrow.</p>
+<h3 id="risk-3-auto-evolution-regression">Risk 3: auto-evolution regression</h3>
+<p><strong>The symptom.</strong> Your evolution module analyzes tool traces nightly
+and proposes skill improvements. Cool. On night seven it rewrites the
+<code>can_afford</code> skill. From that morning onward your butler returns the
+same answer whether you ask about 500 dollars or 50,000. The numbers
+have stopped meaning anything. You didn’t notice, because the response
+<em>looks</em> confident.</p>
+<p><strong>Why it bites.</strong> Your butler is now confidently wrong. Worse than
+“I don’t know,” because you keep trusting it. Eventually you get a
+real loss and stop using the feature.</p>
+<p><strong>The architectural fix.</strong> An eval harness. A fixed suite of “known
+good” prompts with expected answers, locked in
+<code>tests/known-good.edn</code>. Every time evolution saves a new version of
+any skill, the harness re-runs against the new version. Any
+regression → automatic revert to prior version.</p>
+<pre class="edn"><code>;; tests/known-good.edn
+{:skill "can-afford"
+ :cases
+ [{:input {:amount 500 :balance 30000 :debt 2000 :expenses 4500}
+   :expected {:approved true  :headroom 16500}}
+  {:input {:amount 99999 :balance 30000 :debt 2000 :expenses 4500}
+   :expected {:approved false :shortfall 83499}}]}</code></pre>
+<p>Code shape:</p>
+<pre class="clojure"><code>(defn evaluate-skill [profile skill-name]
+  (let [tests (clojure.edn/read-string
+                (slurp "tests/known-good.edn"))
+        skill (skills/load-skill profile skill-name)
+        results (for [{:keys [input expected]} (:cases tests)]
+                  [input expected (skill input)])]
+    (doseq [[in exp actual] results]
+      (assert (= exp actual)
+        (str "Skill regression in " skill-name
+             "\n  input:    " (pr-str in)
+             "\n  expected: " (pr-str exp)
+             "\n  actual:   " (pr-str actual))))
+    :ok))
+
+(defn evolve-skill-guard [profile skill-name]
+  (let [prior-version (skills/load-skill profile skill-name)]
+    (try
+      (let [new-skill (evolution/evolve-skill! profile skill-name)]
+        (evaluate-skill profile skill-name))
+      (catch Exception e
+        (println "Regression - reverting" skill-name)
+        (skills/save-skill! profile prior-version)))))</code></pre>
+<p><strong>Severity: medium today, high at scale.</strong> The longer auto-evolution
+runs unattended, the more it accumulates quiet regressions. Run the
+guard before you trust one-night iteration.</p>
+<h3 id="risk-4-saas-agent-platform-crowd-out-theoretical">Risk 4: SaaS agent platform crowd-out (theoretical)</h3>
+<p><strong>The symptom.</strong> You read news about OpenAI’s new assistant,
+Anthropic’s new tools, or a startup with a hundred-million-dollar
+seed round. “What if they ship a butler next year? I wasted my time.”</p>
+<p><strong>Why it doesn’t bite.</strong> They sell to millions. You’re one user. They
+can’t ship your rules, your finance policy, your audit trail, your
+SQLite FTS5 queries, your Clojure composability, your disk-resident
+memory, your prompt-injection-bounded MCP server. Different problem
+space.</p>
+<p><strong>The cure.</strong> Recognition, not code. You’re not building a competitor
+to OpenAI’s product. You’re building an operating system for your own
+financial and procedural decisions. That’s not a market. That’s you.
+The threat is theoretical unless you decide to exit self-hosting
+because it’s easier to rent someone else’s butler than run your own.</p>
+<p><strong>Severity: low.</strong> Real only at the moment you decide to ship your
+butler as a product. At single-user scale, it’s about as relevant as
+“the tax office will ship a free accounting tool someday.”</p>
+<h3 id="risk-5-scope-creep-the-killer">Risk 5: scope creep (the killer)</h3>
+<p><strong>The symptom.</strong> Today you ship finance rules because they’re the
+most rule-bounded decision in your life and they’re valuable as
+audit. Tomorrow you add calendar. Then contacts. Then email triage.
+Then a blog draft assistant. Then recipe management. Six months in
+your butler does 30 percent on each domain and zero percent
+excellently. The flagship (finance) loses maintenance attention to
+game-playing toys.</p>
+<p><strong>Why it kills.</strong> Splits your maintenance attention into N
+half-finished artifacts. Compounds when you start avoiding the
+maintenance because the half-finishedness is depressing. Slowest
+burn of the five. Maximizes regret over the longest timescale.</p>
+<p><strong>The cure.</strong> Discipline, not code. Pick the binding constraint.
+Ship it. Maintain it for 90 days. Then pick the next. The vector
+toward “more butler” is small, each step deliberate, each shippable.
+Do not start a new vertical while an existing one is broken.</p>
+<p>For me, the binding constraint was finance. That was right. Calendar
+is not the binding constraint right now. So I am not building a
+calendar tool until my daily routine fails without it for at least
+30 days.</p>
+<p><strong>Severity: highest.</strong> Of all five. Because the others have
+architectural fixes; this one doesn’t.</p>
+<h2 id="what-to-ship-this-week">What to ship this week</h2>
+<p>If you’re pairing with me and we have one calendar week to ship one
+thing, here is what we ship, in this order:</p>
+<ol>
+<li><code>agent/save-bundle!</code> and <code>agent/load-bundle</code>. Two functions. One</li>
+</ol>
+<p>   EDN blob per profile per day. ~40 lines of Clojure. Solves
+   Risk 1.
+2. Wire save to scheduling. A 23:55 cron entry that calls save-bundle.
+   ~5 lines.
+3. Wire load to morning wake. Init hook in core/init! reads the most
+   recent bundle, pins yesterday’s volatile snapshot to today’s
+   volatile tier. ~10 lines.</p>
+<p>That’s the week. After Risk 1 is solved, the eval harness (Risk 3)
+has ground truth. With eval harness solid, you can let auto-evolution
+run unattended for 30-day stretches, which makes scope creep tractable
+because you now have evidence about which skills improve and which
+rot.</p>
+<p>Order matters. Do not start Risk 3 before Risk 1.</p>
+<h2 id="what-id-tell-past-me">What I’d tell past-me</h2>
+<p>If I were starting this six months ago, I’d still build it.
+I’d
+pick Babashka for the same reason.
+I’d build the same five layers
+in the same order.</p>
+<p>I’d ship Risk 1 on day one, not day 30.
+I would
+not invent engineering work for Risk 2 or Risk 5, because tool
+breadth and scope creep are discipline problems and pretending
+they’re engineering problems just slows you down.</p>
+<p><strong>Expanded Context</strong></p>
+<p>I’d run the eval
+harness from Risk 3 starting day 14, not day 90, because the first
+time you save a corrupted skill and trust it for 11 days is when
+you stop trusting the system.</p>
+<p>What I’d <em>not</em> do: blame the substrate. The substrate is fine.
+Babashka is fine. Clojure is fine. SQLite FTS5 is fine. The
+constraint graph is in your head, not in the runtime.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

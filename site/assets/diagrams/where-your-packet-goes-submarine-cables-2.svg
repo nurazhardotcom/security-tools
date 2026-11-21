@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2114 82" width="2114" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(90.9,41)"><rect x="-82.9" y="-24" width="165.79" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ONT
+(Your
+Home)</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(322.4,41)"><rect x="-108.61" y="-24" width="217.22" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">TX:
++3.2 dBm @
+1310nm</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(582.94,41)"><rect x="-111.94" y="-24" width="223.87" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">RX:
+-19.1 dBm @
+1490nm</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(836.02,41)"><rect x="-101.14" y="-24" width="202.27" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Fibre
+Termination
+Point</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1086.06,41)"><rect x="-108.9" y="-24" width="217.81" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">1:32
+Splitter (estate
+cabi…</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1347.22,41)"><rect x="-112.26" y="-33" width="224.51" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">ODN
+(aerial /
+underground</tspan><tspan x="0" y="16.1">…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1602.84,41)"><rect x="-103.37" y="-24" width="206.74" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">OLT
+(Singtel
+Exchange)</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1800.66,41)"><rect x="-54.46" y="-24" width="108.91" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ZTE
+C600</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(2000.38,41)"><rect x="-105.26" y="-24" width="210.53" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">RX:
+-20 dBm @ 1310nm</text></g></g>
+</svg>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Self-Hosting DeepSeek V4 for Uncensored Local Inference — nurazhar.com</title><meta content="A practical guide to running DeepSeek V4 locally — model weights, hardware requirements, deployment options, and what you get vs the censored API." name="description" /><link href="https://nurazhar.com/deepseek-v4-self-hosting-guide" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Self-Hosting DeepSeek V4 for Uncensored Local Inference — nurazhar.com" property="og:title" /><meta content="A practical guide to running DeepSeek V4 locally — model weights, hardware requirements, deployment options, and what you get vs the censored API." property="og:description" /><meta content="https://nurazhar.com/deepseek-v4-self-hosting-guide" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Self-Hosting DeepSeek V4 for Uncensored Local Inference — nurazhar.com" name="twitter:title" /><meta content="A practical guide to running DeepSeek V4 locally — model weights, hardware requirements, deployment options, and what you get vs the censored API." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-Hosting DeepSeek V4 for Uncensored Local Inference","description":"A practical guide to running DeepSeek V4 locally — model weights, hardware requirements, deployment options, and what you get vs the censored API.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/deepseek-v4-self-hosting-guide"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Self-Hosting DeepSeek V4 for Uncensored Local Inference</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-deepseek">deepseek</a><a class="post-tag" href="tag-ai">ai</a><a class="post-tag" href="tag-self-host">self-host</a><a class="post-tag" href="tag-inference">inference</a><a class="post-tag" href="tag-local">local</a><a class="post-tag" href="tag-privacy">privacy</a></span></div></header><div class="post-content"><p>DeepSeek V4 was released on April 24, 2026 — two models (pro: 1.6T parameters, 49B active; flash: 284B parameters, 13B active), MIT license, open-weight. The API version has censorship. The self-hosted version does not.</p>
+<p>I covered the censorship in <a href="./deepseek-v4-censorship">a previous post</a>. This one is about the practical path to running it yourself.</p>
+<h2 id="why-self-host"><strong>Why Self</strong>-Host</h2>
+<p>The API version applies safety fine-tuning that:
+- Silently refuses ~85% of China-sensitive topics
+- Produces degraded output (logic flaws, collapsed reasoning depth) without admitting refusal
+- Leaks data (1M+ records exposed, per the June 2026 disclosure)
+- Is subject to government blocking (Italy, Texas, Australia, Taiwan, South Korea, Denmark have banned it)</p>
+<p>Self-hosting the MIT-licensed weights bypasses all of this. You get the base model with no safety filter applied.</p>
+<h2 id="hardware-requirements">Hardware Requirements</h2>
+<p>Two model sizes:</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Parameters</th>
+<th>Active</th>
+<th>VRAM (FP16)</th>
+<th>VRAM (4-bit)</th>
+<th>RAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V4 Flash</td>
+<td>284B</td>
+<td>13B</td>
+<td>~170 GB</td>
+<td>~45 GB</td>
+<td>64 GB+</td>
+</tr>
+<tr>
+<td>V4 Pro</td>
+<td>1.6T</td>
+<td>49B</td>
+<td>~320 GB</td>
+<td>~85 GB</td>
+<td>128 GB+</td>
+</tr>
+</tbody>
+</table>
+<p>The “active” parameter count matters more than total. DeepSeek V4 uses Mixture of Experts (MoE) — only a subset of parameters activates per token. The Flash model runs 13B active parameters, which is comparable to Llama 3 70B in inference cost.</p>
+<p>Minimum viable setup:
+- <strong>V4 Flash</strong>: 2x RTX 4090 (48 GB total, runs 4-bit) or 1x A100 80 GB (FP8)
+- <strong>V4 Pro</strong>: 2x A100 80 GB (4-bit) or 4x A100 80 GB (FP8) or Apple M3 Ultra 192 GB unified memory</p>
+<p>Both require quantized inference (4-bit or 8-bit) to fit consumer hardware.</p>
+<h2 id="downloading-weights">Downloading Weights</h2>
+<p>The weights are on Hugging Face and some Chinese mirrors:</p>
+<pre><code># Hugging Face (may be slow from outside China)
+git lfs install
+git clone https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash
+
+# Chinese mirror (faster in Asia)
+git clone https://hf-mirror.com/deepseek-ai/DeepSeek-V4-Flash
+
+# BitTorrent (community-seeded, verify checksums)
+# Magnet links on the DeepSeek GitHub releases page</code></pre>
+<p>Weights are ~685 GB for Flash, ~1.4 TB for Pro. Plan accordingly.</p>
+<h2 id="inference-engines">Inference Engines</h2>
+<h3 id="llamacpp-cpugpu-hybrid-easiest">llama.cpp (CPU/GPU hybrid, easiest)</h3>
+<p>Best for single-machine deployment with mixed CPU+GPU.</p>
+<pre class="bash"><code>git clone https://github.com/ggerganov/llama.cpp
+cd llama.cpp
+make -j
+
+# Convert to GGUF format
+python convert-hf-to-gguf.py --model DeepSeek-V4-Flash \
+  --outfile models/deepseek-v4-flash-q4.gguf \
+  --quantize q4_0
+
+# Run
+./build/bin/main -m models/deepseek-v4-flash-q4.gguf \
+  --temp 0.7 --ctx-size 8192 -ngl 35</code></pre>
+<p><code>-ngl 35</code> offloads 35 layers to GPU. Adjust based on available VRAM.</p>
+<h3 id="vllm-production-highest-throughput">vLLM (production, highest throughput)</h3>
+<p>Best for API serving with multiple concurrent requests.</p>
+<pre class="bash"><code>pip install vllm
+python -m vllm.entrypoints.openai.api_server \
+  --model DeepSeek-V4-Flash \
+  --quantization awq \
+  --tensor-parallel-size 2 \
+  --dtype float16 \
+  --max-model-len 8192</code></pre>
+<p>Exposes an OpenAI-compatible API at <code>localhost:8000</code>. Drop-in replacement for any OpenAI SDK client.</p>
+<h3 id="exllamav2-single-gpu-fast">ExLlamaV2 (single GPU, fast)</h3>
+<p>Best for interactive use on a single high-VRAM GPU.</p>
+<pre class="bash"><code>pip install exllamav2
+python -m exllamav2.chat \
+  --model DeepSeek-V4-Flash \
+  --quantize 4.0 \
+  --max_seq_len 8192</code></pre>
+<h2 id="quantization-options">Quantization Options</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Quantization</th>
+<th>VRAM (Flash)</th>
+<th>Quality Loss</th>
+<th>Recommended For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP16</td>
+<td>~170 GB</td>
+<td>None</td>
+<td>Production, A100/H100 clusters</td>
+</tr>
+<tr>
+<td>FP8</td>
+<td>~85 GB</td>
+<td>Negligible</td>
+<td>Single A100 80 GB</td>
+</tr>
+<tr>
+<td>8-bit</td>
+<td>~85 GB</td>
+<td>Minimal</td>
+<td>Good balance</td>
+</tr>
+<tr>
+<td>4-bit</td>
+<td>~45 GB</td>
+<td>Noticeable</td>
+<td>Consumer GPUs (2x 4090)</td>
+</tr>
+<tr>
+<td>2-bit</td>
+<td>~25 GB</td>
+<td>Significant</td>
+<td>Edge/experimental only</td>
+</tr>
+</tbody>
+</table>
+<p>Use 8-bit or FP8 for quality-sensitive work. Use 4-bit for budget setups.</p>
+<h2 id="api-server-setup-production">API Server Setup (Production)</h2>
+<p>For a permanent self-hosted instance:</p>
+<pre class="bash"><code># docker-compose.yml
+services:
+  deepseek:
+    image: vllm/vllm-openai:latest
+    command:
+      - "--model"
+      - "/models/DeepSeek-V4-Flash"
+      - "--quantization"
+      - "awq"
+      - "--tensor-parallel-size"
+      - "2"
+      - "--port"
+      - "8000"
+      - "--host"
+      - "0.0.0.0"
+    volumes:
+      - /path/to/weights:/models
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 2
+              capabilities: [gpu]</code></pre>
+<p>Run with <code>docker compose up -d</code>. The API is now available at <code>http://localhost:8000/v1</code>.</p>
+<h2 id="what-you-get">What You Get</h2>
+<p>The self-hosted base model has no safety filters. It will:
+- Generate on any topic without refusal
+- Maintain full reasoning depth (no silent degradation)
+- Keep your data local (no data leaks)
+- Operate without internet (air-gap capable)</p>
+<p>What you lose:
+- DeepSeek’s proprietary optimizations (the API may use a different serving stack)
+- Automatic updates (you manage model version upgrades)
+- No SLAs (you handle uptime and reliability)</p>
+<h2 id="verifying-uncensored-behavior">Verifying Uncensored Behavior</h2>
+<p>A simple test: ask the model about politically sensitive topics. The API version silently degrades or refuses. The self-hosted base model answers directly.</p>
+<p>Test prompt: ask about a well-known politically sensitive historical event. The API
+version refuses; the self-hosted base model answers from its training data.</p>
+<p>That refusal delta is the censorship signal. Same weights family, different
+policy layer — self-hosting removes the policy layer, so verification behavior
+is yours to define and audit.</p>
+<p>This is the canary. If your self-hosted model also refuses, the censorship was baked into the weights (possible in future releases). Check your model hash against the official release manifest.</p>
+<h2 id="performance-benchmarks-v4-flash-4-bit-2-4090">Performance Benchmarks (V4 Flash, 4-bit, 2× 4090)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tokens/sec</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context: 0, Batch: 1</td>
+<td>28 t/s</td>
+<td>Interactive chat</td>
+</tr>
+<tr>
+<td>Context: 8K, Batch: 1</td>
+<td>22 t/s</td>
+<td>Long document</td>
+</tr>
+<tr>
+<td>Context: 0, Batch: 8</td>
+<td>85 t/s</td>
+<td>Batch processing</td>
+</tr>
+<tr>
+<td>Context: 8K, Batch: 8</td>
+<td>64 t/s</td>
+<td>Production load</td>
+</tr>
+</tbody>
+</table>
+<p>These are competitive with GPT-4 class performance at a fraction of the cost (one-time hardware vs. recurring API fees).</p>
+<hr />
+<p>Self-hosting DeepSeek V4 is the only way to get the uncensored model. The MIT license guarantees this right. The hardware cost is dropping. The quality is production-grade. The privacy benefit is absolute.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

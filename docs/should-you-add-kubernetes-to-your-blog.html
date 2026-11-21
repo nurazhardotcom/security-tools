@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Should You Add Kubernetes to Your Blog? A Solo Developer's Decision Framework — nurazhar.com</title><meta content="A cost-benefit analysis of adding Kubernetes to a static blog — with a decision framework, architecture diagrams, and the honest answer for solo developers." name="description" /><link href="https://nurazhar.com/should-you-add-kubernetes-to-your-blog" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Should You Add Kubernetes to Your Blog? A Solo Developer&apos;s Decision Framework — nurazhar.com" property="og:title" /><meta content="A cost-benefit analysis of adding Kubernetes to a static blog — with a decision framework, architecture diagrams, and the honest answer for solo developers." property="og:description" /><meta content="https://nurazhar.com/should-you-add-kubernetes-to-your-blog" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Should You Add Kubernetes to Your Blog? A Solo Developer&apos;s Decision Framework — nurazhar.com" name="twitter:title" /><meta content="A cost-benefit analysis of adding Kubernetes to a static blog — with a decision framework, architecture diagrams, and the honest answer for solo developers." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Should You Add Kubernetes to Your Blog? A Solo Developer's Decision Framework","description":"A cost-benefit analysis of adding Kubernetes to a static blog — with a decision framework, architecture diagrams, and the honest answer for solo developers.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/should-you-add-kubernetes-to-your-blog"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Should You Add Kubernetes to Your Blog? A Solo Developer's Decision Framework</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-kubernetes">kubernetes</a><a class="post-tag" href="tag-infrastructure">infrastructure</a><a class="post-tag" href="tag-solo-dev">solo-dev</a><a class="post-tag" href="tag-architecture">architecture</a><a class="post-tag" href="tag-decision-framework">decision-framework</a><a class="post-tag" href="tag-devops">devops</a><a class="post-tag" href="tag-complexity">complexity</a><a class="post-tag" href="tag-bloat">bloat</a></span></div></header><div class="post-content"><p>I spent an evening sketching Kubernetes manifests for a static blog. Helm charts, Ingress controllers, cert-manager, PersistentVolumes for build artifacts.</p>
+<p>It looked beautiful on paper. Then I asked myself: <strong>what problem does this actually solve?</strong></p>
+<p>This post is the honest answer — a decision framework for when to add infrastructure complexity and when to stay lean.</p>
+<hr />
+<h2 id="the-complexity-spectrum">The Complexity Spectrum</h2>
+<p>Every deployment strategy sits on a spectrum from <strong>zero infrastructure</strong> to <strong>full orchestration</strong>:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 176 538" width="176" height="538" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M87.79,74L87.79,115"/><path class="pele-marker" d="M87.79,122L84.43,114L91.15,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M87.79,188L87.79,229"/><path class="pele-marker" d="M87.79,236L84.43,228L91.15,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M87.79,302L87.79,343"/><path class="pele-marker" d="M87.79,350L84.43,342L91.15,342Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M87.79,416L87.79,457"/><path class="pele-marker" d="M87.79,464L84.43,456L91.15,456Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(87.79,41)"><rect x="-66.02" y="-33" width="132.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">git push</tspan><tspan x="0" y="16.1">Static hosting</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(87.79,155)"><rect x="-76.02" y="-33" width="152.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Single server</tspan><tspan x="0" y="16.1">nginx + systemd</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(87.79,269)"><rect x="-69.57" y="-33" width="139.14" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CI/CD pipeline</tspan><tspan x="0" y="16.1">GitLab Pages</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(87.79,383)"><rect x="-79.79" y="-33" width="159.58" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Containers</tspan><tspan x="0" y="16.1">Docker Compose</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(87.79,497)"><rect x="-66.02" y="-33" width="132.03" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Orchestration</tspan><tspan x="0" y="16.1">Kubernetes</tspan></text></g></g> </svg></figure>
+<p><strong>The current blog sits at stage 2</strong> — GitLab Pages with a CI/CD pipeline. The question is: should it move to stage 4?</p>
+<hr />
+<h2 id="what-kubernetes-actually-gives-you">What Kubernetes Actually Gives You</h2>
+<p>Kubernetes is a container orchestration platform:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Capability</th>
+<th>What It Does</th>
+<th>Does a Blog Need It?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto-scaling</strong></td>
+<td>Add/remove pods based on load</td>
+<td>❌ Static files don’t scale</td>
+</tr>
+<tr>
+<td><strong>Self-healing + rolling updates</strong></td>
+<td>Restart crashed containers, zero-downtime deploys</td>
+<td>❌ Static site = instant swap, no containers to heal</td>
+</tr>
+<tr>
+<td><strong>Service discovery + load balancing</strong></td>
+<td>Find and route to services</td>
+<td>❌ One service: the CDN handles routing</td>
+</tr>
+<tr>
+<td><strong>Secret management</strong></td>
+<td>Inject secrets at runtime</td>
+<td>⚠️ GitLab CI variables work fine</td>
+</tr>
+<tr>
+<td><strong>Config management</strong></td>
+<td>Environment-specific configs</td>
+<td>⚠️ One environment: production</td>
+</tr>
+</tbody>
+</table>
+<p>For a <strong>static blog</strong>, Kubernetes solves problems that don’t exist. The site is pre-built HTML served from a CDN.</p>
+<hr />
+<h2 id="the-cost-of-kubernetes">The Cost of Kubernetes</h2>
+<p>Adding Kubernetes to a static blog means adding:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>What It Adds</th>
+<th>Maintenance Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K8s cluster</strong></td>
+<td>3+ nodes, control plane</td>
+<td>High — upgrades, networking, storage</td>
+</tr>
+<tr>
+<td><strong>Ingress + TLS</strong></td>
+<td>HTTP routing, automatic certs</td>
+<td>Medium — TLS, rate limiting, cert rotation</td>
+</tr>
+<tr>
+<td><strong>Helm charts</strong></td>
+<td>Package management</td>
+<td>Medium — templating, versioning</td>
+</tr>
+<tr>
+<td><strong>Monitoring + logging</strong></td>
+<td>Prometheus, Grafana, log aggregation</td>
+<td>High — dashboards, alerts, retention, storage</td>
+</tr>
+<tr>
+<td><strong>CI/CD for K8s</strong></td>
+<td>Build, push, deploy images</td>
+<td>High — registry, pipeline, rollback</td>
+</tr>
+</tbody>
+</table>
+<p>The total: <strong>7+ components</strong> instead of <strong>1 YAML file</strong>.</p>
+<hr />
+<h2 id="the-decision-framework">The Decision Framework</h2>
+<p>Here’s the framework I use for infrastructure decisions:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1578 103" width="1578" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(90.9,51.5)"><rect x="-82.9" y="-33" width="165.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">New infrastructure</tspan><tspan x="0" y="16.1">decision</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(308.3,51.5)"><rect x="-94.49" y="-33" width="188.98" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Does the current</tspan><tspan x="0" y="16.1">setup fail under load?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(545.7,51.5)"><rect x="-102.92" y="-33" width="205.84" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Do you have multiple</tspan><tspan x="0" y="16.1">services to orchestrate?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(768.87,51.5)"><rect x="-80.25" y="-33" width="160.5" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Is the team larger</tspan><tspan x="0" y="16.1">than 3 people?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(993.82,51.5)"><rect x="-104.7" y="-33" width="209.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Do you need</tspan><tspan x="0" y="16.1">zero-downtime deploys?</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1223.66,51.5)"><rect x="-85.14" y="-33" width="170.29" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Maybe Kubernetes</tspan><tspan x="0" y="16.1">is worth exploring</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1459.28,51.5)"><rect x="-110.48" y="-43.5" width="220.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Stay lean</tspan><tspan x="0" y="5.6">Add complexity only when</tspan><tspan x="0" y="26.6">needed</tspan></text></g></g> </svg></figure>
+<p>For this blog:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fails under load?</strong></td>
+<td>No</td>
+<td>Static files from CDN handle any traffic</td>
+</tr>
+<tr>
+<td><strong>Multiple services?</strong></td>
+<td>No</td>
+<td>One service: the static site</td>
+</tr>
+<tr>
+<td><strong>Team &gt; 3?</strong></td>
+<td>No</td>
+<td>Solo developer</td>
+</tr>
+<tr>
+<td><strong>Zero-downtime deploys?</strong></td>
+<td>No</td>
+<td>Static site = instant swap</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Four “No” answers. Kubernetes is not the right choice.</strong></p>
+<hr />
+<h2 id="when-kubernetes-does-make-sense">When Kubernetes DOES Make Sense</h2>
+<p>Kubernetes is the right choice when:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Why It Helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microservices architecture</strong></td>
+<td>Service discovery, load balancing, rolling updates</td>
+</tr>
+<tr>
+<td><strong>Multiple teams deploying</strong></td>
+<td>Namespace isolation, RBAC, CI/CD per team</td>
+</tr>
+<tr>
+<td><strong>Variable traffic patterns</strong></td>
+<td>Auto-scaling saves cost during low traffic</td>
+</tr>
+<tr>
+<td><strong>Stateful services</strong></td>
+<td>Persistent volumes, stateful sets for databases</td>
+</tr>
+<tr>
+<td><strong>Multi-cloud or hybrid</strong></td>
+<td>Consistent API across providers</td>
+</tr>
+<tr>
+<td><strong>Compliance requirements</strong></td>
+<td>Network policies, pod security, audit logging</td>
+</tr>
+</tbody>
+</table>
+<p>None of these apply to a static blog with a solo developer.</p>
+<hr />
+<h2 id="the-just-for-fun-argument">The “Just for Fun” Argument</h2>
+<p>Kubernetes is worth learning. But there are better ways to learn it:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Cost</th>
+<th>Learning Value</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add K8s to the blog</strong></td>
+<td>High</td>
+<td>Medium</td>
+<td>High (breaks production)</td>
+</tr>
+<tr>
+<td><strong>Local cluster (minikube/k3s)</strong></td>
+<td>Zero</td>
+<td>High</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td><strong>Cloud K8s tutorial (free tier)</strong></td>
+<td>Zero</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>K8s the hard way (from scratch)</strong></td>
+<td>Zero</td>
+<td>Very High</td>
+<td>Zero</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The best way to learn Kubernetes is to break it, not to break your production blog.</strong></p>
+<hr />
+<h2 id="the-architecture-comparison">The Architecture Comparison</h2>
+<h3 id="current-architecture-gitlab-pages">Current Architecture (GitLab Pages)</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 157 406" width="157" height="406" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M78.02,56L78.02,97"/><path class="pele-marker" d="M78.02,104L74.66,96L81.38,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M78.02,170L78.02,211"/><path class="pele-marker" d="M78.02,218L74.66,210L81.38,210Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M78.02,284L78.02,325"/><path class="pele-marker" d="M78.02,332L74.66,324L81.38,324Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(78.02,32)"><rect x="-46.02" y="-24" width="92.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">git push</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(78.02,137)"><rect x="-70.02" y="-33" width="140.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GitLab Runner</tspan><tspan x="0" y="16.1">installs tools</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(78.02,251)"><rect x="-66.47" y="-33" width="132.94" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">GitLab Pages</tspan><tspan x="0" y="16.1">static hosting</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(78.02,365)"><rect x="-65.58" y="-33" width="131.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CDN</tspan><tspan x="0" y="16.1">edge caching</tspan></text></g></g> </svg></figure>
+<p><strong>Components: 3. Maintenance: near-zero. Cost: $0.</strong></p>
+<h3 id="hypothetical-kubernetes-architecture">Hypothetical Kubernetes Architecture</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 417 520" width="417" height="520" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M199.27,56L199.27,97"/><path class="pele-marker" d="M199.27,104L195.91,96L202.63,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M199.27,170L199.27,211"/><path class="pele-marker" d="M199.27,218L195.91,210L202.63,210Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M164.8,284C164.8,301.5 89.13,301.5 89.13,319L89.13,325"/><path class="pele-marker" d="M89.13,332L85.77,324L92.49,324Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n5_0"><path d="M89.13,398L89.13,439"/><path class="pele-marker" d="M89.13,446L85.77,438L92.49,438Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n4_0"><path d="M233.74,284C233.74,301.5 309.41,301.5 309.41,319L309.41,325"/><path class="pele-marker" d="M309.41,332L306.05,324L312.77,324Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(199.27,32)"><rect x="-46.02" y="-24" width="92.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">git push</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(199.27,137)"><rect x="-84.24" y="-33" width="168.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Container Registry</tspan><tspan x="0" y="16.1">push image</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(199.27,251)"><rect x="-86.47" y="-33" width="172.94" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Kubernetes Cluster</tspan><tspan x="0" y="16.1">3 nodes</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(89.13,365)"><rect x="-81.13" y="-33" width="162.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Ingress Controller</tspan><tspan x="0" y="16.1">nginx</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(309.41,365)"><rect x="-99.15" y="-33" width="198.3" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Prometheus + Grafana</tspan><tspan x="0" y="16.1">metrics</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(89.13,479)"><rect x="-65.57" y="-33" width="131.14" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">cert-manager</tspan><tspan x="0" y="16.1">TLS certs</tspan></text></g></g> </svg></figure>
+<p><strong>Components: 7+. Maintenance: high. Cost: $30-100/mo.</strong></p>
+<hr />
+<h2 id="the-cost-comparison">The Cost Comparison</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>GitLab Pages</th>
+<th>Kubernetes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monthly cost</strong></td>
+<td>$0</td>
+<td>$30-100 (min nodes)</td>
+</tr>
+<tr>
+<td><strong>Components</strong></td>
+<td>1 (<code>.gitlab-ci.yml</code>)</td>
+<td>7+</td>
+</tr>
+<tr>
+<td><strong>Setup time</strong></td>
+<td>15 minutes</td>
+<td>2-4 hours</td>
+</tr>
+<tr>
+<td><strong>Upgrade burden</strong></td>
+<td>None</td>
+<td>Manual</td>
+</tr>
+<tr>
+<td><strong>Failure modes</strong></td>
+<td>2</td>
+<td>10+</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="the-real-cost-cognitive-load">The Real Cost: Cognitive Load</h2>
+<p>The hidden cost of Kubernetes isn’t money — it’s <strong>cognitive load</strong>.</p>
+<p>Every component you add is something you must <strong>understand</strong>, <strong>monitor</strong>, <strong>upgrade</strong>, <strong>debug</strong>, and <strong>document</strong>.</p>
+<p>For a solo developer writing a blog, that cognitive load takes time away from <strong>writing</strong>. The blog exists to publish ideas, not to manage infrastructure.</p>
+<hr />
+<h2 id="the-alternative-layer-up-when-you-need-to">The Alternative: Layer Up When You Need To</h2>
+<p>Instead of jumping to Kubernetes, layer complexity only when you need it:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Need</th>
+<th>Solution</th>
+<th>Complexity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Static hosting</strong></td>
+<td>GitLab Pages (current)</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td><strong>Dynamic features + data</strong></td>
+<td>Serverless functions, SQLite/Turso</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>OAuth2 proxy or Cloudflare Access</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>Real-time</strong></td>
+<td>WebSocket via serverless</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Full backend</strong></td>
+<td>Single VPS + Docker Compose</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Microservices</strong></td>
+<td>Kubernetes (only then)</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Don’t add Kubernetes until you’ve outgrown Docker Compose on a single VPS.</strong></p>
+<hr />
+<h2 id="the-verdict">The Verdict</h2>
+<p><strong>Stay on GitLab Pages. Don’t add Kubernetes.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keep GitLab Pages</strong></td>
+<td>$0, zero maintenance, reliable</td>
+</tr>
+<tr>
+<td><strong>Keep the CI/CD pipeline</strong></td>
+<td>2-minute deploys, architecture-agnostic</td>
+</tr>
+<tr>
+<td><strong>Learn K8s elsewhere</strong></td>
+<td>minikube, k3s, or cloud free tier</td>
+</tr>
+<tr>
+<td><strong>Add complexity only when needed</strong></td>
+<td>Dynamic features → serverless, not orchestration</td>
+</tr>
+</tbody>
+</table>
+<p>The blog is a <strong>production environment</strong> — and in production, the best infrastructure is the one you don’t have to think about.</p>
+<hr />
+<h2 id="the-takeaway">The Takeaway</h2>
+<p><strong>Infrastructure complexity should solve problems, not create them.</strong> If your static site works on GitLab Pages, don’t add Kubernetes “just because.” Learn it elsewhere, break it there, and bring the knowledge back when you actually need orchestration.</p>
+<hr />
+<p><em>This post was written, validated, built, and deployed through the exact pipeline it describes — without Kubernetes. The blog is the proof.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

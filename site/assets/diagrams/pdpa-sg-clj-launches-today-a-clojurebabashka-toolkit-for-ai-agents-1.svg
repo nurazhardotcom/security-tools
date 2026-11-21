@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2909 103" width="2909" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(114.93,51.5)"><rect x="-106.93" y="-43.5" width="213.86" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Singapore
+PDPA</tspan><tspan x="0" y="5.6">Personal Data
+Protection</tspan><tspan x="0" y="26.6">Act (11
+Obligations)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(373.44,51.5)"><rect x="-111.58" y="-33" width="223.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">1.
+Consent</tspan><tspan x="0" y="16.1">explicit opt-in +
+withdrawal</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(638.37,51.5)"><rect x="-113.34" y="-43.5" width="226.69" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">10.
+Data Breach Notificati…</tspan><tspan x="0" y="5.6">≤ 3 days from
+assessment</tspan><tspan x="0" y="26.6">(PDPA §26D) to
+PDPC</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(896.42,51.5)"><rect x="-104.7" y="-33" width="209.41" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">11.
+Accountability / DPO</tspan><tspan x="0" y="16.1">designate +
+publish</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1134.26,51.5)"><rect x="-93.14" y="-33" width="186.29" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">2.
+Purpose Limitation</tspan><tspan x="0" y="16.1">no
+repurposing</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1358.77,51.5)"><rect x="-91.36" y="-33" width="182.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">3.
+Notification</tspan><tspan x="0" y="16.1">disclose at
+collection</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1566.15,51.5)"><rect x="-76.02" y="-33" width="152.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">4.
+Accuracy</tspan><tspan x="0" y="16.1">validate +
+rectify</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1794.89,51.5)"><rect x="-112.71" y="-43.5" width="225.42" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">5.
+Protection</tspan><tspan x="0" y="5.6">encryption + RBAC +
+audit</tspan><tspan x="0" y="26.6">logs</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(2045.64,51.5)"><rect x="-98.04" y="-33" width="196.08" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">6.
+Retention Limitation</tspan><tspan x="0" y="16.1">anonymise when
+done</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2295.43,51.5)"><rect x="-111.75" y="-43.5" width="223.5" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">7.
+Transfer Limitation (§2…</tspan><tspan x="0" y="5.6">comparable
+standard</tspan><tspan x="0" y="26.6">overseas</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2546.54,51.5)"><rect x="-99.36" y="-33" width="198.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">8.
+Access &amp; Correction</tspan><tspan x="0" y="16.1">DSR
+endpoints</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2793.27,51.5)"><rect x="-107.37" y="-33" width="214.74" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">9.
+Withdrawal of Consent</tspan><tspan x="0" y="16.1">as easy as
+opt-in</tspan></text></g></g>
+</svg>

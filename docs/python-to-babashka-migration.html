@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Deleting 49 Python Files: What the Babashka Rewrite Actually Proved — nurazhar.com</title><meta content="A 49-file Python automation stack rewritten to Babashka in six tagged batches, with measured cold starts, a differential parity gate, and the four bugs that gate shipped silently." name="description" /><link href="https://nurazhar.com/python-to-babashka-migration" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Deleting 49 Python Files: What the Babashka Rewrite Actually Proved — nurazhar.com" property="og:title" /><meta content="A 49-file Python automation stack rewritten to Babashka in six tagged batches, with measured cold starts, a differential parity gate, and the four bugs that gate shipped silently." property="og:description" /><meta content="https://nurazhar.com/python-to-babashka-migration" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Deleting 49 Python Files: What the Babashka Rewrite Actually Proved — nurazhar.com" name="twitter:title" /><meta content="A 49-file Python automation stack rewritten to Babashka in six tagged batches, with measured cold starts, a differential parity gate, and the four bugs that gate shipped silently." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Deleting 49 Python Files: What the Babashka Rewrite Actually Proved","description":"A 49-file Python automation stack rewritten to Babashka in six tagged batches, with measured cold starts, a differential parity gate, and the four bugs that gate shipped silently.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/python-to-babashka-migration"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Deleting 49 Python Files: What the Babashka Rewrite Actually Proved</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-babashka">babashka</a><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-python">python</a><a class="post-tag" href="tag-migration">migration</a><a class="post-tag" href="tag-parity-testing">parity-testing</a><a class="post-tag" href="tag-determinism">determinism</a></span></div></header><div class="post-content"><figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 506 373" width="506" height="373" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M247.86,95L247.86,136"/><path class="pele-marker" d="M247.86,143L244.5,135L251.22,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M207.15,230C207.15,247.5 115.38,247.5 115.38,265L115.38,271"/><path class="pele-marker" d="M115.38,278L112.02,270L118.74,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n3_0"><path d="M288.58,230C288.58,247.5 380.35,247.5 380.35,265L380.35,271"/><path class="pele-marker" d="M380.35,278L376.99,270L383.71,270Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(247.86,51.5)"><rect x="-101.6" y="-43.5" width="203.2" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">BEFORE</tspan><tspan x="0" y="5.6">44 .py files, 7,509 lines,</tspan><tspan x="0" y="26.6">venv</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(247.86,186.5)"><rect x="-92.71" y="-43.5" width="185.42" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">MIGRATION</tspan><tspan x="0" y="5.6">6 batches, both trees</tspan><tspan x="0" y="26.6">runnable</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(115.38,321.5)"><rect x="-107.38" y="-43.5" width="214.75" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AFTER</tspan><tspan x="0" y="5.6">34 .clj files, 6,236 lines, 0</tspan><tspan x="0" y="26.6">deps</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(380.35,311)"><rect x="-117.6" y="-33" width="235.2" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">PRE-CUTOVER GATE</tspan><tspan x="0" y="16.1">303 assertions, 35 self-tests</tspan></text></g></g> </svg></figure>
+<p>I deleted 49 Python files from an automation stack and replaced them with 34 Clojure files on Babashka. The surprise was not the language change — it was that the <strong>rewrite was never about speed</strong>, and that my strongest verification gate had been quietly reporting green on provably red probes for days.</p>
+<h2 id="the-system-being-replaced">The system being replaced</h2>
+<p>One operator, one metric: money in a bank account. The stack sweeps a national job board’s public JSON API, scores each posting against verified criteria, builds tailored resume packets, and submits them through the browser because the board exposes no apply API. A guard enforces one touch per contact, permanently. A status page reports process health and queue depth.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Implementation before</th>
+<th>Implementation after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sweep + score</td>
+<td>3 near-duplicate fetch loops, each with its own timeout</td>
+<td>1 client namespace, error-as-data returns</td>
+</tr>
+<tr>
+<td>Contact guard</td>
+<td>7-day re-send window</td>
+<td>contacted-once means forever</td>
+</tr>
+<tr>
+<td>Recruiter send</td>
+<td>sent on every run</td>
+<td>dry run unless <code>--send</code> is passed</td>
+</tr>
+<tr>
+<td>Browser submit</td>
+<td>unvalidated, assumed working</td>
+<td>throws until a logged-in run proves the selectors</td>
+</tr>
+<tr>
+<td>Status page</td>
+<td>“stopped” meant paused <em>or</em> broken</td>
+<td>health table distinguishes the two</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>67 pytest cases</td>
+<td>303 assertions + 35 self-tests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="three-claims-i-refused-to-write-down">Three claims I refused to write down</h2>
+<p>The rewrite brief I was handed asserted three things. All three were false, and I had the evidence to reject them before writing the first file.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line-based patch tools fail on Python indentation</td>
+<td><strong>False</strong></td>
+<td>Not one recorded defect in the tree’s history was an indentation or patch-match failure. Every one was a path, a scope, a liveness check, or a return shape.</td>
+</tr>
+<tr>
+<td>Babashka starts ~10 ms vs Python ~100 ms</td>
+<td><strong>Backwards</strong></td>
+<td>Three cold runs each on the migration machine: Babashka 16-18 ms, <code>python3</code> 10-12 ms.</td>
+</tr>
+<tr>
+<td>S-expressions cut token cost</td>
+<td><strong>False during migration</strong></td>
+<td>6,236 lines written to replace 7,509. A rewrite pays one full read plus one full write per file.</td>
+</tr>
+</tbody>
+</table>
+<p>The startup numbers matter because they were the load-bearing justification. Both runtimes are noise next to a 25-second sweep, a 2-second probe timeout, or a 250 ms polite delay between API calls. Any post claiming a startup win here is selling something.</p>
+<h2 id="six-batches-one-rollback-point">Six batches, one rollback point</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1360 142" width="1360" height="142" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-clusters"><g class="pele-cluster" data-id="migration"><rect x="8" y="8" width="1343.54" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="54.9" y="33.6" text-anchor="middle">Migration</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_b0_b1_0"><path d="M207.63,81L248.63,81"/><path class="pele-marker" d="M255.63,81L247.63,84.36L247.63,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b1_b2_0"><path d="M396.13,81L437.13,81"/><path class="pele-marker" d="M444.13,81L436.13,84.36L436.13,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b2_b3_0"><path d="M628.66,81L669.66,81"/><path class="pele-marker" d="M676.66,81L668.66,84.36L668.66,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b3_b4_0"><path d="M860.27,81L901.27,81"/><path class="pele-marker" d="M908.27,81L900.27,84.36L900.27,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b4_b5_0"><path d="M1065.22,81L1106.22,81"/><path class="pele-marker" d="M1113.22,81L1105.22,84.36L1105.22,77.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="b0" transform="translate(117.82,81)"><rect x="-89.82" y="-33" width="179.63" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Preflight</tspan><tspan x="0" y="16.1">tag + parity skeleton</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b1" transform="translate(325.88,81)"><rect x="-70.25" y="-33" width="140.5" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Core libs</tspan><tspan x="0" y="16.1">config + profile</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b2" transform="translate(536.39,81)"><rect x="-92.26" y="-33" width="184.53" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Rules + IO</tspan><tspan x="0" y="16.1">guard 16/16 identical</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b3" transform="translate(768.46,81)"><rect x="-91.81" y="-33" width="183.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CLI entry</tspan><tspan x="0" y="16.1">report bytes identical</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b4" transform="translate(986.74,81)"><rect x="-78.47" y="-33" width="156.94" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Network</tspan><tspan x="0" y="16.1">isolated port only</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b5" transform="translate(1222.38,81)"><rect x="-109.16" y="-33" width="218.32" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Cutover</tspan><tspan x="0" y="16.1">49 .py deleted, CI bb-only</tspan></text></g></g> </svg></figure>
+<p>Every rung is a tagged commit where <strong>both trees still run</strong>. The Python files were not deleted on a schedule; deletion was gated on the Babashka side going green first.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Batch</th>
+<th>Scope</th>
+<th>Gate before the next rung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Preflight tag, <code>bb.edn</code>, parity skeleton</td>
+<td>tag exists, both trees runnable</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>config.clj</code>, <code>profile.clj</code></td>
+<td>value parity on both</td>
+</tr>
+<tr>
+<td>2</td>
+<td>scoring, guard, mailer, JSON boundary</td>
+<td>guard 16/16 identical</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CLI entry points, HTML report</td>
+<td>report bytes identical on a real packet</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CDP frames, SSE server</td>
+<td>server verified on an isolated port</td>
+</tr>
+<tr>
+<td>5</td>
+<td>cutover, CI rewrite</td>
+<td>303 assertions green, then delete</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-parity-gate-is-the-real-deliverable">The parity gate is the real deliverable</h2>
+<p>The strongest thing in this migration is not the Clojure. It is a gate that runs <strong>both implementations on the same inputs and diffs the values</strong>.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1143 188" width="1143" height="188" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_py_canon_0"><path d="M163.15,41L254.29,41"/><path class="pele-marker" d="M261.29,41L253.29,44.36L253.29,37.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_clj_diff_0"><path d="M439.12,147L585.88,147C593.57,147 593.57,102 601.26,102L606.38,102"/><path class="pele-marker" d="M613.38,102L605.38,105.36L605.38,98.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_canon_diff_0"><path d="M484.92,41L585.88,41C593.57,41 593.57,86 601.26,86L606.38,86"/><path class="pele-marker" d="M613.38,86L605.38,89.36L605.38,82.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_diff_verdict_0"><path d="M822.8,94L931.83,94"/><path class="pele-marker" d="M938.83,94L930.83,97.36L930.83,90.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_py_canon_0"><rect x="185.65" y="30.5" width="46.14" height="21" rx="3" fill="var(--_bg)"/><text x="208.72" y="45.9" text-anchor="middle">stdout</text></g><g class="pele-edge-label" data-id="L_clj_diff_0"><rect x="522.58" y="136.5" width="46.14" height="21" rx="3" fill="var(--_bg)"/><text x="545.65" y="151.9" text-anchor="middle">stdout</text></g><g class="pele-edge-label" data-id="L_canon_diff_0"><rect x="507.42" y="30.5" width="76.46" height="21" rx="3" fill="var(--_bg)"/><text x="545.65" y="45.9" text-anchor="middle">normalised</text></g><g class="pele-edge-label" data-id="L_diff_verdict_0"><rect x="845.3" y="83.5" width="64.03" height="21" rx="3" fill="var(--_bg)"/><text x="877.32" y="98.9" text-anchor="middle">exit code</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="py" transform="translate(85.58,41)"><rect x="-77.58" y="-33" width="155.15" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Python probe</tspan><tspan x="0" y="16.1">original tree runs</tspan></text></g><g class="pele-node pele-shape-rect" data-id="clj" transform="translate(373.1,147)"><rect x="-66.02" y="-33" width="132.03" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Clojure probe</tspan><tspan x="0" y="16.1">port runs</tspan></text></g><g class="pele-node pele-shape-rect" data-id="canon" transform="translate(373.1,41)"><rect x="-111.82" y="-33" width="223.63" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Canonicalise</tspan><tspan x="0" y="16.1">one normaliser, both sides</tspan></text></g><g class="pele-node pele-shape-rect" data-id="diff" transform="translate(718.09,94)"><rect x="-104.71" y="-33" width="209.42" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Diff</tspan><tspan x="0" y="16.1">exit code, not empty text</tspan></text></g><g class="pele-node pele-shape-rect" data-id="verdict" transform="translate(1036.43,94)"><rect x="-97.6" y="-33" width="195.2" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Verdict</tspan><tspan x="0" y="16.1">PASS on byte equality</tspan></text></g></g> </svg></figure>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Probe</th>
+<th>Result at handover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>config</td>
+<td>byte-identical, 4,206 bytes</td>
+</tr>
+<tr>
+<td>profile</td>
+<td>byte-identical, 9,567 bytes</td>
+</tr>
+<tr>
+<td>contact guard</td>
+<td>16 of 16 cases identical</td>
+</tr>
+<tr>
+<td>shortlist ordering</td>
+<td>123 of 123 lines identical</td>
+</tr>
+<tr>
+<td>report HTML</td>
+<td>byte-identical on a real packet</td>
+</tr>
+</tbody>
+</table>
+<p>A “pure move” that changes a constant, a keyword list, or a regex cannot pass this. The gate then shipped four silent failures of its own, each documented in its own header:</p>
+<ol>
+<li>An options map splatted into argv as three strings, so the diff received it as operands and wrote nothing.</li>
+<li><code>:out :string</code> returns a <strong>future</strong> in Babashka, so stringifying it yielded <code>""</code> and every comparison compared empty to empty.</li>
+<li>“Identical” was decided from empty diff text rather than the process exit code.</li>
+<li>An entry guard that never fired: exit 0, no output, no failure.</li>
+</ol>
+<p>A gate that cannot fail is worse than no gate. The fix was 35 assertions in a self-test suite that breaks things on purpose and requires the gate to scream.</p>
+<h2 id="where-the-invariants-actually-moved">Where the invariants actually moved</h2>
+<pre class="clojure"><code>;; One normaliser per direction. Snake on disk, kebab in memory.
+(def ^:private reader-opts {:key-fn wire-&gt;kebab})</code></pre>
+<p>Three properties became structural rather than grep-enforced. This is the honest core of the rewrite.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Invariant</th>
+<th>Python enforcement</th>
+<th>Babashka enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one owner per constant</td>
+<td>an audit script grepping <code>^FLOOR\s*=</code></td>
+<td>a <code>def</code> in one namespace; a second one is a different var</td>
+</tr>
+<tr>
+<td>key spelling at the boundary</td>
+<td>hand-written mapping in N places</td>
+<td>one module, <code>wire-&gt;kebab</code> and <code>kebab-&gt;snake</code></td>
+</tr>
+<tr>
+<td>transport failure</td>
+<td>exception unwinds through the caller</td>
+<td><code>{:status :error :msg}</code> — the caller decides</td>
+</tr>
+</tbody>
+</table>
+<p>The audit story is the one worth keeping. The Python audit printed <strong>STRUCTURE OK</strong> forever after the port, because its regex no longer matched anything. It was guarding an empty set, green, in CI. Clojure did not make the audit better; it made the <em>silent</em> version of that failure structurally unlikely.</p>
+<h2 id="network-layer-with-zero-dependencies">Network layer with zero dependencies</h2>
+<p>Babashka ships no WebSocket client and no HTTP server. Both were built from JDK interop instead of adding a package.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Need</th>
+<th>Interop used instead of a dependency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>drive the browser</td>
+<td><code>Runtime.evaluate</code> over a hand-rolled WebSocket frame — <code>Base64</code> handshake key, XOR mask on outbound frames</td>
+</tr>
+<tr>
+<td>stream telemetry</td>
+<td><code>java.net.ServerSocket</code>, one accept loop, <code>data: {...}</code> per tick</td>
+</tr>
+<tr>
+<td>timestamps</td>
+<td><code>java.time.Instant</code> at epoch seconds</td>
+</tr>
+</tbody>
+</table>
+<p>Three defects lived in that layer, and all three failed silently:</p>
+<ul>
+<li><code>(slurp in)</code> on the server socket <strong>deadlocks</strong>: an HTTP client never sends EOF, it waits for the response. Read one request line instead.</li>
+<li><code>compare-and-set!</code> returns a <strong>boolean</strong>, so the first event of every stream was literally <code>data: true</code>.</li>
+<li><code>String.getBytes</code> with four string arguments is an <strong>arity error</strong>, not concatenation. The event route closed every connection with no log line.</li>
+</ul>
+<h2 id="edit-protocol-why-full-file-writes">Edit protocol: why full-file writes</h2>
+<p>The brief also told me full-file writes beat incremental diffing because Python indentation breaks string matching. The conclusion survives; the reason does not.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Python line-patch</th>
+<th>Babashka full-file write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>half-applied edit</td>
+<td>valid file, wrong logic</td>
+<td>caught by the reader at load</td>
+</tr>
+<tr>
+<td>task config</td>
+<td>n/a</td>
+<td>EDN has no reader macros: <code>#(</code> fails with <code>No dispatch macro for: (</code></td>
+</tr>
+<tr>
+<td>review surface</td>
+<td>scattered hunks</td>
+<td>one file, one diff, one verdict</td>
+</tr>
+</tbody>
+</table>
+<p>That EDN failure is real and reproducible: adding a lambda to a task body makes the whole task file unloadable, which is a much better failure than a subtly wrong function. The protocol is worth keeping for that reason — not for indentation.</p>
+<h2 id="what-the-migration-did-not-prove">What the migration did not prove</h2>
+<p>Honesty is the point of this section, so it is a table rather than a footnote.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>browser submit driver</td>
+<td>never run against a live logged-in session; it throws instead of pretending</td>
+</tr>
+<tr>
+<td>live sweep path</td>
+<td>structurally verified, then rate-limited by my own probing; recovery via cron, unconfirmed at handover</td>
+</tr>
+<tr>
+<td><code>html-unescape</code></td>
+<td>two declared divergences at entity boundaries, budgeted at two diff lines so a third fails loudly</td>
+</tr>
+<tr>
+<td>post-cutover parity</td>
+<td>all five probes SKIP because the Python side is gone; that is the expected steady state</td>
+</tr>
+</tbody>
+</table>
+<h2 id="numbers">Numbers</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python at preflight</td>
+<td>44 tracked files, 7,509 lines</td>
+</tr>
+<tr>
+<td>Python deleted at cutover</td>
+<td>49 files (44 pre-existing + 5 parity probes added during the port)</td>
+</tr>
+<tr>
+<td>Babashka standing</td>
+<td>34 files, 6,236 lines</td>
+</tr>
+<tr>
+<td><code>bb test</code></td>
+<td>80 tests, 303 assertions, 0 failures</td>
+</tr>
+<tr>
+<td><code>bb self</code></td>
+<td>35 assertions, 0 failures</td>
+</tr>
+<tr>
+<td><code>bb audit</code> / <code>bb verify</code></td>
+<td>structure OK / all checks passed, 1 deferred</td>
+</tr>
+<tr>
+<td>Parallel test run</td>
+<td>4 processes, ~13 s wall</td>
+</tr>
+<tr>
+<td>Test venv removed</td>
+<td>9.9 MB, nothing references it</td>
+</tr>
+<tr>
+<td>Live service during migration</td>
+<td>untouched; tests bound an isolated port</td>
+</tr>
+<tr>
+<td>Emails sent, applications submitted by the migration</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The rewrite is worth doing for <strong>structural invariants</strong> and <strong>differential proof</strong> — not for cold start, and not for token savings.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

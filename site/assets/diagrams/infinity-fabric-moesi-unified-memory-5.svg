@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1390 124" width="1390" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(123.8,62)"><rect x="-115.8" y="-43.5" width="231.6" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Scalable
+Data Fabric (SDF)</tspan><tspan x="0" y="5.6">• Cache line transfers
+•</tspan><tspan x="0" y="26.6">Memory read/write •
+…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(395.6,62)"><rect x="-116" y="-54" width="232" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Scalable
+Control Fabric (S…</tspan><tspan x="0" y="-4.9">• Power
+management</tspan><tspan x="0" y="16.1">(DVFS) •
+Thermal</tspan><tspan x="0" y="37.1">monitorin…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(635.18,62)"><rect x="-83.58" y="-33" width="167.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CCD
+0</tspan><tspan x="0" y="16.1">(8 Zen cores +
+L3)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(842.35,62)"><rect x="-83.58" y="-33" width="167.17" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CCD
+1</tspan><tspan x="0" y="16.1">(8 Zen cores +
+L3)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1077.93,62)"><rect x="-111.99" y="-33" width="223.98" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">I/O
+Die</tspan><tspan x="0" y="16.1">(UMC × 2, PCIe, IF
+router)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1305.71,62)"><rect x="-75.79" y="-24" width="151.58" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">DDR5
+Channels</text></g></g>
+</svg>

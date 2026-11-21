@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Stop Parsing Chat Output When You Need Machine Decisions — nurazhar.com</title><meta content="RLHF pipelines parse uncalibrated chat text and fail softly to humans, while RLCD machines return typed enums with calibrated confidence that a deterministic gate can execute or escalate." name="description" /><link href="https://nurazhar.com/rlhf-vs-rlcd-calibrated-machine-decisions" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Stop Parsing Chat Output When You Need Machine Decisions — nurazhar.com" property="og:title" /><meta content="RLHF pipelines parse uncalibrated chat text and fail softly to humans, while RLCD machines return typed enums with calibrated confidence that a deterministic gate can execute or escalate." property="og:description" /><meta content="https://nurazhar.com/rlhf-vs-rlcd-calibrated-machine-decisions" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Stop Parsing Chat Output When You Need Machine Decisions — nurazhar.com" name="twitter:title" /><meta content="RLHF pipelines parse uncalibrated chat text and fail softly to humans, while RLCD machines return typed enums with calibrated confidence that a deterministic gate can execute or escalate." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Stop Parsing Chat Output When You Need Machine Decisions","description":"RLHF pipelines parse uncalibrated chat text and fail softly to humans, while RLCD machines return typed enums with calibrated confidence that a deterministic gate can execute or escalate.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/rlhf-vs-rlcd-calibrated-machine-decisions"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Stop Parsing Chat Output When You Need Machine Decisions</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-rlcd">rlcd</a><a class="post-tag" href="tag-rlhf">rlhf</a><a class="post-tag" href="tag-llm">llm</a><a class="post-tag" href="tag-typesafe">typesafe</a><a class="post-tag" href="tag-agents">agents</a><a class="post-tag" href="tag-architecture">architecture</a></span></div></header><div class="post-content"><p>My night job failed at 2am on an extra comma. The model output looked right in staging, my parser accepted it, then production sent one more field and the whole chain paged a human.</p>
+<p>That was the third time text prediction pretended to be a decision. I stopped trusting parsed chat that week and started demanding <strong>calibrated decisions</strong> with scores I could gate on.</p>
+<h2 id="section-1-the-two-paths-side-by-side">1. The Two Paths Side By Side</h2>
+<p>Path A predicts the next token and hopes the text parses. Path B decides among typed options and tells you how sure it is.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Path A: Legacy RLHF Flow</th>
+<th>Path B: RLCD TypeSafe Machine Flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Input Prompt, free text</td>
+<td>Structured Data Payload, typed input</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Dense LLM Decoder, next-token</td>
+<td>RLCD Machine Model (Jev, a closed-action-set decider), typesafe</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Uncalibrated Text Stream, no scores</td>
+<td>Confidence Vector and Typed Enum, 0.00 to 1.00</td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td>Regex / JSON Parse Hazard, brittle extract</td>
+<td>Deterministic Gate / Threshold Evaluator</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>Human In The Loop / Soft Fail, manual</td>
+<td>Automated Pipeline Action or Fallback Trigger</td>
+</tr>
+</tbody>
+</table>
+<p>The mechanical trade-off is simple: <strong>next-token text prediction</strong> optimizes for plausible language, while <strong>calibrated machine decisions</strong> optimize for executable outcomes with measured uncertainty.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1813 369" width="1813" height="369" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-clusters"><g class="pele-cluster" data-id="fallback"><rect x="1577.28" y="235" width="226.74" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="1655.97" y="260.6" text-anchor="middle">Fallback + Human</text></g><g class="pele-cluster" data-id="rlcd"><rect x="8" y="174" width="1416.68" height="156.5" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="107.36" y="199.6" text-anchor="middle">Path B - RLCD Machine</text></g><g class="pele-cluster" data-id="legacy"><rect x="234.39" y="8" width="1190.3" height="126" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="328.42" y="33.6" text-anchor="middle">Path A - Legacy RLHF</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_a_prompt_a_decoder_0"><path d="M381.99,81L478.55,81"/><path class="pele-marker" d="M485.55,81L477.55,84.36L477.55,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_a_decoder_a_stream_0"><path d="M668.27,81L762.52,81"/><path class="pele-marker" d="M769.52,81L761.52,84.36L761.52,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_a_stream_a_parse_0"><path d="M892.67,81L994.68,81"/><path class="pele-marker" d="M1001.68,81L993.68,84.36L993.68,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_a_parse_a_human_0"><path d="M1135.49,81L1252.29,81" stroke-dasharray="3 4"/><path class="pele-marker" d="M1259.29,81L1251.29,84.36L1251.29,77.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b_payload_b_jev_0"><path d="M160.05,277.5L262.08,277.5" stroke-width="2.5"/><path class="pele-marker" d="M269.08,277.5L261.08,280.86L261.08,274.14Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b_jev_b_vector_0"><path d="M461.56,277.5L575.25,277.5" stroke-width="2.5"/><path class="pele-marker" d="M582.25,277.5L574.25,280.86L574.25,274.14Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b_vector_b_gate_0"><path d="M760.53,277.5L905.74,277.5" stroke-width="2.5"/><path class="pele-marker" d="M912.74,277.5L904.74,280.86L904.74,274.14Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b_gate_b_action_0"><path d="M1084.8,269.5C1095.05,269.5 1095.05,247 1105.3,247L1235.86,247" stroke-width="2.5"/><path class="pele-marker" d="M1242.86,247L1234.86,250.36L1234.86,243.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_b_gate_b_fallback_0"><path d="M1084.8,285.5C1163.83,285.5 1163.83,308 1242.86,308L1610.28,308" stroke-dasharray="3 4"/><path class="pele-marker" d="M1617.28,308L1609.28,311.36L1609.28,304.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_a_prompt_a_decoder_0"><rect x="404.49" y="70.5" width="51.57" height="21" rx="3" fill="var(--_bg)"/><text x="430.27" y="85.9" text-anchor="middle">prompt</text></g><g class="pele-edge-label" data-id="L_a_decoder_a_stream_0"><rect x="690.77" y="70.5" width="49.24" height="21" rx="3" fill="var(--_bg)"/><text x="715.4" y="85.9" text-anchor="middle">tokens</text></g><g class="pele-edge-label" data-id="L_a_stream_a_parse_0"><rect x="915.17" y="70.5" width="57.01" height="21" rx="3" fill="var(--_bg)"/><text x="943.68" y="85.9" text-anchor="middle">raw text</text></g><g class="pele-edge-label" data-id="L_a_parse_a_human_0"><rect x="1157.99" y="70.5" width="71.8" height="21" rx="3" fill="var(--_bg)"/><text x="1193.89" y="85.9" text-anchor="middle">parse fails</text></g><g class="pele-edge-label" data-id="L_b_payload_b_jev_0"><rect x="182.55" y="267" width="57.03" height="21" rx="3" fill="var(--_bg)"/><text x="211.06" y="282.4" text-anchor="middle">typed in</text></g><g class="pele-edge-label" data-id="L_b_jev_b_vector_0"><rect x="484.06" y="267" width="68.69" height="21" rx="3" fill="var(--_bg)"/><text x="518.4" y="282.4" text-anchor="middle">calibrated</text></g><g class="pele-edge-label" data-id="L_b_vector_b_gate_0"><rect x="783.03" y="267" width="100.2" height="21" rx="3" fill="var(--_bg)"/><text x="833.14" y="282.4" text-anchor="middle">scores + enum</text></g><g class="pele-edge-label" data-id="L_b_gate_b_action_0"><rect x="1107.3" y="236.5" width="106.06" height="21" rx="3" fill="var(--_bg)"/><text x="1160.33" y="251.9" text-anchor="middle">high confidence</text></g><g class="pele-edge-label" data-id="L_b_gate_b_fallback_0"><rect x="1447.18" y="297.5" width="100.6" height="21" rx="3" fill="var(--_bg)"/><text x="1497.48" y="312.9" text-anchor="middle">low confidence</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="a_prompt" transform="translate(318.19,81)"><rect x="-63.8" y="-33" width="127.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Input Prompt</tspan><tspan x="0" y="16.1">free text</tspan></text></g><g class="pele-node pele-shape-rect" data-id="a_decoder" transform="translate(576.91,81)"><rect x="-91.36" y="-33" width="182.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Dense LLM Decoder</tspan><tspan x="0" y="16.1">next-token</tspan></text></g><g class="pele-node pele-shape-rect" data-id="a_stream" transform="translate(831.09,81)"><rect x="-61.58" y="-33" width="123.15" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Text Stream</tspan><tspan x="0" y="16.1">uncalibrated</tspan></text></g><g class="pele-node pele-shape-rect" data-id="a_parse" transform="translate(1068.59,81)"><rect x="-66.9" y="-33" width="133.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Parse Hazard</tspan><tspan x="0" y="16.1">regex / JSON</tspan></text></g><g class="pele-node pele-shape-rect" data-id="a_human" transform="translate(1331.99,81)"><rect x="-72.7" y="-33" width="145.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Human In Loop</tspan><tspan x="0" y="16.1">soft fail</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b_payload" transform="translate(94.02,277.5)"><rect x="-66.02" y="-33" width="132.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Data Payload</tspan><tspan x="0" y="16.1">structured</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b_jev" transform="translate(365.32,277.5)"><rect x="-96.24" y="-33" width="192.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">RLCD Machine Model</tspan><tspan x="0" y="16.1">Jev</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b_vector" transform="translate(671.39,277.5)"><rect x="-89.14" y="-33" width="178.29" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Confidence &amp; Enum</tspan><tspan x="0" y="16.1">0.00-1.00</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b_gate" transform="translate(998.77,277.5)"><rect x="-86.03" y="-33" width="172.06" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Deterministic Gate</tspan><tspan x="0" y="16.1">threshold evaluator</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b_action" transform="translate(1313.77,247)"><rect x="-70.91" y="-33" width="141.82" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Pipeline Action</tspan><tspan x="0" y="16.1">auto execute</tspan></text></g><g class="pele-node pele-shape-rect" data-id="b_fallback" transform="translate(1700.65,308)"><rect x="-83.37" y="-33" width="166.74" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Fallback Trigger</tspan><tspan x="0" y="16.1">escalate to human</tspan></text></g></g> </svg></figure>
+<p>The viewer above is self-contained HTML with dark-mode toggle, pan and zoom, search, and guided views. Path A renders in warn security rose dashed tones, Path B renders in accent green emphasis tones. Three inline panels carry the argument: amber for text prediction, emerald for calibrated decisions, cyan for the guardrail.</p>
+<h2 id="section-2-the-typed-contract-machines-can-execute">2. The Typed Contract Machines Can Execute</h2>
+<p>Free text cannot be gated. Typed output with a score can. This is the entire RLCD boundary:</p>
+<pre class="typescript"><code>interface RLCDDecision&lt;T&gt; {
+  decision: T;
+  confidenceScore: number; // Calibrated probability [0.00 to 1.00]
+  executionBoundary: 'AUTONOMOUS_EXECUTE' | 'ESCALATE_TO_HUMAN';
+  latencyMs: number;
+}</code></pre>
+<p>Jev is the RLCD machine model: it emits only <strong>typed enums</strong> from a closed action set, each with a <strong>calibrated score</strong>, never free text.</p>
+<p>Four fields do all the work. The <strong>typed enum</strong> <code>decision</code> restricts output to actions the pipeline implements. The <strong>confidence vector</strong> behind <code>confidenceScore</code> is calibrated, not a vibe. The <strong>execution boundary</strong> is derived, never guessed. The <strong>latency budget</strong> in <code>latencyMs</code> keeps slow judgments out of the fast path.</p>
+<p>The gate itself is one pure function, so same scores plus same threshold equal same route on every run:</p>
+<pre class="typescript"><code>const EXECUTE_THRESHOLD = 0.85;
+
+function route&lt;T&gt;(out: RLCDDecision&lt;T&gt;): RLCDDecision&lt;T&gt;['executionBoundary'] {
+  return out.confidenceScore &gt;= EXECUTE_THRESHOLD
+    ? 'AUTONOMOUS_EXECUTE'
+    : 'ESCALATE_TO_HUMAN';
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Gate check</th>
+<th>Verdict</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typed enum valid and score above threshold</td>
+<td>High confidence</td>
+<td><code>AUTONOMOUS_EXECUTE</code> to pipeline action</td>
+</tr>
+<tr>
+<td>Enum unknown or score below threshold</td>
+<td>Low confidence</td>
+<td><code>ESCALATE_TO_HUMAN</code> via fallback trigger</td>
+</tr>
+<tr>
+<td>Parse would have been needed at all</td>
+<td>Reject shape</td>
+<td>Never reaches the gate</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-3-zero-hallucination-guardrails-that-hold-at-2am">3. Zero-Hallucination Guardrails That Hold At 2am</h2>
+<p>The software boundary acts strictly on high-confidence typed outputs and routes everything else to escalation. No regex, no JSON repair, no retry-the-prompt loop.</p>
+<p><strong>Deterministic gate</strong> means same scores plus same threshold equals same route, every run. <strong>Threshold evaluator</strong> means the policy lives in one function with tests, not scattered across prompts. <strong>Fallback trigger</strong> means low confidence is a first-class exit with an owner, not a silent default.</p>
+<p>That night-comma failure disappears by construction. There is no comma to parse because there is no text to parse. Either Jev returns a known enum with a score I trust, or my pager gets a structured escalation with the vector attached:</p>
+<pre class="typescript"><code>interface Escalation&lt;T&gt; {
+  reason: 'LOW_CONFIDENCE' | 'UNKNOWN_ENUM';
+  rejected: RLCDDecision&lt;T&gt;;
+  scores: Record&lt;string, number&gt;;
+  owner: string;
+}</code></pre>
+<h2 id="section-4-key-takeaway">4. Key Takeaway</h2>
+<p>Parse text and you inherit its ambiguity, gate typed confidence and you inherit its certainty.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 765 373" width="765" height="373" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M387.84,95L387.84,136"/><path class="pele-marker" d="M387.84,143L384.48,135L391.2,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M322.24,230C322.24,247.5 121.34,247.5 121.34,265L121.34,271"/><path class="pele-marker" d="M121.34,278L117.98,270L124.7,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n3_0"><path d="M387.84,230L387.84,271"/><path class="pele-marker" d="M387.84,278L384.48,270L391.2,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n4_0"><path d="M453.44,230C453.44,247.5 648.56,247.5 648.56,265L648.56,271"/><path class="pele-marker" d="M648.56,278L645.2,270L651.92,270Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(387.84,51.5)"><rect x="-110.93" y="-43.5" width="221.86" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AMD
+Ryzen 7</tspan><tspan x="0" y="5.6">7730U (Barcelo, 2023)
+8C</tspan><tspan x="0" y="26.6">Zen 3 + 8CU RDNA 2
+…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(387.84,186.5)"><rect x="-117.6" y="-43.5" width="235.2" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AMD
+Ryzen AI</tspan><tspan x="0" y="5.6">9 HX 370 (Strix Point,
+2024)</tspan><tspan x="0" y="26.6">12C Zen 5 +
+16C…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(121.34,321.5)"><rect x="-113.34" y="-43.5" width="226.67" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Apple
+M4</tspan><tspan x="0" y="5.6">(2024) 10C CPU +
+10C</tspan><tspan x="0" y="26.6">GPU 16-core Neural
+Engi…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(387.84,321.5)"><rect x="-113.17" y="-43.5" width="226.34" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Intel
+Core Ultra</tspan><tspan x="0" y="5.6">7 258V (Lunar Lake,
+2024)</tspan><tspan x="0" y="26.6">8C Lion Cove + 8
+X…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(648.56,321.5)"><rect x="-107.55" y="-43.5" width="215.1" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">NVIDIA
+RTX 4060</tspan><tspan x="0" y="5.6">Laptop (discrete,
+2023)</tspan><tspan x="0" y="26.6">3072 CUDA cores No
+N…</tspan></text></g></g>
+</svg>

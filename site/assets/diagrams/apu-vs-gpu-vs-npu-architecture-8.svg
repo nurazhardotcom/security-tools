@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2296 103" width="2296" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(111.82,51.5)"><rect x="-103.82" y="-33" width="207.63" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Modern
+SoC
+(e.g. Apple</tspan><tspan x="0" y="16.1">M4,…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(365.45,51.5)"><rect x="-109.82" y="-43.5" width="219.63" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">CPU
+Complex</tspan><tspan x="0" y="5.6">8-16 cores performance
++</tspan><tspan x="0" y="26.6">efficiency</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(614.18,51.5)"><rect x="-98.91" y="-43.5" width="197.82" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">GPU
+Complex</tspan><tspan x="0" y="5.6">16-40 CUs RDNA 3.5
+/</tspan><tspan x="0" y="26.6">Apple
+GPU</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(868.45,51.5)"><rect x="-115.36" y="-33" width="230.72" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">NPU
+Block</tspan><tspan x="0" y="16.1">40-50 TOPS systolic
+arrays</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1128.09,51.5)"><rect x="-104.28" y="-43.5" width="208.56" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Media
+Engine</tspan><tspan x="0" y="5.6">8K encode/decode
+AV1,</tspan><tspan x="0" y="26.6">HEVC,
+VP9</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1377.95,51.5)"><rect x="-105.58" y="-43.5" width="211.17" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Display
+/ ISP</tspan><tspan x="0" y="5.6">multiple 8K outputs
+HDR</tspan><tspan x="0" y="26.6">pipeline</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1638.47,51.5)"><rect x="-114.94" y="-43.5" width="229.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Secure
+Enclave</tspan><tspan x="0" y="5.6">PSP / Apple SEP
+hardware</tspan><tspan x="0" y="26.6">root of
+trust</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1903.89,51.5)"><rect x="-110.48" y="-43.5" width="220.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">System
+Fabric</tspan><tspan x="0" y="5.6">cache-coherent
+ring/mesh</tspan><tspan x="0" y="26.6">all blocks connect
+h…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(2171.07,51.5)"><rect x="-116.7" y="-43.5" width="233.41" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">LPDDR5x-8533</tspan><tspan x="0" y="5.6">unified
+memory pool
+128-bit</tspan><tspan x="0" y="26.6">bus</tspan></text></g></g>
+</svg>

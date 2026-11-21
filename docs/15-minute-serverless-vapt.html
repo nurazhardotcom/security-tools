@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>TasteLocal: A Practical VAPT Checklist for Clojure and HTMX — nurazhar.com</title><meta content="A practical vulnerability assessment checklist for TasteLocal, a Clojure and HTMX culinary platform with role-based access, bookings, and SQLite/PostgreSQL support." name="description" /><link href="https://nurazhar.com/15-minute-serverless-vapt" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="TasteLocal: A Practical VAPT Checklist for Clojure and HTMX — nurazhar.com" property="og:title" /><meta content="A practical vulnerability assessment checklist for TasteLocal, a Clojure and HTMX culinary platform with role-based access, bookings, and SQLite/PostgreSQL support." property="og:description" /><meta content="https://nurazhar.com/15-minute-serverless-vapt" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="TasteLocal: A Practical VAPT Checklist for Clojure and HTMX — nurazhar.com" name="twitter:title" /><meta content="A practical vulnerability assessment checklist for TasteLocal, a Clojure and HTMX culinary platform with role-based access, bookings, and SQLite/PostgreSQL support." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TasteLocal: A Practical VAPT Checklist for Clojure and HTMX","description":"A practical vulnerability assessment checklist for TasteLocal, a Clojure and HTMX culinary platform with role-based access, bookings, and SQLite/PostgreSQL support.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/15-minute-serverless-vapt"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">TasteLocal: A Practical VAPT Checklist for Clojure and HTMX</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-security">security</a><a class="post-tag" href="tag-clojure">clojure</a><a class="post-tag" href="tag-htmx">htmx</a><a class="post-tag" href="tag-postgres">postgres</a><a class="post-tag" href="tag-vapt">vapt</a></span></div></header><div class="post-content"><p><!-- diagram:cards (Tier 1: 4-node chain as responsive HTML cards) -->
+<div style="display: flex; flex-flow: column; gap: 8px; max-width: 380px; margin: 24px auto; font-size: 14px; line-height: 1.5;"></p>
+<div style="border: 2px solid #d8d3cb; background: #f8f6f3; border-radius: 12px; padding: 14px; text-align: center;">
+<p>  <strong style="font-size: 15px;">HTMX Frontend</strong><br>
+  <span style="font-size: 12px; color: #475569;">session-backed requests</span>
+</div></p>
+<div style="text-align: center; font-size: 20px; color: #64748b;">↓</div>
+<div style="border: 2px solid #16a34a; background: #eaf6ee; border-radius: 12px; padding: 14px; text-align: center;">
+<p>  <strong style="font-size: 15px;">Clojure / Ring / HTTP Kit</strong><br>
+  <span style="font-size: 12px; color: #475569;">parameterized data access</span>
+</div></p>
+<div style="text-align: center; font-size: 20px; color: #64748b;">↓</div>
+<div style="border: 2px solid #d8d3cb; background: #f8f6f3; border-radius: 12px; padding: 14px; text-align: center;">
+<p>  <strong style="font-size: 15px;">SQLite / PostgreSQL</strong><br>
+  <span style="font-size: 12px; color: #475569;">constraints and permissions</span>
+</div></p>
+<div style="text-align: center; font-size: 20px; color: #64748b;">↓</div>
+<div style="border: 2px dashed #d97706; background: #fef6e0; border-radius: 12px; padding: 14px; text-align: center;">
+<p>  <strong style="font-size: 15px;">VAPT Checklist</strong><br>
+  <span style="font-size: 12px; color: #475569;">boundaries, tested early</span>
+</div></p>
+<p></div></p>
+<p>I used to think a vulnerability assessment needed a giant report before it could be useful. Then I started treating the application as a set of small, testable boundaries instead of a ceremony.</p>
+<p>This rewrite applies that approach to <strong><a href="https://nurazhar.com/">TasteLocal</a></strong>, a hyper-local culinary discovery platform with search, bookings, reviews, itineraries, and role-based dashboards. The public deployment is available at <strong><a href="https://lithan.nurazhar.com">lithan.nurazhar.com</a></strong>.</p>
+<p>The goal is not to claim that a short review replaces a formal penetration test. The goal is to show how a focused checklist makes the important security questions visible early.</p>
+<h2 id="the-application-surface">🧭 The Application Surface</h2>
+<p>TasteLocal keeps its runtime deliberately focused:</p>
+<ol>
+<li><strong>Frontend:</strong> Server-rendered HTML with <strong>HTMX</strong> for dynamic interactions, reducing the amount of client-side state to audit.</li>
+<li><strong>Backend:</strong> <strong>Clojure/Babashka</strong> using Ring and HTTP Kit for the request and session boundary.</li>
+<li><strong>Database:</strong> Embedded <strong>SQLite</strong> for a simple local mode, with PostgreSQL support for a production-style deployment.</li>
+<li><strong>Deployment:</strong> A Dockerized application running on Northflank.</li>
+</ol>
+<p>The platform exposes different workflows for Tourist/Foodie, Vendor/Business, and Admin users. That makes authorization—not just input validation—the central assessment concern.</p>
+<h2 id="the-vapt-checklist">🔍 The VAPT Checklist</h2>
+<p>A lean stack is easier to reason about, but it is not automatically secure. These are the checks that matter most for TasteLocal’s architecture.</p>
+<h3 id="section-1-html-injection-at-the-htmx-boundary">1. HTML Injection at the HTMX Boundary</h3>
+<p>HTMX responses often contain HTML fragments assembled from database values such as restaurant names, reviews, or vendor descriptions.</p>
+<ul>
+<li><strong>Check:</strong> Trace every user-controlled value from the request through persistence and into a response fragment.</li>
+<li><strong>Control:</strong> Escape output at the rendering boundary and verify that markup supplied as data cannot become executable HTML.</li>
+<li><strong>Test:</strong> Submit harmless HTML-shaped strings through every form, then inspect both the full page and partial HTMX responses.</li>
+</ul>
+<h3 id="section-2-role-based-access-control">2. Role-Based Access Control</h3>
+<p>A hidden button is not an authorization control. The server must enforce the role attached to the authenticated session on every restricted action.</p>
+<ul>
+<li><strong>Check:</strong> Exercise the same route as Tourist/Foodie, Vendor/Business, and Admin users.</li>
+<li><strong>Control:</strong> Enforce authorization in Ring middleware or the handler boundary before changing bookings, vendor records, reviews, or administrative settings.</li>
+<li><strong>Test:</strong> Replay restricted <code>GET</code> and <code>POST</code> requests with a valid session belonging to the wrong role and expect a deliberate <code>403</code> response.</li>
+</ul>
+<h3 id="section-3-session-and-authentication-handling">3. Session and Authentication Handling</h3>
+<p>Session-based applications need a clear boundary around cookies, login transitions, and logout behavior.</p>
+<ul>
+<li><strong>Check:</strong> Confirm that session cookies use secure deployment attributes, expire predictably, and are invalidated on logout.</li>
+<li><strong>Control:</strong> Keep password verification and session signing secrets in runtime configuration rather than source files.</li>
+<li><strong>Test:</strong> Try session reuse after logout, privilege changes, and login failures; verify that errors do not disclose account or implementation details.</li>
+</ul>
+<h3 id="section-4-database-queries-and-business-rules">4. Database Queries and Business Rules</h3>
+<p>Bookings, reviews, and itineraries are relational data with rules that should not depend on browser behavior.</p>
+<ul>
+<li><strong>Check:</strong> Review every query that accepts search terms, identifiers, or form values for parameter binding rather than string concatenation.</li>
+<li><strong>Control:</strong> Enforce database constraints for impossible states, such as invalid booking quantities or references to missing records.</li>
+<li><strong>Test:</strong> Send boundary values, malformed identifiers, and repeated submissions through both the normal UI and direct requests.</li>
+</ul>
+<h2 id="deployment-and-secret-hygiene">📦 Deployment and Secret Hygiene</h2>
+<p>The public repository makes the application easier to inspect, which also makes accidental configuration exposure easier to spot. Docker and Northflank should receive database credentials, session secrets, and other environment-specific values at runtime.</p>
+<p>The repository should contain <strong>configuration shape</strong>, not production credentials. A clean deployment review checks container configuration, environment-variable names, debug settings, logs, and error responses together.</p>
+<p>The public source is available in the <strong><a href="https://nurazhar.com/">lithan-capstone-project repository</a></strong>, while the running application is available at <strong><a href="https://lithan.nurazhar.com">lithan.nurazhar.com</a></strong>.</p>
+<h2 id="the-security-lesson">💡 The Security Lesson</h2>
+<p>A small architecture does not remove the need for VAPT. It gives the reviewer fewer boundaries to understand and fewer places for security assumptions to hide.</p>
+<p>The practical win is <strong>feedback velocity</strong>: test the session boundary, the HTMX rendering boundary, the authorization boundary, and the database boundary before a vague report turns into a backlog.</p>
+<p>TasteLocal is a useful example of that principle: keep the runtime understandable, make each role explicit, and turn every trust boundary into a repeatable test.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

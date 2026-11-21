@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1253 103" width="1253" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(118.86,51.5)"><rect x="-110.86" y="-43.5" width="221.73" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">bb
+build</tspan><tspan x="0" y="5.6">(post discovery → render
+→</tspan><tspan x="0" y="26.6">output)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(349.1,51.5)"><rect x="-79.37" y="-43.5" width="158.74" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">191
+parsed posts</tspan><tspan x="0" y="5.6">(title, date,
+tags,</tspan><tspan x="0" y="26.6">description,
+slug)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(585.83,51.5)"><rect x="-117.37" y="-43.5" width="234.74" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">generate-llms-txt</tspan><tspan x="0" y="5.6">→
+10 recent + topics + agent</tspan><tspan x="0" y="26.6">guide →
+/llms.tx…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(856.99,51.5)"><rect x="-113.79" y="-43.5" width="227.58" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">generate-llms-full-txt</tspan><tspan x="0" y="5.6">→
+every post with metadata</tspan><tspan x="0" y="26.6">→ /llms-full.txt
+(…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1127.44,51.5)"><rect x="-116.66" y="-43.5" width="233.31" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">_headers
+file</tspan><tspan x="0" y="5.6">→ Content-Type: text/plain
+→</tspan><tspan x="0" y="26.6">Cache-Control: 1…</tspan></text></g></g>
+</svg>

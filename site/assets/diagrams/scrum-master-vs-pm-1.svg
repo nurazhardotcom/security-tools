@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2934 103" width="2934" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(90.89,51.5)"><rect x="-82.89" y="-24" width="165.78" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">SCRUM
+MASTER</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(286.91,51.5)"><rect x="-73.14" y="-24" width="146.27" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Servant-Leader</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(507.42,51.5)"><rect x="-107.37" y="-43.5" width="214.74" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Coach
+&amp; Mentor</tspan><tspan x="0" y="5.6">Teaches the team
+Scrum</tspan><tspan x="0" y="26.6">and self-
+management</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(769.02,51.5)"><rect x="-114.24" y="-43.5" width="228.48" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Facilitator</tspan><tspan x="0" y="5.6">Runs
+Sprint events,</tspan><tspan x="0" y="26.6">ensures collaboration
+and…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1029.94,51.5)"><rect x="-106.67" y="-43.5" width="213.34" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Blocker
+Remover</tspan><tspan x="0" y="5.6">Shields the team
+from</tspan><tspan x="0" y="26.6">interruptions and
+remov…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1290.2,51.5)"><rect x="-113.59" y="-43.5" width="227.18" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Power:
+Influence only</tspan><tspan x="0" y="5.6">No formal authority
+Cannot</tspan><tspan x="0" y="26.6">fire, hire, or
+ass…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1541.8,51.5)"><rect x="-98.01" y="-24" width="196.02" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PROJECT
+MANAGER</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1770.27,51.5)"><rect x="-90.46" y="-24" width="180.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Command
+&amp;
+Control</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(2018.33,51.5)"><rect x="-117.59" y="-43.5" width="235.18" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Director</tspan><tspan x="0" y="5.6">Assigns
+tasks to individuals,</tspan><tspan x="0" y="26.6">tells them
+what…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2293.09,51.5)"><rect x="-117.17" y="-43.5" width="234.34" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Budget
+&amp; Timeline</tspan><tspan x="0" y="5.6">Owns the budget,
+schedule,</tspan><tspan x="0" y="26.6">and resource
+plan</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2554.96,51.5)"><rect x="-104.7" y="-43.5" width="209.41" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Reporting</tspan><tspan x="0" y="5.6">Reports
+project status
+to</tspan><tspan x="0" y="26.6">stakeholders</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2812.36,51.5)"><rect x="-112.7" y="-43.5" width="225.39" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Power:
+Formal authority</tspan><tspan x="0" y="5.6">Can hire, fire, assign
+work,</tspan><tspan x="0" y="26.6">and make
+executi…</tspan></text></g></g>
+</svg>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Scaling Micro-Transactions: Many-to-One Payout Batching inside Postgres — nurazhar.com</title><meta content="How to implement threshold-based payout batching using many-to-one database relations and PL/pgSQL triggers to minimize on-chain notary fees and transaction costs." name="description" /><link href="https://nurazhar.com/postgres-threshold-batching" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Scaling Micro-Transactions: Many-to-One Payout Batching inside Postgres — nurazhar.com" property="og:title" /><meta content="How to implement threshold-based payout batching using many-to-one database relations and PL/pgSQL triggers to minimize on-chain notary fees and transaction costs." property="og:description" /><meta content="https://nurazhar.com/postgres-threshold-batching" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Scaling Micro-Transactions: Many-to-One Payout Batching inside Postgres — nurazhar.com" name="twitter:title" /><meta content="How to implement threshold-based payout batching using many-to-one database relations and PL/pgSQL triggers to minimize on-chain notary fees and transaction costs." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Scaling Micro-Transactions: Many-to-One Payout Batching inside Postgres","description":"How to implement threshold-based payout batching using many-to-one database relations and PL/pgSQL triggers to minimize on-chain notary fees and transaction costs.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/postgres-threshold-batching"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Scaling Micro-Transactions: Many-to-One Payout Batching inside Postgres</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-postgres">postgres</a><a class="post-tag" href="tag-database">database</a><a class="post-tag" href="tag-architecture">architecture</a><a class="post-tag" href="tag-optimization">optimization</a></span></div></header><div class="post-content"><p>In a “No-Backend” architecture where the database is the primary application engine, writing clean and optimized business logic directly inside the database is key. </p>
+<p>Recently, while building <strong><a href="https://nurazhar.com/">lagu-lagu</a></strong>—a stateless payout registry for independent musicians—we ran into a common micro-transaction scaling bottleneck: <strong>notary fee bloat</strong>. </p>
+<p>If a fan tips an artist $1.00, triggering an outbound bank payout (via Tazapay) and committing a cryptographic proof to a public ledger (BSV Notary API) for <em>every single transaction</em> eats up all the artist’s micro-liquidity in network transaction fees. </p>
+<p>The solution? <strong>Threshold Payout Batching</strong> implemented natively in Postgres.</p>
+<hr />
+<h2 id="section-1-shifting-from-1-to-1-to-many-to-one-relations">1. Shifting from 1-to-1 to Many-to-One Relations</h2>
+<p>Initially, our <code>payouts</code> table had a <code>transaction_id</code> column with a <code>UNIQUE</code> constraint. This enforced a strict 1-to-1 relationship between fan payments and artist payouts:</p>
+<p><strong>Old architecture (1-to-1):</strong> one <code>Artist Payout</code> cleared exactly one <code>Fan Transaction</code>.</p>
+<p>To support batching, we inverted this relation. A single <code>payout</code> can clear multiple incoming <code>transactions</code>. The database structure became <strong>many-to-one</strong>:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 591 317" width="591" height="317" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_tx1_p_0"><path d="M90.47,56C90.47,73.5 271.16,73.5 271.16,91L271.16,97"/><path class="pele-marker" d="M271.16,104L267.8,96L274.52,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_tx2_p_0"><path d="M295.42,56L295.42,97"/><path class="pele-marker" d="M295.42,104L292.06,96L298.78,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_tx3_p_0"><path d="M500.36,56C500.36,73.5 319.67,73.5 319.67,91L319.67,97"/><path class="pele-marker" d="M319.67,104L316.31,96L323.03,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_p_artist_0"><path d="M271.16,170C271.16,180.25 208.96,180.25 208.96,190.5L208.96,236"/><path class="pele-marker" d="M208.96,243L205.6,235L212.32,235Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_p_platform_0"><path d="M319.67,170C319.67,180.25 381.87,180.25 381.87,190.5L381.87,236"/><path class="pele-marker" d="M381.87,243L378.51,235L385.23,235Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_p_artist_0"><rect x="197.18" y="192.5" width="23.57" height="21" rx="3" fill="var(--_bg)"/><text x="208.96" y="207.9" text-anchor="middle">80</text></g><g class="pele-edge-label" data-id="L_p_platform_0"><rect x="370.08" y="192.5" width="23.57" height="21" rx="3" fill="var(--_bg)"/><text x="381.87" y="207.9" text-anchor="middle">20</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="tx1" transform="translate(90.47,32)"><rect x="-82.47" y="-24" width="164.94" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Fan Transaction 1</text></g><g class="pele-node pele-shape-rect" data-id="p" transform="translate(295.42,137)"><rect x="-76.26" y="-33" width="152.51" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Grouped Payout</tspan><tspan x="0" y="16.1">12 dollars</tspan></text></g><g class="pele-node pele-shape-rect" data-id="tx2" transform="translate(295.42,32)"><rect x="-82.47" y="-24" width="164.94" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Fan Transaction 2</text></g><g class="pele-node pele-shape-rect" data-id="artist" transform="translate(208.96,276)"><rect x="-60.67" y="-33" width="121.34" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Artist Wallet</tspan><tspan x="0" y="16.1">80 percent</tspan></text></g><g class="pele-node pele-shape-rect" data-id="tx3" transform="translate(500.36,32)"><rect x="-82.47" y="-24" width="164.94" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Fan Transaction 3</text></g><g class="pele-node pele-shape-rect" data-id="platform" transform="translate(381.87,276)"><rect x="-72.23" y="-33" width="144.46" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Platform Wallet</tspan><tspan x="0" y="16.1">20 percent</tspan></text></g></g> </svg></figure>
+<h3 id="architectural-comparison">Architectural Comparison</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Standard 1-to-1 Payouts</th>
+<th>Many-to-One Threshold Batched Payouts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Relationship Schema</strong></td>
+<td><code>payouts</code> holds <code>transaction_id (Unique)</code></td>
+<td><code>transactions</code> holds <code>payout_id (Nullable)</code></td>
+</tr>
+<tr>
+<td><strong>Notary Cost (BSV)</strong></td>
+<td>$O(N)$ - Fee paid on <em>every single transaction</em></td>
+<td>$O(1)$ - Fee paid once per threshold batch</td>
+</tr>
+<tr>
+<td><strong>Outbound Disbursals</strong></td>
+<td>Instant payout on every single stream/tip</td>
+<td>Grouped payout once threshold (e.g., $10) is met</td>
+</tr>
+<tr>
+<td><strong>Integrity Enforcement</strong></td>
+<td>Hard database unique constraint</td>
+<td>Cascade deletion &amp; Set Null on payout removal</td>
+</tr>
+</tbody>
+</table>
+<p>In SQL, this is implemented by:
+1. Removing the <code>transaction_id</code> column from the <code>payouts</code> table.
+2. Adding a nullable <code>payout_id UUID REFERENCES payouts(id) ON DELETE SET NULL</code> to the <code>transactions</code> table.</p>
+<hr />
+<h2 id="section-2-natively-batching-with-plpgsql-triggers">2. Natively Batching with PL/pgSQL Triggers</h2>
+<p>Instead of spinning up a background cron job (which introduces latency and state drift), we use an <strong><code>AFTER UPDATE</code> row trigger</strong> in Postgres to calculate and batch balances on the fly. </p>
+<p>When a transaction status is updated to <code>'success'</code>, the trigger calculates the current pending balance of all successful transactions for the artist that have not yet been paid out:</p>
+<pre class="sql"><code>CREATE OR REPLACE FUNCTION process_payment_split()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_artist_id UUID;
+    v_pending_amount NUMERIC(12, 4);
+    v_amount_sent NUMERIC(12, 4);
+    v_commission_retained NUMERIC(12, 4);
+    v_payout_id UUID;
+    v_threshold NUMERIC(12, 4) := 10.0000; -- S$10.00 threshold
+BEGIN
+    -- Trigger split when transaction status updates to 'success'
+    IF NEW.status = 'success' AND (TG_OP = 'INSERT' OR OLD.status IS NULL OR OLD.status != 'success') THEN
+        -- Find the artist associated with the track
+        SELECT artist_id INTO v_artist_id FROM tracks WHERE id = NEW.track_id;
+
+        -- Sum all successful, unpaid transactions for this artist
+        SELECT COALESCE(SUM(t.amount), 0) INTO v_pending_amount
+        FROM transactions t
+        JOIN tracks tr ON t.track_id = tr.id
+        WHERE tr.artist_id = v_artist_id
+          AND t.status = 'success'
+          AND t.payout_id IS NULL;
+
+        -- If the accumulated balance meets or exceeds the threshold, batch the payout
+        IF v_pending_amount &gt;= v_threshold THEN
+            v_amount_sent := v_pending_amount * 0.80; -- 80% to artist
+            v_commission_retained := v_pending_amount * 0.20; -- 20% commission
+
+            -- Create a single grouped payout record
+            INSERT INTO payouts (artist_id, amount_sent, commission_retained, currency, status)
+            VALUES (v_artist_id, v_amount_sent, v_commission_retained, NEW.currency, 'pending')
+            RETURNING id INTO v_payout_id;
+
+            -- Update all pending transactions to point to this settling payout_id
+            UPDATE transactions
+            SET payout_id = v_payout_id
+            WHERE id IN (
+                SELECT t.id
+                FROM transactions t
+                JOIN tracks tr ON t.track_id = tr.id
+                WHERE tr.artist_id = v_artist_id
+                  AND t.status = 'success'
+                  AND t.payout_id IS NULL
+            );
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;</code></pre>
+<hr />
+<h2 id="section-3-the-stateless-proxy-loop">3. The Stateless Proxy Loop</h2>
+<p>Because the database handles the complex state transitions and batching internally, the serverless API router (GCP Cloud Function / Cloudflare Worker) remains completely stateless:</p>
+<ol>
+<li>The payment gateway webhook sends a <code>success</code> callback to the GCP Cloud Function.</li>
+<li>The function inserts the transaction into Neon Postgres.</li>
+<li>If the trigger finds the artist’s total pending balance is below the threshold, it commits the write and immediately returns a success message to the gateway (payout pending).</li>
+<li>If the threshold is reached, the database compiles the payout record and returns the new <code>payout_id</code>. The function detects this, calls the outbound Tazapay settlement API, submits a single Merkle notary proof on the blockchain, and commits.</li>
+</ol>
+<hr />
+<h2 id="conclusion-thermodynamic-software-engineering">Conclusion: Thermodynamic Software Engineering</h2>
+<p>By shifting the computational logic directly to Postgres constraints and trigger functions:
+* We achieve <strong>zero CPU overhead</strong> on the API proxy gateway.
+* We <strong>eliminate network transaction costs</strong> by $N$ times, ensuring micro-payments remain profitable for creators.
+* We preserve the <strong>single source of truth</strong> directly inside database relations.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2648 124" width="2648" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(53.57,62)"><rect x="-45.57" y="-33" width="91.14" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Product</tspan><tspan x="0" y="16.1">Owner</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(215.82,62)"><rect x="-76.69" y="-33" width="153.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Regular
+Backlog</tspan><tspan x="0" y="16.1">Refinement</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(413.65,62)"><rect x="-81.14" y="-33" width="162.27" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Clear
+Acceptance</tspan><tspan x="0" y="16.1">Criteria
+(GWT)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(607.9,62)"><rect x="-73.12" y="-33" width="146.24" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Align
+Work with</tspan><tspan x="0" y="16.1">Product
+Goal</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(817.28,62)"><rect x="-96.26" y="-33" width="192.51" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Proactive
+Stakeholder</tspan><tspan x="0" y="16.1">Engagement</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1066.43,62)"><rect x="-112.9" y="-54" width="225.79" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">•
+Review &amp;
+estimate</tspan><tspan x="0" y="-4.9">upcomi…</tspan><tspan x="0" y="16.1">•
+Break down large stories</tspan><tspan x="0" y="37.1">• 10% of team
+capa…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1326.44,62)"><rect x="-107.11" y="-54" width="214.22" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">•
+Given / When /
+Then</tspan><tspan x="0" y="-4.9">form…</tspan><tspan x="0" y="16.1">•
+Example: Given user is</tspan><tspan x="0" y="37.1">logged in, When
+they…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1590.62,62)"><rect x="-117.07" y="-54" width="234.14" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">•
+Every PBI maps
+to</tspan><tspan x="0" y="-4.9">Produc…</tspan><tspan x="0" y="16.1">•
+Kill low-value work early •</tspan><tspan x="0" y="37.1">Sprint Goal =
+s…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1851.01,62)"><rect x="-103.31" y="-54" width="206.62" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">•
+Sprint Reviews
+as</tspan><tspan x="0" y="-4.9">feedba…</tspan><tspan x="0" y="16.1">•
+Stakeholder demos &gt;</tspan><tspan x="0" y="37.1">status reports • Dig
+ou…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2109.66,62)"><rect x="-115.34" y="-24" width="230.69" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">REAL-WORLD
+SCENARIO</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2375.24,62)"><rect x="-110.23" y="-54" width="220.46" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Unclear
+requirements
++</tspan><tspan x="0" y="-4.9">sta…</tspan><tspan x="0" y="16.1">PO
+hasn’t refined the</tspan><tspan x="0" y="37.1">backlog. Devs spend
+spr…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2582.59,62)"><rect x="-57.12" y="-24" width="114.24" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">BENEFITS</text></g></g>
+</svg>

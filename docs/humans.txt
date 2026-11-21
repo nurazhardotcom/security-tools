@@ -1,0 +1,12 @@
+/* TEAM */
+Name: Nur Azhar
+Role: Cloud IAM & DevSecOps Security Automation Specialist
+Location: Singapore
+Contact: career@nurazhar.com
+GitHub: https://github.com/nurazhardotcom
+LinkedIn: https://www.linkedin.com/in/nur-azhar
+
+/* SITE */
+Name: nurazhar.com
+Stack: SBCL Common Lisp static site build, Node only for Mermaid/Pele diagram rendering, Cloudflare Pages
+Standards: llms.txt (https://nurazhar.com/llms.txt), sitemap.xml, RSS, security.txt

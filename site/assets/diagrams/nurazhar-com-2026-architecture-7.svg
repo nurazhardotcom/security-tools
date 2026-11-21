@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 247 1030" width="247" height="1030" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M123.12,56L123.12,97"/><path class="pele-marker" d="M123.12,104L119.76,96L126.48,96Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M123.12,191L123.12,232"/><path class="pele-marker" d="M123.12,239L119.76,231L126.48,231Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M123.12,347L123.12,388"/><path class="pele-marker" d="M123.12,395L119.76,387L126.48,387Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M123.12,482L123.12,523"/><path class="pele-marker" d="M123.12,530L119.76,522L126.48,522Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n5_0"><path d="M123.12,617L123.12,658"/><path class="pele-marker" d="M123.12,665L119.76,657L126.48,657Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n5_n6_0"><path d="M123.12,752L123.12,793"/><path class="pele-marker" d="M123.12,800L119.76,792L126.48,792Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n6_n7_0"><path d="M123.12,887L123.12,928"/><path class="pele-marker" d="M123.12,935L119.76,927L126.48,927Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(123.12,32)"><rect x="-112.68" y="-24" width="225.36" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">bb
+scripts/publish.bb
+&lt;slu…</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(123.12,147.5)"><rect x="-100.89" y="-43.5" width="201.78" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step
+1: Validate</tspan><tspan x="0" y="5.6">bb validate-post.bb
+→</tspan><tspan x="0" y="26.6">frontmatter,
+diagrams,…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(123.12,293)"><rect x="-98.67" y="-54" width="197.34" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Step
+1.5: PDPA</tspan><tspan x="0" y="-4.9">Scan
+bb</tspan><tspan x="0" y="16.1">scripts/pdpa-scan.bb
+→</tspan><tspan x="0" y="37.1">NRIC, phone,
+…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(123.12,438.5)"><rect x="-111.34" y="-43.5" width="222.67" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step
+2: Build</tspan><tspan x="0" y="5.6">bb build → D2 SVG
++</tspan><tspan x="0" y="26.6">pandoc HTML + llms.txt,
+…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(123.12,573.5)"><rect x="-103.11" y="-43.5" width="206.22" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step
+3: Validate</tspan><tspan x="0" y="5.6">Links bb validate-links
+→</tspan><tspan x="0" y="26.6">642 HTML files
+cro…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(123.12,708.5)"><rect x="-104.26" y="-43.5" width="208.53" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step
+4: Git</tspan><tspan x="0" y="5.6">Push git add + commit
++</tspan><tspan x="0" y="26.6">push → GitLab
+origin</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(123.12,843.5)"><rect x="-113.6" y="-43.5" width="227.2" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step
+5: Deploy</tspan><tspan x="0" y="5.6">npx wrangler pages
+deploy</tspan><tspan x="0" y="26.6">→ Cloudflare
+Pages…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(123.12,978.5)"><rect x="-115.12" y="-43.5" width="230.24" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Step
+6: Verify</tspan><tspan x="0" y="5.6">curl nurazhar.com/&lt;slug&gt;
+→</tspan><tspan x="0" y="26.6">200 OK
+confirmation</tspan></text></g></g>
+</svg>

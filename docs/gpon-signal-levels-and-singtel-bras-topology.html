@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>GPON Optical Signal Levels and Singtel BRAS Topology — nurazhar.com</title><meta content="Mapping the full GPON signal path from ONT to OLT to BRAS, with practical dBm thresholds for Singtel fibre broadband." name="description" /><link href="https://nurazhar.com/gpon-signal-levels-and-singtel-bras-topology" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="GPON Optical Signal Levels and Singtel BRAS Topology — nurazhar.com" property="og:title" /><meta content="Mapping the full GPON signal path from ONT to OLT to BRAS, with practical dBm thresholds for Singtel fibre broadband." property="og:description" /><meta content="https://nurazhar.com/gpon-signal-levels-and-singtel-bras-topology" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="GPON Optical Signal Levels and Singtel BRAS Topology — nurazhar.com" name="twitter:title" /><meta content="Mapping the full GPON signal path from ONT to OLT to BRAS, with practical dBm thresholds for Singtel fibre broadband." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPON Optical Signal Levels and Singtel BRAS Topology","description":"Mapping the full GPON signal path from ONT to OLT to BRAS, with practical dBm thresholds for Singtel fibre broadband.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/gpon-signal-levels-and-singtel-bras-topology"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">GPON Optical Signal Levels and Singtel BRAS Topology</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-networking">networking</a><a class="post-tag" href="tag-gpon">gpon</a><a class="post-tag" href="tag-singtel">singtel</a><a class="post-tag" href="tag-fibre">fibre</a><a class="post-tag" href="tag-infrastructure">infrastructure</a><a class="post-tag" href="tag-d-two">d-two</a></span></div></header><div class="post-content"><p>If you’ve ever logged into your Singtel ONT (typically ZTE F660/F620 or Nokia ONT) and seen a row of numbers under “Optical Signal Information” — RX power around -19 dBm, TX power around +3 dBm — you probably wondered: <em>is that good? What do these numbers actually mean?</em></p>
+<p>This post maps the full path an optical signal takes from your home to the internet, with the signal levels (dBm) at every hop, and what they tell you about your connection health.</p>
+<p>–</p>
+<h2 id="the-full-path">The Full Path</h2>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1688 82" width="1688" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(115.79,41)"><rect x="-107.79" y="-24" width="215.58" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Optical Network Terminal</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(378.25,41)"><rect x="-114.66" y="-24" width="229.33" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Optical Distribution Netwo…</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(593.6,41)"><rect x="-60.69" y="-24" width="121.38" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">1:32 Splitter</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(787.86,41)"><rect x="-93.58" y="-24" width="187.15" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Optical Line Terminal</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1008.36,41)"><rect x="-86.92" y="-24" width="173.84" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Aggregation Switch</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1250.66,41)"><rect x="-115.38" y="-33" width="230.75" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Broadband Remote Access</tspan><tspan x="0" y="16.1">Se…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1477.83,41)"><rect x="-71.8" y="-24" width="143.6" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Singtel IP Core</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1634.76,41)"><rect x="-45.13" y="-24" width="90.26" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Internet</text></g></g> </svg></figure>
+<hr />
+<h2 id="where-the-light-levels-matter">Where the Light Levels Matter</h2>
+<p>The optical signal only exists in the Passive Optical Network (PON) segment — ONT to Splitter to OLT. Everything after the OLT is electrical (Ethernet).</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1657 64" width="1657" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(95.38,32)"><rect x="-87.38" y="-24" width="174.75" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">TX: +0.5 to +5 dBm</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(322.34,32)"><rect x="-99.58" y="-24" width="199.17" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">RX: -8 to -28 dBm (B+)</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(561.94,32)"><rect x="-100.02" y="-24" width="200.05" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">RX: -8 to -32 dBm (C+)</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(811.98,32)"><rect x="-110.02" y="-24" width="220.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">~10 km fibre, 1:32 splitte…</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1066.94,32)"><rect x="-104.94" y="-24" width="209.87" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">TX: +1.5 to +5 dBm (B+)</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1310.58,32)"><rect x="-98.7" y="-24" width="197.41" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">TX: +3 to +7 dBm (C+)</text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1548.86,32)"><rect x="-99.58" y="-24" width="199.17" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">RX: -8 to -28 dBm (B+)</text></g></g> </svg></figure>
+<h3 id="practical-signal-level-guide">Practical signal level guide</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>RX Power (dBm)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-15 to -22</td>
+<td>Green / Ideal</td>
+</tr>
+<tr>
+<td>-22 to -25</td>
+<td>Yellow / Acceptable</td>
+</tr>
+<tr>
+<td>-25 to -28</td>
+<td>Yellow / Marginal (inspect)</td>
+</tr>
+<tr>
+<td>Below -28</td>
+<td>Red / Fail</td>
+</tr>
+<tr>
+<td>Above -8</td>
+<td>Red / Saturated (add attenuator)</td>
+</tr>
+</tbody>
+</table>
+<p>Singtel typically aims for -18 to -22 dBm RX at the ONT for GPON B+ optics. If you see -25 or below, your fibre termination point (FTP) may have a dirty connector or excessive bend loss.</p>
+<hr />
+<h2 id="singtel-bras-topology">Singtel BRAS Topology</h2>
+<p>After the OLT terminates the GPON signal, traffic enters the Ethernet/IP domain. Here’s how Singtel’s network is structured:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2715 82" width="2715" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(105.58,41)"><rect x="-97.58" y="-24" width="195.17" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ZTE F660 / F620 ONT</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(340.74,41)"><rect x="-97.57" y="-24" width="195.14" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Nokia XGS-PON ONR</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(563.87,41)"><rect x="-85.57" y="-24" width="171.14" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ZTE C600 (GPON)</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(769.68,41)"><rect x="-80.24" y="-33" width="160.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Nokia ISAM / IXR</tspan><tspan x="0" y="16.1">(XGS-PON)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(966.61,41)"><rect x="-76.69" y="-33" width="153.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Huawei MA5800</tspan><tspan x="0" y="16.1">(GPON/XGS)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1179.99,41)"><rect x="-96.7" y="-24" width="193.39" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Metro Ethernet Switch</text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1417.84,41)"><rect x="-101.15" y="-24" width="202.3" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Cisco ASR 9000 / 9900</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1630.79,41)"><rect x="-71.8" y="-24" width="143.6" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Nokia 7750 SR</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1857.52,41)"><rect x="-114.93" y="-24" width="229.86" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PPPoE session termination</text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2126.27,41)"><rect x="-113.82" y="-24" width="227.65" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">RADIUS auth + accounting</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2383.46,41)"><rect x="-103.37" y="-24" width="206.74" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">QoS policy enforcement</text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2616.87,41)"><rect x="-90.04" y="-24" width="180.08" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Singtel IP Backbone</text></g></g> </svg></figure>
+<h3 id="vlan-architecture-qinq">VLAN architecture (QinQ)</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1841 82" width="1841" height="82" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(66.46,41)"><rect x="-58.46" y="-24" width="116.91" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ONT Port 1</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(223.37,41)"><rect x="-58.46" y="-24" width="116.91" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ONT Port 2</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(425.18,41)"><rect x="-103.36" y="-24" width="206.72" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">S-VLAN (Service): 2001</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(675.9,41)"><rect x="-107.35" y="-24" width="214.7" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">C-VLAN (Customer): 101</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(911.94,41)"><rect x="-88.69" y="-24" width="177.38" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">S-VLAN termination</text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1133.31,41)"><rect x="-92.69" y="-33" width="185.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Transparent C-VLAN</tspan><tspan x="0" y="16.1">pass-th…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1351.58,41)"><rect x="-85.58" y="-24" width="171.17" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PPPoE termination</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1589.62,41)"><rect x="-112.45" y="-24" width="224.9" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">IP allocation via DHCP / I…</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1787.19,41)"><rect x="-45.13" y="-24" width="90.26" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Internet</text></g></g> </svg></figure>
+<hr />
+<h2 id="reading-your-onts-optical-levels">Reading Your ONT’s Optical Levels</h2>
+<h3 id="zte-f660-f620">ZTE F660 / F620</h3>
+<ol>
+<li>Browse to <code>http://192.168.1.1</code></li>
+<li>Login (default: <code>admin</code> / <code>admin</code> or on sticker on ONT)</li>
+<li>Go to <strong>Status &gt; ONT Info &gt; Optical Signal Information</strong></li>
+</ol>
+<p>You’ll see:</p>
+<pre class="text"><code>RX Power:      -19.2 dBm
+TX Power:      +3.5 dBm
+Temperature:   42°C
+Voltage:       3.31 V
+Bias Current:  12.5 mA</code></pre>
+<h3 id="nokia-onr-xgs-pon-for-3gbps-10gbps-plans">Nokia ONR (XGS-PON for 3Gbps / 10Gbps plans)</h3>
+<ol>
+<li>Browse to <code>http://192.168.1.1</code></li>
+<li>Login (credentials on sticker)</li>
+<li>Go to <strong>Diagnostics &gt; Optical Module Info</strong></li>
+</ol>
+<h3 id="what-to-look-for">What to look for</h3>
+<ul>
+<li><strong>RX Power</strong> should be between -18 and -22 dBm for a healthy connection</li>
+<li><strong>TX Power</strong> should be between +0.5 and +5 dBm</li>
+<li>If RX drops below -25 dBm, check:</li>
+<li>Dust cap on the fibre connector at the FTP (wall point)</li>
+<li>Fibre bend radius (sharp kinks cause loss)</li>
+<li>Dirty patch cord end at the ONT (use a one-click cleaner)</li>
+<li>If RX rises above -8 dBm, the signal is saturating the receiver — you need an optical attenuator</li>
+</ul>
+<hr />
+<h2 id="quick-reference-gpon-optical-classes">Quick Reference: GPON Optical Classes</h2>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Class</th>
+<th>OLT Tx</th>
+<th>OLT Rx Sens.</th>
+<th>ONT Tx</th>
+<th>ONT Rx Sens.</th>
+<th>Max Budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B+</td>
+<td>+1.5 to +5 dBm</td>
+<td>-28 dBm</td>
+<td>+0.5 to +5 dBm</td>
+<td>-28 dBm</td>
+<td>28 dB</td>
+</tr>
+<tr>
+<td>C+</td>
+<td>+3 to +7 dBm</td>
+<td>-32 dBm</td>
+<td>+0.5 to +5 dBm</td>
+<td>-32 dBm</td>
+<td>32 dB</td>
+</tr>
+<tr>
+<td>C++</td>
+<td>+4.5 to +10 dBm</td>
+<td>-33 dBm</td>
+<td>+0.5 to +5 dBm</td>
+<td>-33 dBm</td>
+<td>33 dB</td>
+</tr>
+</tbody>
+</table>
+<p>Singtel’s 1Gbps / 2Gbps plans primarily use <strong>GPON B+</strong> optics. XGS-PON (3Gbps and 10Gbps plans) uses <strong>N1 / N2</strong> class optics with a different wavelength (1270 nm upstream, 1577 nm downstream).</p>
+<hr />
+<h2 id="reference-typical-loss-budget-calculation">Reference: Typical Loss Budget Calculation</h2>
+<p>For a Singtel GPON connection with B+ optics:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 km fibre at 1490 nm (0.3 dB/km)</td>
+<td>-1.5 dB</td>
+</tr>
+<tr>
+<td>1:32 splitter</td>
+<td>-17 dB</td>
+</tr>
+<tr>
+<td>Connectors (4 × 0.5 dB)</td>
+<td>-2 dB</td>
+</tr>
+<tr>
+<td>Splices (3 × 0.1 dB)</td>
+<td>-0.3 dB</td>
+</tr>
+<tr>
+<td>Safety margin</td>
+<td>-3 dB</td>
+</tr>
+<tr>
+<td><strong>Total loss</strong></td>
+<td><strong>-23.8 dB</strong></td>
+</tr>
+</tbody>
+</table>
+<p>With an OLT transmitting at +3 dBm, the ONT receives: +3 - 23.8 = <strong>-20.8 dBm</strong> — well within the B+ limit of -28 dBm.</p>
+<hr />
+<p><em>GPON signal levels follow ITU-T G.984.2. Singtel network topology based on public documentation, job listings, and ZTE/Nokia OLT deployment info. Singtel currently pilots 50G XGS-PON (January 2026) while maintaining GPON B+ for legacy plans and XGS-PON for 3Gbps/10Gbps enhanced plans.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1035 124" width="1035" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(124.94,62)"><rect x="-116.94" y="-43.5" width="233.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Chromium
++ Node.js</tspan><tspan x="0" y="5.6">Single binary = 150-200
+MB</tspan><tspan x="0" y="26.6">Relies on GPU
+proc…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(387.24,62)"><rect x="-105.37" y="-54" width="210.74" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Arch/CachyOS:
+minimal</tspan><tspan x="0" y="-4.9">base</tspan><tspan x="0" y="16.1">fuse2
+= opt-in User
+must</tspan><tspan x="0" y="37.1">know</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(645.32,62)"><rect x="-112.71" y="-54" width="225.42" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Electron
+bug #XXXXX</tspan><tspan x="0" y="-4.9">AMDGPU GPU
+process</tspan><tspan x="0" y="16.1">crash Open since 2023
+No</tspan><tspan x="0" y="37.1">f…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(912.08,62)"><rect x="-114.05" y="-43.5" width="228.1" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">KWin
+Wayland default</tspan><tspan x="0" y="5.6">But Electron apps crash
+on</tspan><tspan x="0" y="26.6">Wayland → Users
+bl…</tspan></text></g></g>
+</svg>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Demystifying Arch Linux Packaging: PKGBUILDs, the AUR, and CachyOS — nurazhar.com</title><meta content="A deep dive into how packages are built, shared, and optimized on Arch Linux and CachyOS. Learn the differences between PKGBUILDs, the AUR, and custom repositories." name="description" /><link href="https://nurazhar.com/demystifying-arch-packaging-pkgbuilds-aur-cachyos" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Demystifying Arch Linux Packaging: PKGBUILDs, the AUR, and CachyOS — nurazhar.com" property="og:title" /><meta content="A deep dive into how packages are built, shared, and optimized on Arch Linux and CachyOS. Learn the differences between PKGBUILDs, the AUR, and custom repositories." property="og:description" /><meta content="https://nurazhar.com/demystifying-arch-packaging-pkgbuilds-aur-cachyos" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Demystifying Arch Linux Packaging: PKGBUILDs, the AUR, and CachyOS — nurazhar.com" name="twitter:title" /><meta content="A deep dive into how packages are built, shared, and optimized on Arch Linux and CachyOS. Learn the differences between PKGBUILDs, the AUR, and custom repositories." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Demystifying Arch Linux Packaging: PKGBUILDs, the AUR, and CachyOS","description":"A deep dive into how packages are built, shared, and optimized on Arch Linux and CachyOS. Learn the differences between PKGBUILDs, the AUR, and custom repositories.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/demystifying-arch-packaging-pkgbuilds-aur-cachyos"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Demystifying Arch Linux Packaging: PKGBUILDs, the AUR, and CachyOS</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-archlinux">archlinux</a><a class="post-tag" href="tag-cachyos">cachyos</a><a class="post-tag" href="tag-devops">devops</a><a class="post-tag" href="tag-packaging">packaging</a></span></div></header><div class="post-content"><p>Arch Linux and its performance-optimized sibling, CachyOS, have one of the most powerful and elegant packaging systems in the entire Linux ecosystem. However, for newcomers and developers transitioning from other distributions, concepts like <strong>PKGBUILDs</strong>, the <strong>AUR</strong>, <strong>AUR helpers</strong> (like <code>paru</code>/<code>yay</code>), and <strong>custom repository forks</strong> can quickly become confusing.</p>
+<p>If you have ever wondered:
+* <em>Is the AUR just full of binary files?</em>
+* <em>Why does CachyOS maintain its own custom PKGBUILD repository instead of using the AUR?</em>
+* <em>What is the actual step-by-step lifecycle of code turning into an installed package?</em></p>
+<p>This guide breaks it down with clear diagrams, comparisons, and technical details.</p>
+<hr />
+<h2 id="the-cooking-analogy">🍳 The Cooking Analogy</h2>
+<p>To understand this system, let’s look at a quick analogy:</p>
+<ul>
+<li><strong>Source Code</strong> is the <strong>raw ingredients</strong> (vegetables, meat, spices) sitting on a farm (GitHub/GitLab).</li>
+<li><strong>A PKGBUILD</strong> is the <strong>recipe</strong>. It tells you exactly how to prepare the ingredients, what pots to use, and how long to cook them.</li>
+<li><strong>The AUR (Arch User Repository)</strong> is a <strong>public recipe-sharing website</strong>. Anyone can upload a recipe here.</li>
+<li><strong>The Built Package</strong> is the <strong>cooked meal</strong> (e.g., a <code>.pkg.tar.zst</code> file). This is what you actually consume (install).</li>
+<li><strong>An AUR Helper (like <code>paru</code>)</strong> is your <strong>automated personal chef</strong>. It visits the recipe site, fetches the instructions, downloads the ingredients, cooks it, and serves it to you.</li>
+</ul>
+<hr />
+<h2 id="the-arch-package-lifecycle">🗺️ The Arch Package Lifecycle</h2>
+<p>Here is how source code on the internet eventually becomes a running application on your machine:</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 176 652" width="176" height="652" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_aur_source_0"><path d="M87.8,74L87.8,115"/><path class="pele-marker" d="M87.8,122L84.44,114L91.16,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_source_helper_0"><path d="M87.8,188L87.8,229"/><path class="pele-marker" d="M87.8,236L84.44,228L91.16,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_helper_makepkg_0"><path d="M87.8,302L87.8,343"/><path class="pele-marker" d="M87.8,350L84.44,342L91.16,342Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_makepkg_pkg_0"><path d="M87.8,416L87.8,457"/><path class="pele-marker" d="M87.8,464L84.44,456L91.16,456Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_pkg_target_0"><path d="M87.8,530L87.8,571"/><path class="pele-marker" d="M87.8,578L84.44,570L91.16,570Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="aur" transform="translate(87.8,41)"><rect x="-79.8" y="-33" width="159.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">AUR server</tspan><tspan x="0" y="16.1">hosts PKGBUILD</tspan></text></g><g class="pele-node pele-shape-rect" data-id="source" transform="translate(87.8,155)"><rect x="-78.9" y="-33" width="157.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Upstream source</tspan><tspan x="0" y="16.1">tarball</tspan></text></g><g class="pele-node pele-shape-rect" data-id="helper" transform="translate(87.8,269)"><rect x="-76.69" y="-33" width="153.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">AUR helper</tspan><tspan x="0" y="16.1">paru pulls recipe</tspan></text></g><g class="pele-node pele-shape-rect" data-id="makepkg" transform="translate(87.8,383)"><rect x="-64.23" y="-33" width="128.46" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">makepkg</tspan><tspan x="0" y="16.1">local compile</tspan></text></g><g class="pele-node pele-shape-rect" data-id="pkg" transform="translate(87.8,497)"><rect x="-66.02" y="-33" width="132.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Built package</tspan><tspan x="0" y="16.1">pkg.tar.zst</tspan></text></g><g class="pele-node pele-shape-rect" data-id="target" transform="translate(87.8,611)"><rect x="-69.13" y="-33" width="138.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Target system</tspan><tspan x="0" y="16.1">pacman install</tspan></text></g></g> </svg></figure>
+<hr />
+<h2 id="deep-dive-pkgbuild-vs-aur-vs-cachyos">🔍 Deep Dive: PKGBUILD vs. AUR vs. CachyOS</h2>
+<h3 id="section-1-what-is-a-pkgbuild">1. What is a PKGBUILD?</h3>
+<p>A <code>PKGBUILD</code> is a plain-text shell script containing variables and functions (like <code>prepare()</code>, <code>build()</code>, and <code>package()</code>). </p>
+<p>Here is a simplified look at what a <code>PKGBUILD</code> does:</p>
+<pre class="bash"><code>pkgname=freebuff-bin
+pkgver=0.0.106
+arch=('x86_64')
+depends=('glibc')
+
+source=("https://github.com/CodebuffAI/codebuff/releases/download/v${pkgver}/freebuff-linux")
+
+package() {
+    # Install the precompiled binary into the system binary path
+    install -Dm755 "${srcdir}/freebuff-linux" "${pkgdir}/usr/bin/freebuff"
+}</code></pre>
+<h3 id="section-2-is-the-aur-full-of-binary-files">2. Is the AUR Full of Binary Files?</h3>
+<p><strong>No.</strong> The AUR website only hosts <strong>text-based PKGBUILD scripts</strong> (along with occasional helper configuration files). It does not store <code>.exe</code>, <code>.bin</code>, or <code>.pkg.tar.zst</code> packages.</p>
+<p>However, some package names on the AUR end with <code>-bin</code> (e.g., <code>freebuff-bin</code>). This is a naming convention:
+* <strong><code>freebuff</code> (Source package)</strong>: The PKGBUILD downloads the raw C/Rust/Go source code, compiles it on your machine (which can take minutes or hours), and packages the result.
+* <strong><code>freebuff-bin</code> (Binary package)</strong>: The PKGBUILD skips compilation by downloading a pre-built binary compiled by the original developers (e.g., from their GitHub Releases page) and packages it instantly.</p>
+<h3 id="section-3-why-does-cachyos-maintain-its-own-pkgbuild-repository">3. Why does CachyOS maintain its own PKGBUILD repository?</h3>
+<p>CachyOS is a downstream distribution focused on squeezing out every drop of performance from modern hardware. Instead of fetching generic packages from Arch Linux or compilation scripts from the AUR, they maintain a fork called <code>CachyOS-PKGBUILDS</code>. </p>
+<p>They do this to implement three key enhancements:</p>
+<ol>
+<li><strong>Instruction Set Architecture (ISA) Optimization</strong>:</li>
+</ol>
+<p>   Standard Arch Linux packages are built for generic <code>x86-64</code> CPUs (compatible with older computers). CachyOS rebuilds these packages targeting <strong>x86-64-v3</strong> (which requires AVX2) and <strong>x86-64-v4</strong> (AVX-512). This makes CPU-bound software significantly faster.
+2. <strong>Custom Performance Patches</strong>:
+   CachyOS injects patches directly into their PKGBUILDs—such as customized kernel patches (<code>linux-cachyos</code>), CPU scheduler configurations (<code>scx</code> for sched-ext), and custom compiler flags (<code>-O3</code>, LTO).
+3. <strong>Stability &amp; Mirrors</strong>:
+   By compiling their own PKGBUILDs on dedicated build servers, CachyOS hosts pre-compiled, optimized binaries on their official package mirrors. This gives users optimized software without forcing them to spend hours compiling it locally.</p>
+<hr />
+<h2 id="comparison-with-traditional-distributions-debian-red-hat">🌎 Comparison with Traditional Distributions (Debian &amp; Red Hat)</h2>
+<p>If you are coming from a Debian-based (Ubuntu, Mint) or Red Hat-based (Fedora, RHEL) background, the Arch approach feels very different. Traditional distributions handle packaging and third-party software using different philosophies:</p>
+<h3 id="section-1-debian-ubuntu-apt-deb">1. Debian / Ubuntu (Apt &amp; <code>.deb</code>)</h3>
+<ul>
+<li><strong>How they distribute</strong>: Pre-compiled binaries (<code>.deb</code> files) hosted in large central repositories.</li>
+<li><strong>Third-Party / Community Apps</strong>: Instead of a single repository for community recipes, Debian/Ubuntu uses <strong>PPAs (Personal Package Archives)</strong>. A PPA is a separate hosted repository of actual pre-compiled binary packages.</li>
+<li><strong>Building Packages</strong>: Creating a <code>.deb</code> package requires a complex file structure (including a <code>debian/control</code> file, <code>debian/rules</code> file, etc.) and utilities like <code>dpkg-buildpackage</code>. It is significantly more difficult to write than a single <code>PKGBUILD</code> script.</li>
+</ul>
+<h3 id="section-2-red-hat-fedora-dnf-rpm">2. Red Hat / Fedora (DNF &amp; <code>.rpm</code>)</h3>
+<ul>
+<li><strong>How they distribute</strong>: Pre-compiled binaries (<code>.rpm</code> files).</li>
+<li><strong>Third-Party / Community Apps</strong>: Fedora uses <strong>COPR</strong> (Cool Other Package Repo), similar to Ubuntu’s PPAs. It hosts pre-compiled binaries built by users on Red Hat’s servers.</li>
+<li><strong>Building Packages</strong>: Creating an <code>.rpm</code> package requires writing an RPM <code>.spec</code> file. While structured, spec files are notoriously verbose and complex compared to the clean, Bash-like syntax of <code>PKGBUILD</code>s.</li>
+</ul>
+<h3 id="summary-of-differences">Summary of Differences</h3>
+<ul>
+<li><strong>Source vs. Binary Community Repos</strong>: The <strong>AUR</strong> distributes <strong>scripts</strong> (you compile locally). <strong>PPAs &amp; COPR</strong> distribute <strong>pre-compiled binaries</strong> (compiled on canonical servers and downloaded directly).</li>
+<li><strong>Simplicity</strong>: Arch’s <code>PKGBUILD</code> is a single, readable Bash script. Debian and Red Hat packages require complex build directories and specialized spec/rule syntaxes.</li>
+<li><strong>Optimization</strong>: Debian and RHEL prioritize stability and compatibility, targeting generic, older <code>x86-64</code> hardware. CachyOS rebuilds everything specifically to leverage modern CPU instructions.</li>
+</ul>
+<h3 id="visual-comparison-aur-vs-ppacopr-build-models">Visual Comparison: AUR vs. PPA/COPR Build Models</h3>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 220 449" width="220" height="449" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_server_source_0"><path d="M109.59,74L109.59,115"/><path class="pele-marker" d="M109.59,122L106.23,114L112.95,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_source_machine_0"><path d="M109.59,188L109.59,229"/><path class="pele-marker" d="M109.59,236L106.23,228L112.95,228Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_machine_program_0"><path d="M109.59,302L109.59,368"/><path class="pele-marker" d="M109.59,375L106.23,367L112.95,367Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_machine_program_0"><rect x="87.7" y="324.5" width="43.78" height="21" rx="3" fill="var(--_bg)"/><text x="109.59" y="339.9" text-anchor="middle">install</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="server" transform="translate(109.59,41)"><rect x="-79.79" y="-33" width="159.58" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">AUR server</tspan><tspan x="0" y="16.1">PKGBUILD script</tspan></text></g><g class="pele-node pele-shape-rect" data-id="source" transform="translate(109.59,155)"><rect x="-78.9" y="-33" width="157.81" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Upstream source</tspan><tspan x="0" y="16.1">GitHub tarball</tspan></text></g><g class="pele-node pele-shape-rect" data-id="machine" transform="translate(109.59,269)"><rect x="-101.59" y="-33" width="203.18" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">User machine</tspan><tspan x="0" y="16.1">compiles and packages</tspan></text></g><g class="pele-node pele-shape-rect" data-id="program" transform="translate(109.59,408)"><rect x="-79.8" y="-33" width="159.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Installed program</tspan><tspan x="0" y="16.1">pacman</tspan></text></g></g> </svg></figure>
+<hr />
+<h2 id="comparison-table">📊 Comparison Table</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Upstream Code / Release</th>
+<th>PKGBUILD Script</th>
+<th>AUR (Arch User Repo)</th>
+<th>CachyOS PKGBUILD Repo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What is it?</strong></td>
+<td>Raw application source code or generic binary releases.</td>
+<td>A text file containing build instructions.</td>
+<td>A community directory of PKGBUILD scripts.</td>
+<td>A curated collection of CachyOS-specific PKGBUILDs.</td>
+</tr>
+<tr>
+<td><strong>Host Location</strong></td>
+<td>GitHub, GitLab, official websites.</td>
+<td>Local filesystem (e.g., <code>/tmp</code>).</td>
+<td><code>aur.archlinux.org</code></td>
+<td><code>github.com/CachyOS/CachyOS-PKGBUILDS</code></td>
+</tr>
+<tr>
+<td><strong>Content Type</strong></td>
+<td><code>.tar.gz</code>, <code>.zip</code>, <code>.rs</code>, <code>.cpp</code>, <code>.go</code></td>
+<td>Plain text shell script (<code>bash</code> syntax).</td>
+<td>Git repositories containing only PKGBUILD files.</td>
+<td>Git repository containing CachyOS package build scripts.</td>
+</tr>
+<tr>
+<td><strong>Compilation</strong></td>
+<td>N/A (unbuilt source).</td>
+<td>Happens when you run <code>makepkg</code> on it.</td>
+<td>User compiles it locally (unless it’s a <code>-bin</code> package).</td>
+<td>Pre-compiled on CachyOS servers; distributed via pacman mirrors.</td>
+</tr>
+<tr>
+<td><strong>Optimizations</strong></td>
+<td>Generic.</td>
+<td>Up to the user’s local configuration.</td>
+<td>Generic.</td>
+<td>Highly optimized (AVX2, AVX-512, <code>-O3</code>, LTO).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="practical-takeaway">🛠️ Practical Takeaway</h2>
+<p>When you want to run new software like <strong>Freebuff</strong> (a terminal-based AI coding assistant):
+* You check if it is in the official repositories or <code>CachyOS-PKGBUILDS</code>.
+* If it isn’t, you use an AUR helper like <code>paru</code> (e.g., <code>paru -S freebuff-bin</code>).
+* <code>paru</code> reads the recipe from the AUR, downloads the binary release from upstream, and installs it cleanly on your system.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

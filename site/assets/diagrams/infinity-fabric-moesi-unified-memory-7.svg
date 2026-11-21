@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1758 103" width="1758" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(102.46,51.5)"><rect x="-94.46" y="-33" width="188.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Apple
+M-Series Ultra</tspan><tspan x="0" y="16.1">(Two Max dies
+fused)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(337.62,51.5)"><rect x="-100.69" y="-33" width="201.38" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">AMD
+Ryzen / EPYC</tspan><tspan x="0" y="16.1">(Multiple chiplets on
+IF)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(576.34,51.5)"><rect x="-98.03" y="-43.5" width="196.06" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">UltraFusion
+Interposer</tspan><tspan x="0" y="5.6">Silicon bridge 2.5
+TB/s</tspan><tspan x="0" y="26.6">bidirectional
+Cross-d…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(822.42,51.5)"><rect x="-108.05" y="-43.5" width="216.1" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">infinity
+Fabric IFOP</tspan><tspan x="0" y="5.6">Substrate traces
+~50-100</tspan><tspan x="0" y="26.6">GB/s per link
+Cross-…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1061.82,51.5)"><rect x="-91.35" y="-33" width="182.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Die
+0</tspan><tspan x="0" y="16.1">(CPU + GPU +
+SLC)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1284.52,51.5)"><rect x="-91.35" y="-33" width="182.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Die
+1</tspan><tspan x="0" y="16.1">(CPU + GPU +
+SLC)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1457.87,51.5)"><rect x="-42" y="-24" width="84" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">CCD
+0</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1581.87,51.5)"><rect x="-42" y="-24" width="84" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">CCD
+1</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1706.77,51.5)"><rect x="-42.9" y="-24" width="85.79" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">I/O
+Die</text></g></g>
+</svg>

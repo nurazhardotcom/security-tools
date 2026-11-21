@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>The Software Factory: From Infrastructure to Autonomous Development — nurazhar.com</title><meta content="My 2024 bare-metal to VMware migration was infrastructure virtualization, not a software factory — here&apos;s what a real factory is, and why OpenCode plus Muse Spark 1.3 are the local worker alternative to Warp&apos;s cloud orchestration bet." name="description" /><link href="https://nurazhar.com/software-factory-from-infrastructure-to-autonomous-development" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="The Software Factory: From Infrastructure to Autonomous Development — nurazhar.com" property="og:title" /><meta content="My 2024 bare-metal to VMware migration was infrastructure virtualization, not a software factory — here&apos;s what a real factory is, and why OpenCode plus Muse Spark 1.3 are the local worker alternative to Warp&apos;s cloud orchestration bet." property="og:description" /><meta content="https://nurazhar.com/software-factory-from-infrastructure-to-autonomous-development" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="The Software Factory: From Infrastructure to Autonomous Development — nurazhar.com" name="twitter:title" /><meta content="My 2024 bare-metal to VMware migration was infrastructure virtualization, not a software factory — here&apos;s what a real factory is, and why OpenCode plus Muse Spark 1.3 are the local worker alternative to Warp&apos;s cloud orchestration bet." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Software Factory: From Infrastructure to Autonomous Development","description":"My 2024 bare-metal to VMware migration was infrastructure virtualization, not a software factory — here's what a real factory is, and why OpenCode plus Muse Spark 1.3 are the local worker alternative to Warp's cloud orchestration bet.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/software-factory-from-infrastructure-to-autonomous-development"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">The Software Factory: From Infrastructure to Autonomous Development</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-software-factory">software-factory</a><a class="post-tag" href="tag-devops">devops</a><a class="post-tag" href="tag-cicd">cicd</a><a class="post-tag" href="tag-vmware">vmware</a><a class="post-tag" href="tag-platform-engineering">platform-engineering</a><a class="post-tag" href="tag-ai-agents">ai-agents</a><a class="post-tag" href="tag-warp">warp</a><a class="post-tag" href="tag-opencode">opencode</a><a class="post-tag" href="tag-muse-spark">muse-spark</a><a class="post-tag" href="tag-devin">devin</a><a class="post-tag" href="tag-github-copilot">github-copilot</a><a class="post-tag" href="tag-cursor">cursor</a></span></div></header><div class="post-content"><p>I virtualized everything in 2024 and thought I had built the future. I had not. I had only poured a better concrete floor, and the factory was still missing.</p>
+<p><strong>TL;DR:</strong> My 2024 VMware migration upgraded the <strong>foundational compute hardware</strong>. A <strong>Software Factory</strong> is the <strong>automated assembly line</strong> running on top of that compute. <strong>OpenCode</strong> and Meta’s <strong>Muse Spark 1.3</strong> are <strong>worker units and engines</strong>, while <strong>Warp</strong> is trying to build the <strong>cloud orchestration management suite</strong> that controls the workers.</p>
+<p>VMware virtualization modernizes <strong>where code lives</strong> by pooling physical hardware into elastic virtual compute. A Software Factory automates <strong>how code is created, tested, secured, and shipped</strong> across that compute.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Question it answers</th>
+<th>Example</th>
+<th>What I had in 2024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Infrastructure virtualization</strong></td>
+<td>Where does code run?</td>
+<td>Bare metal to VMware vSphere, shared hardware pool, dynamic allocation</td>
+<td>Yes — modernized base layer</td>
+</tr>
+<tr>
+<td><strong>Software Factory</strong></td>
+<td>How is code built and shipped?</td>
+<td>Git to automated testing to hardened deployable artefact</td>
+<td>No — still manual handoffs</td>
+</tr>
+<tr>
+<td><strong>AI-Powered Factory</strong></td>
+<td>Who writes the code?</td>
+<td>Human prompt to agent swarm to autonomous delivery</td>
+<td>No — experiment stage</td>
+</tr>
+</tbody>
+</table>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 248 529" width="248" height="529" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M123.82,95L123.82,136"/><path class="pele-marker" d="M123.82,143L120.46,135L127.18,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M123.82,230L123.82,271"/><path class="pele-marker" d="M123.82,278L120.46,270L127.18,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M123.82,386L123.82,427"/><path class="pele-marker" d="M123.82,434L120.46,426L127.18,426Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(123.82,51.5)"><rect x="-112.7" y="-43.5" width="225.41" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">BEFORE</tspan><tspan x="0" y="5.6">Bare Metal Single-purpose</tspan><tspan x="0" y="26.6">servers High maint…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(123.82,186.5)"><rect x="-112.7" y="-43.5" width="225.41" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">2024 MIGRATION</tspan><tspan x="0" y="5.6">VMware Cloud Foundation</tspan><tspan x="0" y="26.6">Shared pool Dynamic …</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(123.82,332)"><rect x="-86.48" y="-54" width="172.96" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">NEXT</tspan><tspan x="0" y="-4.9">Software Factory</tspan><tspan x="0" y="16.1">Automated pipeline</tspan><tspan x="0" y="37.1">Repeatab…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(123.82,477.5)"><rect x="-115.82" y="-43.5" width="231.63" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">2026+</tspan><tspan x="0" y="5.6">AI-Powered Factory Agents</tspan><tspan x="0" y="26.6">plus orchestration…</tspan></text></g></g> </svg></figure>
+<hr />
+<h2 id="what-i-actually-did-in-2024">What I Actually Did in 2024</h2>
+<p>I led infrastructure for a <strong>Singapore defence-adjacent organisation</strong> through a classic refresh. Rows of single-purpose physical servers became a VMware Cloud Foundation pool with dynamic resource allocation and modernized operations.</p>
+<p><strong>The win was real.</strong> Provisioning went from weeks of procurement to minutes of cloning. Patching became centralized. Utilization climbed because idle hosts could finally share load.</p>
+<p><strong>The confusion was also real.</strong> Stakeholders called it a software factory because everything looked modern. It was not. It was <strong>infrastructure virtualization</strong>, the concrete floor. No code moved faster because of it. No release became safer by default.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Before: bare metal</th>
+<th>After: VMware pool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical servers, one role per box</td>
+<td>Shared hardware pool, many workloads per cluster</td>
+</tr>
+<tr>
+<td>Manual provisioning and high maintenance</td>
+<td>Template cloning and centralized lifecycle</td>
+</tr>
+<tr>
+<td>Scaling means buying hardware</td>
+<td>Scaling means carving allocations</td>
+</tr>
+<tr>
+<td>Failure domain is the box</td>
+<td>Failure domain is the cluster policy</td>
+</tr>
+</tbody>
+</table>
+<p>The lesson stuck with me. <strong>Modernized operations</strong> are not the same as <strong>automated production</strong>. One gives you somewhere to run. The other gives you a way to ship.</p>
+<h2 id="what-a-software-factory-actually-is">What a Software Factory Actually Is</h2>
+<p>The modern definition has been stable since about 2018. A <strong>Software Factory</strong> is an <strong>automated, repeatable, secure</strong> pipeline for software production. The key is <strong>process automation over infrastructure</strong>.</p>
+<p>Think conveyor belt, not server rack. Code enters at one end. Tested, scanned, packaged artefacts exit at the other. Humans supervise gates. Machines do the carrying.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 248 913" width="248" height="913" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M123.82,74L123.82,115"/><path class="pele-marker" d="M123.82,122L120.46,114L127.18,114Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M123.82,230L123.82,271"/><path class="pele-marker" d="M123.82,278L120.46,270L127.18,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M123.82,365L123.82,406"/><path class="pele-marker" d="M123.82,413L120.46,405L127.18,405Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n3_n4_0"><path d="M123.82,500L123.82,541"/><path class="pele-marker" d="M123.82,548L120.46,540L127.18,540Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n4_n5_0"><path d="M123.82,614L123.82,655"/><path class="pele-marker" d="M123.82,662L120.46,654L127.18,654Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n5_n6_0"><path d="M123.82,770L123.82,811"/><path class="pele-marker" d="M123.82,818L120.46,810L127.18,810Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(123.82,41)"><rect x="-92.7" y="-33" width="185.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CODE REPO</tspan><tspan x="0" y="16.1">Git Versioned source</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(123.82,176)"><rect x="-105.14" y="-54" width="210.29" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">DEPLOYMENT</tspan><tspan x="0" y="-4.9">AUTOMATION</tspan><tspan x="0" y="16.1">Build gears Compile and</tspan><tspan x="0" y="37.1">assemble</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(123.82,321.5)"><rect x="-105.12" y="-43.5" width="210.24" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">AUTOMATED TESTING</tspan><tspan x="0" y="5.6">Unit plus integration Fail</tspan><tspan x="0" y="26.6">fast</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(123.82,456.5)"><rect x="-101.58" y="-43.5" width="203.15" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">BUILD AND PACKAGE</tspan><tspan x="0" y="5.6">Containers Docker and</tspan><tspan x="0" y="26.6">Kubernetes</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(123.82,581)"><rect x="-115.82" y="-33" width="231.63" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">SECURITY TESTING</tspan><tspan x="0" y="16.1">SAST plus SCA Policy gate</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(123.82,716)"><rect x="-97.59" y="-54" width="195.18" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">DEPLOYMENT</tspan><tspan x="0" y="-4.9">AUTOMATION</tspan><tspan x="0" y="16.1">Progressive rollout</tspan><tspan x="0" y="37.1">Reusable components</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(123.82,861.5)"><rect x="-109.13" y="-43.5" width="218.26" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">OUTPUTS</tspan><tspan x="0" y="5.6">Microservices Deployable</tspan><tspan x="0" y="26.6">applications</tspan></text></g></g> </svg></figure>
+<p><strong>Inputs are boring on purpose.</strong> A Git repository, a repeatable build script, a test suite that actually runs. Boring inputs are what make outputs trustworthy.</p>
+<p><strong>The middle is where factories live or die.</strong> Deployment automation removes snowflake servers. Automated testing catches regressions in minutes. Build and package produce <strong>reusable software components</strong> instead of one-off zips. Security testing is a gate, not a memo.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it guarantees</th>
+<th>What breaks without it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Code repository</strong></td>
+<td>Every change is tracked and reviewable</td>
+<td>Mystery binaries nobody can rebuild</td>
+</tr>
+<tr>
+<td><strong>Deployment automation</strong></td>
+<td>Same steps in dev, staging, prod</td>
+<td>Works on my machine releases</td>
+</tr>
+<tr>
+<td><strong>Automated testing</strong></td>
+<td>Regressions fail the line</td>
+<td>Bugs discovered by users</td>
+</tr>
+<tr>
+<td><strong>Build and package</strong></td>
+<td>Immutable container images</td>
+<td>Configuration drift per host</td>
+</tr>
+<tr>
+<td><strong>Security testing</strong></td>
+<td>Known CVEs block the conveyor</td>
+<td>Vulnerable images shipped silently</td>
+</tr>
+<tr>
+<td><strong>Deployment automation</strong></td>
+<td>Rollouts are reversible</td>
+<td>2am manual restarts</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs compound.</strong> Containers, microservices, and deployable applications stack into libraries the next team reuses. That compounding is the whole economic argument for the factory model.</p>
+<h2 id="engine-harness-and-factory-manager">Engine, Harness, and Factory Manager</h2>
+<p>Here is where my daily terminal stack meets the Panel 3 vision. Break the ecosystem into three roles. It stops the vendor noise fast.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 251 508" width="251" height="508" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M125.15,95L125.15,136"/><path class="pele-marker" d="M125.15,143L121.79,135L128.51,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M125.15,230L125.15,271"/><path class="pele-marker" d="M125.15,278L121.79,270L128.51,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M125.15,365L125.15,406"/><path class="pele-marker" d="M125.15,413L121.79,405L128.51,405Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(125.15,51.5)"><rect x="-108.44" y="-43.5" width="216.88" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">MANAGER</tspan><tspan x="0" y="5.6">Warp Factories GitHub</tspan><tspan x="0" y="26.6">Copilot Workspace Clou…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(125.15,186.5)"><rect x="-115.38" y="-43.5" width="230.77" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">HARNESS</tspan><tspan x="0" y="5.6">OpenCode and Muse Code</tspan><tspan x="0" y="26.6">Cursor Local agent loop</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(125.15,321.5)"><rect x="-117.15" y="-43.5" width="234.3" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">ENGINE</tspan><tspan x="0" y="5.6">Muse Spark 1.3 Gemini and</tspan><tspan x="0" y="26.6">Claude Reasoning c…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(125.15,456.5)"><rect x="-107.56" y="-43.5" width="215.12" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">FLOOR</tspan><tspan x="0" y="5.6">VMware and bare metal</tspan><tspan x="0" y="26.6">Defence enterprise com…</tspan></text></g></g> </svg></figure>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Role</th>
+<th>Analogy</th>
+<th>Examples</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Engine</strong></td>
+<td>Brain</td>
+<td><strong>Muse Spark 1.3</strong>, Gemini, Claude</td>
+<td>Reasoning, tool-call decisions, 1M-context recall</td>
+</tr>
+<tr>
+<td><strong>Harness</strong></td>
+<td>Hands</td>
+<td><strong>OpenCode</strong>, Muse Code, Cursor</td>
+<td>File reads, terminal commands, diffs, local loop</td>
+</tr>
+<tr>
+<td><strong>Manager</strong></td>
+<td>Foreman</td>
+<td><strong>Warp</strong>, Copilot Workspace, Devin</td>
+<td>Fleet of agents, queues, cloud runners, PR flow</td>
+</tr>
+<tr>
+<td><strong>Floor</strong></td>
+<td>Concrete</td>
+<td>VMware, bare metal</td>
+<td>CPU, memory, network, sovereignty boundary</td>
+</tr>
+</tbody>
+</table>
+<h3 id="muse-spark-13-is-the-engine">Muse Spark 1.3 Is the Engine</h3>
+<p>Muse Spark 1.3 has no visual UI of its own in my workflow. It receives file contents, terminal logs, and prompts, then outputs structured tool-calling decisions like editing a policy file or running a test suite.</p>
+<p><strong>The power is context and reasoning.</strong> A 1M-context multimodal core can hold an entire service in working memory. That matters for cross-file refactors where a smaller model loses the plot halfway through.</p>
+<p><strong>The limit is also clear.</strong> An engine without a harness cannot touch anything. It proposes. It does not execute. That separation is a safety feature I want to keep.</p>
+<h3 id="opencode-is-the-harness">OpenCode Is the Harness</h3>
+<p>OpenCode runs inside my terminal and gives the engine hands. It reads local Git files, executes shell commands, shows diffs, and loops until tests pass. I drive it from Kitty and Konsole on Linux.</p>
+<p><strong>The win is modularity.</strong> Today the engine is Muse Spark 1.3. Tomorrow it can be Claude or local weights. The harness stays constant. My muscle memory, keybindings, and audit trail survive the swap.</p>
+<p><strong>The win is locality.</strong> Code never has to leave the machine for the loop to work. For regulated or defence-adjacent work, that property alone keeps the local harness relevant even as cloud factories get louder.</p>
+<h3 id="warp-wants-to-be-the-orchestrator">Warp Wants to Be the Orchestrator</h3>
+<p>Warp Factories want to spin up dozens of headless agent loops in the cloud. A bug report lands in Jira. The orchestration engine triggers an agent using a frontier model, writes code, runs tests in CI, and opens a pull request.</p>
+<p><strong>The pitch is scale.</strong> Instead of one developer driving one OpenCode loop, you supervise a fleet. Humans move from typing code to reviewing agent output and owning architecture.</p>
+<p><strong>The incumbents see the same prize.</strong> Devin sells autonomous task completion. GitHub Copilot Workspace pushes from autocomplete toward task-level delivery. Cursor blends local speed with cloud agents. Panel 3 is a land grab for the <strong>entire development lifecycle</strong>, not just the editor.</p>
+<h2 id="three-counter-arguments-i-have-to-answer">Three Counter-Arguments I Have to Answer</h2>
+<p>An honest factory post needs its failure modes. These are the three I would demand from anyone pitching a 2026+ autonomous standard.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Counter-argument</th>
+<th>Panel 2 truth</th>
+<th>Panel 3 risk</th>
+<th>My mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data sovereignty versus cloud factories</strong></td>
+<td>Pipelines can run air-gapped</td>
+<td>Warp and Devin backends want your AST and codebase</td>
+<td>Keep harness local for sensitive repos, trial cloud loops only on public code</td>
+</tr>
+<tr>
+<td><strong>Determinism versus non-determinism</strong></td>
+<td>Same commit gives same artefact</td>
+<td>Probabilistic agents rewrite the build chain</td>
+<td>Pin agents behind deterministic gates: tests, SAST, signed images, human approve</td>
+</tr>
+<tr>
+<td><strong>Maintenance-debt trap</strong></td>
+<td>Humans write slowly, review carefully</td>
+<td>Agents generate faster than teams can review</td>
+<td>Treat review capacity as the bottleneck, throttle spawn rate, own architecture</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sovereignty is non-negotiable.</strong> Defence and air-gapped environments cannot stream source to external orchestration backends. The local Engine plus Harness pattern is not nostalgia. It is the only compliant shape for that data class.</p>
+<p><strong>Determinism must be preserved.</strong> Classic CI gives reproducible builds. Agent output is probabilistic by nature. The fix is layering: let agents propose inside a deterministic factory that still signs, scans, and blocks.</p>
+<p><strong>Review is the new bottleneck.</strong> Autonomous output shifts toil from writing code to verifying architectural integrity. If you spawn fifty loops with two reviewers, you built a debt machine. Throttle concurrency to review bandwidth.</p>
+<h2 id="where-i-am-and-what-comes-next">Where I Am and What Comes Next</h2>
+<p>I built the floor in 2024. The conveyor is the current gap. Autonomy is a controlled experiment, not a migration.</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 252 529" width="252" height="529" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_n0_n1_0"><path d="M125.59,95L125.59,136"/><path class="pele-marker" d="M125.59,143L122.23,135L128.95,135Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n1_n2_0"><path d="M125.59,230L125.59,271"/><path class="pele-marker" d="M125.59,278L122.23,270L128.95,270Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_n2_n3_0"><path d="M125.59,386L125.59,427"/><path class="pele-marker" d="M125.59,434L122.23,426L128.95,426Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(125.59,51.5)"><rect x="-110.48" y="-43.5" width="220.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">DONE</tspan><tspan x="0" y="5.6">VMware floor Shared pool</tspan><tspan x="0" y="26.6">live</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(125.59,186.5)"><rect x="-95.81" y="-43.5" width="191.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">OPEN</tspan><tspan x="0" y="5.6">Factory pipeline Git to</tspan><tspan x="0" y="26.6">signed deploy</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(125.59,332)"><rect x="-96.7" y="-54" width="193.41" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">EXPERIMENT</tspan><tspan x="0" y="-4.9">Autonomous loop</tspan><tspan x="0" y="16.1">OpenCode plus Spark</tspan><tspan x="0" y="37.1">locally</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(125.59,477.5)"><rect x="-117.59" y="-43.5" width="235.18" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">BLOCKED</tspan><tspan x="0" y="5.6">Cloud fleet Until sovereignty</tspan><tspan x="0" y="26.6">clears</tspan></text></g></g> </svg></figure>
+<p><strong>First, finish the classic factory.</strong> Versioned source, automated tests that gate merges, containerized packaging, security scans that block, progressive deployment with rollback. No agents needed for this payoff.</p>
+<p><strong>Second, run one local autonomous loop.</strong> OpenCode plus Muse Spark 1.3 on a non-sensitive repo. Measure review time, defect escape rate, and rollback frequency. Write down the numbers before scaling.</p>
+<p><strong>Third, evaluate Warp as orchestration, not magic.</strong> Ask where code executes, where logs persist, what leaves the boundary, and how you revoke a fleet. If a vendor cannot answer those plainly, they are not ready for regulated work.</p>
+<p>I built the floor in 2024. The factory comes next.</p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2771 103" width="2771" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(112.25,51.5)"><rect x="-104.25" y="-24" width="208.5" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">1.
+CORE
+PHILOSOPHY</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(334.06,51.5)"><rect x="-77.56" y="-24" width="155.12" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">THEIR
+JARGON</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(536.31,51.5)"><rect x="-84.7" y="-33" width="169.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Embracing
+change</tspan><tspan x="0" y="16.1">over rigid
+planning</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(728.81,51.5)"><rect x="-67.8" y="-33" width="135.6" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Iterative
+value</tspan><tspan x="0" y="16.1">delivery</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(908.42,51.5)"><rect x="-71.81" y="-33" width="143.62" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Continuous</tspan><tspan x="0" y="16.1">feedback
+loops</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1119.57,51.5)"><rect x="-99.34" y="-24" width="198.69" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">YOUR
+TRANSLATION</text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1372.94,51.5)"><rect x="-114.03" y="-43.5" width="228.06" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Collapse
+entropy by</tspan><tspan x="0" y="5.6">delivering small
+functioning</tspan><tspan x="0" y="26.6">chunks instead
+o…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1620.1,51.5)"><rect x="-93.12" y="-33" width="186.24" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">2.
+THE MECHANICS</tspan><tspan x="0" y="16.1">(Scrum
+Lo…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1865.46,51.5)"><rect x="-112.25" y="-43.5" width="224.5" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Product
+Backlog</tspan><tspan x="0" y="5.6">Master list of
+requirements</tspan><tspan x="0" y="26.6">prioritized by
+bu…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2125.52,51.5)"><rect x="-107.81" y="-43.5" width="215.62" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Sprint
+Planning</tspan><tspan x="0" y="5.6">Select high-priority
+chunk</tspan><tspan x="0" y="26.6">for fixed 2-week
+w…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2389.33,51.5)"><rect x="-116" y="-43.5" width="232" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Daily
+Standup</tspan><tspan x="0" y="5.6">15-min sync
+Identify</tspan><tspan x="0" y="26.6">impediments
+Zero-entropy…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2653.78,51.5)"><rect x="-108.45" y="-43.5" width="216.9" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Sprint
+Review &amp;</tspan><tspan x="0" y="5.6">Retrospective Demo
+to</tspan><tspan x="0" y="26.6">stakeholders Optimize
+e…</tspan></text></g></g>
+</svg>

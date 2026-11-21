@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Switching to a Private DNS Resolver — Cloudflare vs Quad9 Benchmarked — nurazhar.com</title><meta content="Benchmarked Singtel ONT, Google, Cloudflare, and Quad9 from Singapore — Quad9 wins on privacy and DoH speed, Cloudflare wins on plain DNS latency." name="description" /><link href="https://nurazhar.com/switching-to-cloudflare-dns" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Switching to a Private DNS Resolver — Cloudflare vs Quad9 Benchmarked — nurazhar.com" property="og:title" /><meta content="Benchmarked Singtel ONT, Google, Cloudflare, and Quad9 from Singapore — Quad9 wins on privacy and DoH speed, Cloudflare wins on plain DNS latency." property="og:description" /><meta content="https://nurazhar.com/switching-to-cloudflare-dns" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Switching to a Private DNS Resolver — Cloudflare vs Quad9 Benchmarked — nurazhar.com" name="twitter:title" /><meta content="Benchmarked Singtel ONT, Google, Cloudflare, and Quad9 from Singapore — Quad9 wins on privacy and DoH speed, Cloudflare wins on plain DNS latency." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Switching to a Private DNS Resolver — Cloudflare vs Quad9 Benchmarked","description":"Benchmarked Singtel ONT, Google, Cloudflare, and Quad9 from Singapore — Quad9 wins on privacy and DoH speed, Cloudflare wins on plain DNS latency.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/switching-to-cloudflare-dns"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Switching to a Private DNS Resolver — Cloudflare vs Quad9 Benchmarked</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-dns">dns</a><a class="post-tag" href="tag-cloudflare">cloudflare</a><a class="post-tag" href="tag-quad9">quad9</a><a class="post-tag" href="tag-privacy">privacy</a><a class="post-tag" href="tag-networking">networking</a><a class="post-tag" href="tag-singtel">singtel</a></span></div></header><div class="post-content"><p>Every DNS query your machine makes is a question shouted into a room. Whoever answers owns a piece of your browsing map.</p>
+<p>For months my system was using <strong>Quad9 (9.9.9.9)</strong> as primary with <strong>Google (8.8.8.8)</strong> and <strong>Cloudflare (1.1.1.1)</strong> as fallbacks — and the per-link DNS was handed out by my <strong>Singtel ONT</strong> at <code>192.168.1.254</code>, which forwards to Singtel’s own resolvers.</p>
+<p>I benchmarked all options from Singapore. Here’s the data.</p>
+<hr />
+<h2 id="step-1-what-dns-was-i-actually-using">Step 1: What DNS Was I Actually Using?</h2>
+<pre class="bash"><code>$ resolvectl status
+Global:
+  Current DNS Server: 9.9.9.9#dns.quad9.net
+  Fallback DNS: 9.9.9.9, 1.1.1.1, 8.8.8.8
+
+Link 2 (wlan0):
+  Current DNS Server: 192.168.1.254
+  DNS Servers: 192.168.1.254</code></pre>
+<p>The ONT (<code>192.168.1.254</code>) was the per-link resolver for the WiFi connection. That means every DNS query from this machine first went to the <strong>Singtel-issued ZTE ONT</strong>, which forwarded to Singtel’s upstream DNS resolvers.</p>
+<p>This matters because:</p>
+<ol>
+<li><strong>Your ISP logs DNS queries.</strong> In Singapore, the IMDA mandates that ISPs retain certain communication data. DNS logs are part of that. Your ISP knows every domain you visit unless you use an external encrypted resolver.</li>
+<li><strong>The ONT’s cache is tiny.</strong> A consumer ONT has a DNS cache measured in kilobytes. Every unique domain is a cache miss and an upstream query.</li>
+<li><strong>Default resolvers are slow.</strong> Singtel’s DNS infrastructure is designed for reliability, not speed. It’s adequate, but it’s not optimised.</li>
+</ol>
+<hr />
+<h2 id="step-2-the-speed-test-plain-dns">Step 2: The Speed Test — Plain DNS</h2>
+<p>I benchmarked four resolvers from this Singtel Fibre connection (AS9506, Ulu Bedok):</p>
+<figure class="pele-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 430 460" width="430" height="460" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"> <g class="pele-clusters"><g class="pele-cluster" data-id="latency"><rect x="256.05" y="35" width="165.36" height="372" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="311.83" y="60.6" text-anchor="middle">Query Time</text></g><g class="pele-cluster" data-id="resolvers"><rect x="8" y="8" width="200.05" height="444" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="57.56" y="33.6" text-anchor="middle">Resolvers</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_ont_l28_0"><path d="M168.05,81L208.05,81C232.05,81 232.05,99 256.05,99L289.05,99"/><path class="pele-marker" d="M296.05,99L288.05,102.36L288.05,95.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_cf_l9_0"><path d="M168.05,187L289.05,187"/><path class="pele-marker" d="M296.05,187L288.05,190.36L288.05,183.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_quad9_l8_0"><path d="M168.05,293L208.05,293C232.05,293 232.05,275 256.05,275L289.05,275"/><path class="pele-marker" d="M296.05,275L288.05,278.36L288.05,271.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_google_l5_0"><path d="M168.05,399L208.05,399C232.05,399 232.05,363 256.05,363L289.05,363" stroke-width="2.5"/><path class="pele-marker" d="M296.05,363L288.05,366.36L288.05,359.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="ont" transform="translate(98.02,81)"><rect x="-70.02" y="-33" width="140.05" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Singtel ONT</tspan><tspan x="0" y="16.1">home gateway</tspan></text></g><g class="pele-node pele-shape-rect" data-id="cf" transform="translate(113.59,187)"><rect x="-54.46" y="-33" width="108.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Cloudflare</tspan><tspan x="0" y="16.1">1.1.1.1</tspan></text></g><g class="pele-node pele-shape-rect" data-id="quad9" transform="translate(125.58,293)"><rect x="-42.46" y="-33" width="84.93" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Quad9</tspan><tspan x="0" y="16.1">9.9.9.9</tspan></text></g><g class="pele-node pele-shape-rect" data-id="google" transform="translate(124.26,399)"><rect x="-43.79" y="-33" width="87.58" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Google</tspan><tspan x="0" y="16.1">8.8.8.8</tspan></text></g><g class="pele-node pele-shape-rect" data-id="l28" transform="translate(348.73,99)"><rect x="-52.68" y="-24" width="105.36" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">28ms avg</text></g><g class="pele-node pele-shape-rect" data-id="l9" transform="translate(344.28,187)"><rect x="-48.23" y="-24" width="96.46" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">9ms avg</text></g><g class="pele-node pele-shape-rect" data-id="l8" transform="translate(344.28,275)"><rect x="-48.23" y="-24" width="96.46" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">8ms avg</text></g><g class="pele-node pele-shape-rect" data-id="l5" transform="translate(344.28,363)"><rect x="-48.23" y="-24" width="96.46" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">5ms avg</text></g></g> </svg></figure>
+<pre class="bash"><code>$ for dns in 1.1.1.1 9.9.9.9 8.8.8.8 192.168.1.254; do
+  echo -n "$dns "
+  for i in 1 2 3 4 5; do
+    dig +time=2 +tries=1 @$dns google.com +stats 2&gt;/dev/null |
+      grep "Query time" | awk '{print $4}'
+  done | awk '{s+=$1; c++} END {printf "avg: %.0fms\n", s/c}'
+done
+
+192.168.1.254 avg: 28ms
+8.8.8.8      avg: 5ms
+9.9.9.9      avg: 8ms
+1.1.1.1      avg: 9ms</code></pre>
+<p><strong>Google is fastest at 5ms</strong>, but logs anonymised queries for 24-48h. <strong>Quad9 (8ms) and Cloudflare (9ms)</strong> are essentially tied — both have Singapore edge PoPs. The Singtel ONT is the clear loser at <strong>28ms</strong>.</p>
+<p>On plain DNS latency they’re all within 4ms of each other — not a meaningful difference for real-world browsing.</p>
+<hr />
+<h2 id="step-3-the-speed-test-dns-over-https-doh">Step 3: The Speed Test — DNS-over-HTTPS (DoH)</h2>
+<p>Encrypted DNS adds overhead. I benchmarked DoH endpoints too:</p>
+<pre class="bash"><code>$ for url in \
+  "https://9.9.9.9/dns-query?name=google.com" \
+  "https://1.1.1.1/dns-query?name=google.com"; do
+  echo -n "$url "
+  for i in 1 2 3; do
+    curl -so /dev/null -w '%{time_total}' --max-time 3 "$url" \
+      -H 'accept: application/dns-json'
+    echo ""
+  done | awk '{s+=$1; c++} END {printf "avg: %.0fms\n", s/c*1000}'
+done
+
+Quad9 DoH:    avg: 35ms
+Cloudflare DoH: avg: 60ms</code></pre>
+<p><strong>Quad9 DoH is nearly 2x faster</strong> than Cloudflare DoH from this connection. This matters if you configure browser-level or system-level DoH.</p>
+<hr />
+<h2 id="step-4-the-privacy-argument">Step 4: The Privacy Argument</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Resolver</th>
+<th>Logging Policy</th>
+<th>Audit</th>
+<th>Jurisdiction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Singtel ONT (default)</strong></td>
+<td>Retained per IMDA regulations</td>
+<td>Knows everything</td>
+<td>Singapore</td>
+</tr>
+<tr>
+<td><strong>Google 8.8.8.8</strong></td>
+<td>Logs anonymised after 24-48h</td>
+<td>Third-party</td>
+<td>US (CLOUD Act)</td>
+</tr>
+<tr>
+<td><strong>Cloudflare 1.1.1.1</strong></td>
+<td>No logs, deleted within 24h</td>
+<td>Audited by KPMG</td>
+<td>US (CLOUD Act)</td>
+</tr>
+<tr>
+<td><strong>Quad9 9.9.9.9</strong></td>
+<td>No logging, zero retention</td>
+<td>Independently audited</td>
+<td>Switzerland</td>
+</tr>
+</tbody>
+</table>
+<p>The key differentiator is <strong>jurisdiction</strong>:</p>
+<ul>
+<li><strong>Cloudflare</strong> is a US company subject to the CLOUD Act and national security letters. Their privacy policy is strong but they can be compelled.</li>
+<li><strong>Quad9</strong> is Swiss-based (Foundation for Innovative Privacy and Security), operates under Swiss privacy law, and has independently verified zero-logging. No data to hand over even if compelled.</li>
+</ul>
+<p>Both are massive improvements over the Singtel ONT (which logs everything and ties it to your billing account).</p>
+<hr />
+<h2 id="step-5-what-i-switched-to">Step 5: What I Switched To</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>192.168.1.254</code> (Singtel ONT)</td>
+<td><code>9.9.9.9</code> / <code>9.9.9.10</code></td>
+</tr>
+<tr>
+<td><code>9.9.9.9</code> (Quad9 fallback)</td>
+<td><code>2620:fe::9</code> / <code>2620:fe::10</code></td>
+</tr>
+<tr>
+<td><code>8.8.8.8</code> (Google fallback)</td>
+<td><em>removed</em></td>
+</tr>
+</tbody>
+</table>
+<pre class="bash"><code># System-wide (requires sudo)
+sudo resolvectl dns wlan0 9.9.9.9 9.9.9.10
+sudo resolvectl dnsovertls wlan0 yes
+
+# Or per-browser (no sudo needed)
+# Firefox: Settings → Network → DNS over HTTPS → Quad9
+# Chrome: chrome://settings/security → Use secure DNS → Quad9</code></pre>
+<hr />
+<h2 id="step-6-the-result">Step 6: The Result</h2>
+<pre class="bash"><code>$ resolvectl query google.com
+google.com: 142.250.196.78                    -- link: wlan0
+             2404:6800:4009:82f::200e</code></pre>
+<p>Every DNS query now resolves in <strong>~8ms</strong> instead of 28ms. More importantly, DNS queries are no longer visible to:
+- The <strong>Singtel ONT</strong> (it sees encrypted traffic, not the domain names)
+- <strong>Singtel’s upstream resolvers</strong> (no forwarding path)</p>
+<hr />
+<h2 id="should-you-switch">Should You Switch?</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>If you want …</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute fastest plain DNS</td>
+<td>Google (5ms) — but they anonymise-log for 48h</td>
+</tr>
+<tr>
+<td>Best privacy + speed balance</td>
+<td><strong>Quad9</strong> — Swiss jurisdiction, zero-log, 8ms plain, 35ms DoH</td>
+</tr>
+<tr>
+<td>Fastest DoH in Singapore</td>
+<td><strong>Quad9</strong> — 35ms vs Cloudflare’s 60ms</td>
+</tr>
+<tr>
+<td>Encrypted DNS with no system access</td>
+<td>Any — configure DoH in Firefox/Chrome directly</td>
+</tr>
+<tr>
+<td>Ad/malware blocking</td>
+<td>Quad9 <code>.11</code>/<code>.12</code> variants or Cloudflare <code>1.1.1.2</code>/<code>1.1.1.3</code></td>
+</tr>
+<tr>
+<td>Maximum privacy</td>
+<td>Quad9 — Swiss privacy law, independently audited zero-log</td>
+</tr>
+</tbody>
+</table>
+<p>I switched to Quad9 for two reasons: <strong>Swiss privacy jurisdiction</strong> (no CLOUD Act exposure) and <strong>faster DoH</strong> (35ms vs 60ms). The plain DNS difference between Quad9 and Cloudflare (8ms vs 9ms) is negligible.</p>
+<hr />
+<p><em>DNS benchmarks run from a Singtel Fibre Broadband connection (AS9506) in Ulu Bedok, Singapore. Plain DNS times are the mean of 5 runs. DoH times are the mean of 3 runs. All resolvers were available and responding during the test window.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

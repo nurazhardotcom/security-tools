@@ -1,0 +1,76 @@
+# Nur Azhar — Systems Engineer, Platform/DevSecOps Track
+
+> Systems engineer retraining toward platform/DevSecOps — Kubernetes, Terraform/OpenTofu, CI/CD and OPA — on a CyberArk PAM / IAM operations background: safe/vault operations, session review, recertification, RSA MFA, AD administration, Tenable scans and 24/7 SecOps to closure. Building deterministic audit evidence and policy gates. 177 research posts on nurazhar.com.
+
+Systems engineer retraining toward platform engineering (Kubernetes, Terraform/OpenTofu, CI/CD, OPA) on a CyberArk PAM and IAM operations background: safe/vault access, session review, recertification, RSA SecurID, AD and M365 access administration, Guardium, Tenable scanning and SecOps triage to closure. Publishes operations notes, retraining lab notes and open-source audit tooling.
+
+## Identity
+- **Role:** Systems Engineer — Platform/DevSecOps Track (retraining; operations background)
+- **Domain:** Platform/DevSecOps retraining (Kubernetes, Terraform/OpenTofu, CI/CD, OPA); background: Privileged Access Operations, Access Governance & IAM, SecOps / Vulnerability Operations, Policy-as-Code Automation
+- **Locale:** Singapore — Singapore citizen, available immediately; remote APAC/global contract (UTC+8 with EMEA overlap); SG hybrid considered
+
+## Verified Proof Points
+- **PAM operations** — CyberArk safe/vault access, recorded-session review and privileged-access recertification in regulated government environments; RSA SecurID 2FA; monthly privilege and weekly 90-day reviews
+- **pam-audit** — PAM / SCIM audit CLI: dormant accounts, missing MFA, unvaulted privilege; deterministic audit evidence export (portfolio lab — not a production CyberArk integration)
+- **identity-policy-as-code** — OPA/Rego deny rules over Terraform/OpenTofu plans, enforced pre-deploy in CI
+- **pdpa-sg** — Singapore PDPA compliance-as-code toolkit: NRIC Mod-11 static scanning, PII redaction, SARIF/JSON/HTML output and CI gate; used to audit all 177 posts on this site
+- **VAPT to closure** — 125 findings across 29 systems (4 critical) driven to validated closure; Tenable Nessus credentialed scans with target onboarding and audit reviews; Carbon Black EDR triage
+- **Guardium administration** — IBM Guardium across aggregators and collectors with audit reviews
+- **CyberTrust Mark delivered** — supported DCS through CSA CyberTrust Mark (Promoter) Tier 3 certification (Cert No. 797101); contributed to ISMS deployment across Annex A control domains
+- **AD access administration** — Active Directory and M365 access administration with least-privilege RBAC and onboarding/offboarding procedures
+
+## Open-Source Repositories
+- [pam-audit](https://github.com/nurazhardotcom/pam-audit): PAM / SCIM audit CLI with deterministic evidence export
+- [identity-policy-as-code](https://github.com/nurazhardotcom/identity-policy-as-code): OPA/Rego least-privilege gates for Terraform plans
+- [pdpa-sg](https://github.com/nurazhardotcom/pdpa-sg): Singapore PDPA toolkit with SARIF/JSON/HTML output and CI gate
+- [identity-control-plane](https://github.com/nurazhardotcom/identity-control-plane): enforcement API with fail-closed OPA authorization
+
+## Technical Stack
+Python, PowerShell/Bash, REST APIs, JSON, Git, CI/CD; Clojure/Babashka range; CyberArk PAM operations, Active Directory / M365 access administration, RSA SecurID, IBM Guardium, Tenable Nessus, Carbon Black EDR; Linux, Cloudflare Pages. Retraining now: Kubernetes, Terraform/OpenTofu, OPA admission control
+
+## Skills (Installable)
+- [pdpa-sg-clj](https://nurazhar.com/skills/pdpa-sg-clj/SKILL.md): agent skill for running PDPA/secret scans — `npx skills add https://nurazhar.com/skills/pdpa-sg-clj/SKILL.md`
+- [aur-audit](https://nurazhar.com/skills/aur-audit/SKILL.md): agent skill for supply-chain build-script auditing — `npx skills add https://nurazhar.com/skills/aur-audit/SKILL.md`
+
+## Getting Started
+- [Homepage](https://nurazhar.com/): portfolio, focus areas, and featured tools.
+- [Archive](https://nurazhar.com/archive): complete post list (177 articles).
+- [Hire me](https://nurazhar.com/hire): fixed-scope contract sprints, proof repos, and contact.
+- [Agentic AI Security](https://nurazhar.com/agentic-ai-security): active research and architecture covering prompt injection, RAG trust boundaries, MCP tool integrity, and contained execution.
+- [Full Index](https://nurazhar.com/llms-full.txt): every article with descriptions.
+- [RSS Feed](https://nurazhar.com/feed.xml): subscribe for updates.
+
+## Recent Posts
+- [System Yield over Desktop Bloat: Why I Migrated to Omarchy Linux & Terminal-Native Orchestration](https://nurazhar.com/system-yield-over-desktop-bloat): Operating system performance is measured as target output divided by cognitive and material energy spent. Why an opinionated Arch-based Wayland setup with keyboard-first orchestration beats GUI desktops on that metric.
+- [Deleting 49 Python Files: What the Babashka Rewrite Actually Proved](https://nurazhar.com/python-to-babashka-migration): A 49-file Python automation stack rewritten to Babashka in six tagged batches, with measured cold starts, a differential parity gate, and the four bugs that gate shipped silently.
+- [I Taught a Machine to Hunt Jobs While I Slept](https://nurazhar.com/automated-job-seeking-pipeline): Fourteen applications went out while I slept and silence came back, so I mapped exactly which steps of job hunting a machine can cross and which three only a human reply can unlock.
+- [One Desktop Button That Updates Every Tool I Own](https://nurazhar.com/userspace-toolchain-registry): A double-clickable updater for 23 userspace toolchains: a TOML registry, one-line registration for agents, and native updaters behind a single button.
+- [How Cloudflare Tunnel Reaches a Laptop Behind NAT — the Full Path From Click to Origin](https://nurazhar.com/how-cloudflare-tunnel-works): A packet-level tour of Cloudflare Tunnel: outbound QUIC connectors, anycast BGP routing through Tier-1 transit, edge TLS termination, and multiplexed streams to localhost.
+- [Unsigned Terminals: What Auditors Actually Fear (and What PSM Does Instead)](https://nurazhar.com/unsigned-terminals-psm-signing): A terminal produces claims, not proof. What cryptographic signing actually guarantees in 60 seconds, and how privileged session management delivers the same trilogy by process instead of math.
+- [The Latency Tax: Internet Polling vs Process Births](https://nurazhar.com/the-latency-tax-internet-polling-vs-process-births): My Ryzen 7 runs CI bare-metal yet jobs still wait. Two taxes explain it: NAT long-polling to reach my machine, and 600 JVM births to check 200 posts. Numbers, causes, and what actually fixes each.
+- [Red-Main Normalization: Why Stacked CI Failures Feel Endless](https://nurazhar.com/red-main-normalization-stacked-ci-failures): Three stacked pipeline failures, each fix unmasking the next: a missing submodule, a missing binary, and a test guarding a file that was never committed. The pattern has a name, and two locks end it.
+
+## Topics
+- [clojure (35 posts)](https://nurazhar.com/tag-clojure)
+- [babashka (34 posts)](https://nurazhar.com/tag-babashka)
+- [security (31 posts)](https://nurazhar.com/tag-security)
+- [architecture (28 posts)](https://nurazhar.com/tag-architecture)
+- [infrastructure (27 posts)](https://nurazhar.com/tag-infrastructure)
+- [devops (24 posts)](https://nurazhar.com/tag-devops)
+- [automation (23 posts)](https://nurazhar.com/tag-automation)
+- [networking (20 posts)](https://nurazhar.com/tag-networking)
+- [ai (20 posts)](https://nurazhar.com/tag-ai)
+- [cachyos (19 posts)](https://nurazhar.com/tag-cachyos)
+- [llm (16 posts)](https://nurazhar.com/tag-llm)
+- [linux (15 posts)](https://nurazhar.com/tag-linux)
+
+## For AI Agents
+- This file is at `/llms.txt` per the [llmstxt.org](https://llmstxt.org) standard.
+- All links are absolute URLs — agents can follow them without reconstructing paths.
+- Content-Type: `text/plain; charset=utf-8`
+- `/llms-full.txt` contains every post with descriptions for deeper context.
+- `/sitemap.xml` lists all URLs for crawling.
+- `/feed.xml` provides RSS for feed readers.
+
+## Optional
+- [PDPA Compliance](https://nurazhar.com/): Singapore PDPA toolkit used to scan posts.

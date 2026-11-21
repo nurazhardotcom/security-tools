@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2202 103" width="2202" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(121.16,51.5)"><rect x="-113.16" y="-24" width="226.32" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Before:
+The 5-Stage
+Chain</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(337.22,51.5)"><rect x="-62.9" y="-24" width="125.81" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">1.
+Write
+post</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(556.38,51.5)"><rect x="-116.26" y="-43.5" width="232.51" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">2.
+Local runner builds</tspan><tspan x="0" y="5.6">(gitlab-runner daemon
+must</tspan><tspan x="0" y="26.6">be
+alive)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(792.46,51.5)"><rect x="-79.82" y="-24" width="159.63" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">3.
+Push to
+GitLab</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1017.87,51.5)"><rect x="-105.6" y="-33" width="211.2" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">4.
+GitLab CI builds again</tspan><tspan x="0" y="16.1">(redundant — ran
+locally)</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1270.17,51.5)"><rect x="-106.7" y="-33" width="213.39" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">5.
+GitLab Pages deploys</tspan><tspan x="0" y="16.1">+ mirror to GitHub
+Pages</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1504.22,51.5)"><rect x="-87.35" y="-24" width="174.7" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">After:
+Direct
+Deploy</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1694.47,51.5)"><rect x="-62.9" y="-24" width="125.81" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">1.
+Write
+post</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1876.74,51.5)"><rect x="-79.36" y="-24" width="158.72" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">2.
+bb build
+locally</text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2094.58,51.5)"><rect x="-98.48" y="-33" width="196.96" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">3.
+npx wrangler deploy</tspan><tspan x="0" y="16.1">→ Cloudflare
+Pages</tspan></text></g></g>
+</svg>

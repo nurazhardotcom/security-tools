@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2530 64" width="2530" height="64" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(121.6,32)"><rect x="-113.6" y="-24" width="227.2" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">where
+does my packet
+go?</text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(380.78,32)"><rect x="-105.58" y="-24" width="211.15" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">My
+Machine (Ulu
+Bedok)</text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(591.06,32)"><rect x="-64.7" y="-24" width="129.41" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">192.168.1.74</text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(782.66,32)"><rect x="-86.9" y="-24" width="173.79" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ONT
+(Living
+Room)</text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1013.71,32)"><rect x="-104.16" y="-24" width="208.32" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">TX
++3.2 dBm <span class="citation"
+data-cites="1310nm">@1310nm</span></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1248.79,32)"><rect x="-90.92" y="-24" width="181.84" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">1:32
+Splitter
+(Estate)</text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1437.29,32)"><rect x="-57.58" y="-24" width="115.15" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">loss:
+17
+dB</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1650.23,32)"><rect x="-115.37" y="-24" width="230.74" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">ZTE
+C600 OLT
+(Exchange)</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(1867.17,32)"><rect x="-61.57" y="-24" width="123.14" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">RX
+-20
+dBm</text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2052.54,32)"><rect x="-83.81" y="-24" width="167.62" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Metro
+Aggregation</text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2266.82,32)"><rect x="-90.46" y="-24" width="180.93" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">BRAS
+Cisco
+ASR9K</text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2459.3,32)"><rect x="-62.02" y="-24" width="124.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PPPoE
+term</text></g></g>
+</svg>

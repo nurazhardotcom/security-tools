@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="#09090b" name="theme-color" /><meta content="dark light" name="color-scheme" /><meta content="no-cache, must-revalidate" http-equiv="Cache-Control" /><title>Token Efficiency Is the New DevOps — How Companies Are Cutting LLM Costs by 50-70% — nurazhar.com</title><meta content="Real case studies from Coinbase, Preply, and fintech companies showing how model routing, semantic caching, and prompt pruning cut LLM bills by 50-73%. What works, what doesn&apos;t, and why future agents need to care." name="description" /><link href="https://nurazhar.com/token-efficiency-is-the-new-devops" rel="canonical" /><link href="https://nurazhar.com/humans.txt" rel="author" /><link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><meta content="Token Efficiency Is the New DevOps — How Companies Are Cutting LLM Costs by 50-70% — nurazhar.com" property="og:title" /><meta content="Real case studies from Coinbase, Preply, and fintech companies showing how model routing, semantic caching, and prompt pruning cut LLM bills by 50-73%. What works, what doesn&apos;t, and why future agents need to care." property="og:description" /><meta content="https://nurazhar.com/token-efficiency-is-the-new-devops" property="og:url" /><meta content="website" property="og:type" /><meta content="nurazhar.com" property="og:site_name" /><meta content="https://nurazhar.com/og.png" property="og:image" /><meta content="1200" property="og:image:width" /><meta content="630" property="og:image:height" /><meta content="Nur Azhar — Systems Engineer, Platform/DevSecOps Track" property="og:image:alt" /><meta content="summary_large_image" name="twitter:card" /><meta content="https://nurazhar.com/og.png" name="twitter:image" /><meta content="Token Efficiency Is the New DevOps — How Companies Are Cutting LLM Costs by 50-70% — nurazhar.com" name="twitter:title" /><meta content="Real case studies from Coinbase, Preply, and fintech companies showing how model routing, semantic caching, and prompt pruning cut LLM bills by 50-73%. What works, what doesn&apos;t, and why future agents need to care." name="twitter:description" /><link href="styles.css?v=4004286180" rel="stylesheet" /><script>var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)</script><link href="https://nurazhar.com/feed.xml" rel="alternate" title="nurazhar.com RSS Feed" type="application/rss+xml" /></head><body hx-boost="true"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Token Efficiency Is the New DevOps — How Companies Are Cutting LLM Costs by 50-70%","description":"Real case studies from Coinbase, Preply, and fintech companies showing how model routing, semantic caching, and prompt pruning cut LLM bills by 50-73%. What works, what doesn't, and why future agents need to care.","author":[{"@type":"Person","name":"Nur Azhar","url":"https://nurazhar.com/"}],"url":"https://nurazhar.com/token-efficiency-is-the-new-devops"}</script><nav class="nav"><a class="nav-link" href="/">← Home</a><div style="display: flex; gap: 12px; align-items: center;"><button aria-label="Toggle theme" aria-pressed="false" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><span class="icon-sun">Light</span><span class="icon-moon">Dark</span></button><div style="display: flex; gap: 12px; align-items: center;"><a aria-label="GitHub" class="social-link" href="https://github.com/nurazhardotcom" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/nur-azhar" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></nav><article class="post"><header class="post-header"><h1 class="post-title">Token Efficiency Is the New DevOps — How Companies Are Cutting LLM Costs by 50-70%</h1><div class="post-meta"><span class="post-author">By Nur Azhar</span><span class="post-tags"><a class="post-tag" href="tag-llm">llm</a><a class="post-tag" href="tag-tokens">tokens</a><a class="post-tag" href="tag-efficiency">efficiency</a><a class="post-tag" href="tag-devops">devops</a><a class="post-tag" href="tag-cost-optimization">cost-optimization</a><a class="post-tag" href="tag-ai-infrastructure">ai-infrastructure</a></span></div></header><div class="post-content"><h2 id="the-problem-nobody-talks-about">The Problem Nobody Talks About</h2>
+<p>Everyone’s excited about what LLMs can do. Nobody’s talking about the bill.</p>
+<p>A single GPT-4o call costs $2.50 per million input tokens and $10.00 per million output tokens. Scale that to 600 documents a day, or 8 million output tokens a month, and you’re looking at six figures annually before you’ve built anything real.</p>
+<p>The companies that deployed early are now in their “oh shit” phase. Finance flagged the line item. Engineering got told to fix it. And a pattern emerged: <strong>token efficiency is the new DevOps</strong> — invisible when it works, catastrophic when it doesn’t.</p>
+<h2 id="the-numbers-are-real">The Numbers Are Real</h2>
+<p>Here’s what happened when actual engineering teams decided to optimize:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Company</th>
+<th>Before</th>
+<th>After</th>
+<th>Savings</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coinbase</td>
+<td>—</td>
+<td>—</td>
+<td>~50%</td>
+<td>Ongoing</td>
+</tr>
+<tr>
+<td>B2B SaaS ($2.1M ARR)</td>
+<td>$48,000/mo</td>
+<td>$19,400/mo</td>
+<td><strong>60%</strong> ($344K/yr)</td>
+<td>6 weeks</td>
+</tr>
+<tr>
+<td>LendFlow (fintech)</td>
+<td>$15,000/mo</td>
+<td>$4,500/mo</td>
+<td><strong>70%</strong></td>
+<td>~4 weeks</td>
+</tr>
+<tr>
+<td>Preply</td>
+<td>—</td>
+<td>—</td>
+<td><strong>46%</strong></td>
+<td>Rolling</td>
+</tr>
+<tr>
+<td>Document processing agent</td>
+<td>$4,200/mo</td>
+<td>$1,150/mo</td>
+<td><strong>73%</strong></td>
+<td>3 weeks</td>
+</tr>
+<tr>
+<td>Content generation pipeline</td>
+<td>$108,000/mo</td>
+<td>~$38,000/mo</td>
+<td><strong>65%</strong></td>
+<td>1 weekend</td>
+</tr>
+</tbody>
+</table>
+<p>These aren’t hypotheticals. These are published post-mortems from 2025-2026.</p>
+<h2 id="the-five-levers">The Five Levers</h2>
+<p>Every successful optimization I’ve seen uses some combination of these:</p>
+<h3 id="section-1-model-routing-30-50-savings">1. Model Routing (30-50% savings)</h3>
+<p>Not every task needs GPT-4o or Claude Opus. Classification, extraction, and formatting tasks perform just as well on GPT-4o-mini (15-20x cheaper) or DeepSeek V4 Flash (9x cheaper).</p>
+<p>The pattern: build a lightweight classifier that routes each request to the cheapest adequate model. The classifier itself runs on a cheap model — the cost of classification is negligible compared to the savings on inference.</p>
+<p><strong>Real result:</strong> LendFlow’s classification step went from $2,880/month to $230/month. 92% of tickets routed to mini, 8% escalated to flagship. Accuracy stayed within 0.3% of the all-flagship baseline.</p>
+<h3 id="section-2-semantic-caching-20-40-savings">2. Semantic Caching (20-40% savings)</h3>
+<p>Most production workloads have repeated patterns. Same system prompt. Same document types. Same query shapes.</p>
+<p>Semantic caching stores previous responses and returns them when a new request is similar enough (cosine similarity threshold ~0.92). Cache hit rates of 40-71% are common after warm-up.</p>
+<p><strong>Real result:</strong> One team’s sidebar widget went from $3,400/month to $980/month — a single change. Hit rate settled at 71%.</p>
+<h3 id="section-3-prompt-pruning-20-57-reduction">3. Prompt Pruning (20-57% reduction)</h3>
+<p>System prompts accumulate cruft. Historical examples, polite instructions (“please respond accurately”), scaffolding from earlier versions. One team rewrote their four biggest prompts and dropped average input tokens from 1,840 to 720 — same outputs, no quality loss.</p>
+<p><strong>Real result:</strong> LendFlow split their extraction prompt into a base (2,400 tokens) and document-type-specific appendices. Average prompt size dropped from 4,200 to 2,700 tokens — 36% reduction, directly translated to cost savings.</p>
+<h3 id="section-4-batch-processing-50-discount">4. Batch Processing (50% discount)</h3>
+<p>OpenAI and Anthropic both offer batch APIs at ~50% discount with a 24-hour SLA. For backfills, nightly digests, ETL summarization, and eval runs — anything that doesn’t need real-time responses — this is free money.</p>
+<p><strong>Real result:</strong> One team migrated their nightly job to batch and immediately halved that workload’s cost. Bonus: it eliminated the 429 rate-limit spikes in user-facing endpoints.</p>
+<h3 id="section-5-prompt-caching-50-90-off-prefix-tokens">5. Prompt Caching (50-90% off prefix tokens)</h3>
+<p>Both OpenAI and Anthropic automatically cache repeated prompt prefixes. Cached input tokens cost 50% less on OpenAI and 90% less on Anthropic. This activates automatically — no code changes needed.</p>
+<p><strong>Real result:</strong> Most teams see a 30-50% reduction in input token costs within the first two days of enabling prompt caching.</p>
+<h2 id="the-stack">The Stack</h2>
+<p>The teams that saw 60-70% reductions combined multiple levers. Here’s the sequenced playbook:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Week</th>
+<th>Change</th>
+<th>Cumulative Savings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Prompt caching (free, no-code)</td>
+<td>30-50% off input</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Model routing + semantic caching</td>
+<td>50-60% total</td>
+</tr>
+<tr>
+<td>3-4</td>
+<td>Prompt pruning + format optimization</td>
+<td>60-65% total</td>
+</tr>
+<tr>
+<td>5-6</td>
+<td>Batch migration + per-feature caps</td>
+<td>65-73% total</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-this-matters-for-agents">Why This Matters for Agents</h2>
+<p>LLMs have no cost awareness. They’ll use the same tokens to answer “what’s 2+2” as they will to draft a legal contract. Humans have no cost intuition either — we can’t feel the $0.80 per document burning.</p>
+<p>The insight: <strong>cost optimization must be architectural, not behavioral.</strong></p>
+<p>The teams that succeeded didn’t tell engineers “use fewer tokens.” They built routing layers. Caching layers. Budget caps. The system optimized itself.</p>
+<h2 id="the-conclusion">The Conclusion</h2>
+<p>Two quotes from the case studies stuck with me:</p>
+<blockquote>
+<p><em>“The bill you are staring at is not a tax on using AI. It is a tax on not yet having built the optimization layer.”</em></p>
+</blockquote>
+<blockquote>
+<p><em>“It took two engineers one weekend to save $344K a year.”</em></p>
+</blockquote>
+<p>Token efficiency isn’t clever prompting. It’s infrastructure. And like all infrastructure, it compounds.</p>
+<p>The teams that build it early will scale cheaper and faster than the teams that treat it as an afterthought. DevOps took ten years to become standard. Token efficiency will take two.</p>
+<hr />
+<p><em>Inspired by case studies from Coinbase, Preply, Boundev, AIgateway, and Cloud Cost Cutter. All numbers are published and real.</em></p>
+</div></article><footer class="post-footer"><p>© 2026 nurazhar.com</p></footer><script>function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));</script><script src="/htmx.min.js" defer></script></body></html>

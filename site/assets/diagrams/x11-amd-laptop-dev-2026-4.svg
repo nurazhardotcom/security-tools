@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1522 124" width="1522" height="124" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(124.89,62)"><rect x="-116.89" y="-54" width="233.78" height="108" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-25.9">Employer
+of
+Wayland</tspan><tspan x="0" y="-4.9">authors</tspan><tspan x="0" y="16.1">(Simon,
+Jonas, Pekka)</tspan><tspan x="0" y="37.1">Controls: GNOME,
+Fedora…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(382.93,62)"><rect x="-101.15" y="-43.5" width="202.3" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Invested
+in Mir (failed)</tspan><tspan x="0" y="5.6">Pivoted to
+Wayland</tspan><tspan x="0" y="26.6">Controls: Ubuntu,
+Snap</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(638.55,62)"><rect x="-114.47" y="-43.5" width="228.94" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Steam
+Deck runs Wayland</tspan><tspan x="0" y="5.6">(Gamescope/KWin)
+Funds:</tspan><tspan x="0" y="26.6">Gamescope,
+vkBasalt</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(903.94,62)"><rect x="-110.91" y="-43.5" width="221.82" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Mesa/amdgpu
+devs</tspan><tspan x="0" y="5.6">Prioritize: where users
+are</tspan><tspan x="0" y="26.6">(Steam Deck =
+Way…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1161.78,62)"><rect x="-106.94" y="-43.5" width="213.87" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Proprietary
+driver</tspan><tspan x="0" y="5.6">Supports both Drags
+feet</tspan><tspan x="0" y="26.6">on
+GBM/Wayland</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1411.2,62)"><rect x="-102.48" y="-43.5" width="204.96" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Arch/Fedora/Ubuntu</tspan><tspan x="0" y="5.6">Default
+to Wayland now</tspan><tspan x="0" y="26.6">X11 =
+‘legacy’</tspan></text></g></g>
+</svg>

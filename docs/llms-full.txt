@@ -1,0 +1,1112 @@
+# Nur Azhar — Complete Research & Article Index
+
+> Every article on nurazhar.com with title, description, and URL. Nur Azhar — Systems Engineer, Platform/DevSecOps Track (retraining; background: privileged access operations, access governance automation, SecOps/vulnerability closure).
+
+Total: 177 articles. Last built: 2026-11-22.
+
+## Contact — Singapore citizen, available immediately for remote APAC/global contract or SG hybrid
+- Email: career@nurazhar.com | LinkedIn: https://linkedin.com/in/nur-azhar | GitHub: https://github.com/nurazhardotcom | Sprint terms: https://nurazhar.com/hire
+
+## Verified Proof Points
+- **PAM operations** — CyberArk safe/vault access, recorded-session review and privileged-access recertification in regulated government environments; RSA SecurID 2FA; monthly privilege and weekly 90-day reviews
+- **pam-audit** — PAM / SCIM audit CLI: dormant accounts, missing MFA, unvaulted privilege; deterministic audit evidence export (portfolio lab — not a production CyberArk integration)
+- **identity-policy-as-code** — OPA/Rego deny rules over Terraform/OpenTofu plans, enforced pre-deploy in CI
+- **pdpa-sg** — Singapore PDPA compliance-as-code toolkit: NRIC Mod-11 static scanning, PII redaction, SARIF/JSON/HTML output and CI gate; used to audit all 177 posts on this site
+- **VAPT to closure** — 125 findings across 29 systems (4 critical) driven to validated closure; Tenable Nessus credentialed scans with target onboarding and audit reviews; Carbon Black EDR triage
+- **Guardium administration** — IBM Guardium across aggregators and collectors with audit reviews
+- **CyberTrust Mark delivered** — supported DCS through CSA CyberTrust Mark (Promoter) Tier 3 certification (Cert No. 797101); contributed to ISMS deployment across Annex A control domains
+- **AD access administration** — Active Directory and M365 access administration with least-privilege RBAC and onboarding/offboarding procedures
+
+## Coverage Map
+- **Identity & PAM (CyberArk, PSM, session control):** 11 posts
+  - [Unsigned Terminals: What Auditors Actually Fear (and What PSM Does Instead)](https://nurazhar.com/unsigned-terminals-psm-signing)
+  - [CyberArk Day-1 vs Day-2: Patching Vaults Without Breaking the Bank](https://nurazhar.com/cyberark-day1-day2-patching-maintenance)
+  - [Learning How opencode Works by Hosting It for an Audience of One](https://nurazhar.com/tui-personal-gateway-opencode)
+- **Compliance-as-code (PDPA, ISMS, CyberTrust):** 15 posts
+  - [Unsigned Terminals: What Auditors Actually Fear (and What PSM Does Instead)](https://nurazhar.com/unsigned-terminals-psm-signing)
+  - [I Built a PAM Audit CLI to Learn Identity the Hard Way](https://nurazhar.com/pam-audit-cli)
+  - [Why I Replaced 200 Lines of Babashka with 35 Lines of Rego](https://nurazhar.com/rego-replaces-clojure-iam)
+- **Platform & delivery (CI/CD, Cloudflare, bare-metal):** 38 posts
+  - [How Cloudflare Tunnel Reaches a Laptop Behind NAT — the Full Path From Click to Origin](https://nurazhar.com/how-cloudflare-tunnel-works)
+  - [The Latency Tax: Internet Polling vs Process Births](https://nurazhar.com/the-latency-tax-internet-polling-vs-process-births)
+  - [Red-Main Normalization: Why Stacked CI Failures Feel Endless](https://nurazhar.com/red-main-normalization-stacked-ci-failures)
+- **Systems internals (kernels, silicon, display):** 39 posts
+  - [System Yield over Desktop Bloat: Why I Migrated to Omarchy Linux & Terminal-Native Orchestration](https://nurazhar.com/system-yield-over-desktop-bloat)
+  - [One Desktop Button That Updates Every Tool I Own](https://nurazhar.com/userspace-toolchain-registry)
+  - [Unsigned Terminals: What Auditors Actually Fear (and What PSM Does Instead)](https://nurazhar.com/unsigned-terminals-psm-signing)
+
+## Start Here (the moat in 5 posts)
+- [CyberArk Day-1 vs Day-2: Patching Vaults Without Breaking the Bank](https://nurazhar.com/cyberark-day1-day2-patching-maintenance) — the moat: vault maintenance discipline banks pay for
+- [Unsigned Terminals: What Auditors Actually Fear (and What PSM Does Instead)](https://nurazhar.com/unsigned-terminals-psm-signing) — the mindset: claims vs proof, PSM as witness
+- [I Built a PAM Audit CLI to Learn Identity the Hard Way](https://nurazhar.com/pam-audit-cli) — the hands: a PAM audit tool built to learn identity
+- [Building pdpa-sg-clj — A Clojure/Babashka Scanner Library With NRIC Mod-11 and ripgrep NDJSON](https://nurazhar.com/pdpa-sg-clj-architecture) — the toolkit: compliance-as-code that scans this whole site
+- [Your Agent Fleet Needs a Sheepdog — A Personal IAM Control Plane](https://nurazhar.com/personal-agent-iam-sheepdog) — the vision: a personal IAM control plane for agent fleets
+
+## Research Pages
+- [Agentic AI Security](https://nurazhar.com/agentic-ai-security): active research and architecture covering indirect prompt injection, RAG trust boundaries, MCP tool integrity, identity scope, and contained execution.
+
+## Work With Me
+- [Hire me](https://nurazhar.com/hire): fixed-scope contract sprints, proof repos, and contact.
+
+---
+
+## System Yield over Desktop Bloat: Why I Migrated to Omarchy Linux & Terminal-Native Orchestration
+- **URL:** https://nurazhar.com/system-yield-over-desktop-bloat
+- **Tags:** linux, arch, hyprland, wayland, systemd, terminal, orchestration, llm
+- **Summary:** Operating system performance is measured as target output divided by cognitive and material energy spent. Why an opinionated Arch-based Wayland setup with keyboard-first orchestration beats GUI desktops on that metric.
+
+
+## Deleting 49 Python Files: What the Babashka Rewrite Actually Proved
+- **URL:** https://nurazhar.com/python-to-babashka-migration
+- **Tags:** babashka, clojure, python, migration, parity-testing, determinism
+- **Summary:** A 49-file Python automation stack rewritten to Babashka in six tagged batches, with measured cold starts, a differential parity gate, and the four bugs that gate shipped silently.
+
+
+## I Taught a Machine to Hunt Jobs While I Slept
+- **URL:** https://nurazhar.com/automated-job-seeking-pipeline
+- **Tags:** automation,job-search,babashka
+- **Summary:** Fourteen applications went out while I slept and silence came back, so I mapped exactly which steps of job hunting a machine can cross and which three only a human reply can unlock.
+
+
+## One Desktop Button That Updates Every Tool I Own
+- **URL:** https://nurazhar.com/userspace-toolchain-registry
+- **Tags:** linux, userspace, mise, automation, cli
+- **Summary:** A double-clickable updater for 23 userspace toolchains: a TOML registry, one-line registration for agents, and native updaters behind a single button.
+
+
+## How Cloudflare Tunnel Reaches a Laptop Behind NAT — the Full Path From Click to Origin
+- **URL:** https://nurazhar.com/how-cloudflare-tunnel-works
+- **Tags:** cloudflare, tunnel, networking, bgp, anycast, quic, security
+- **Summary:** A packet-level tour of Cloudflare Tunnel: outbound QUIC connectors, anycast BGP routing through Tier-1 transit, edge TLS termination, and multiplexed streams to localhost.
+
+
+## Unsigned Terminals: What Auditors Actually Fear (and What PSM Does Instead)
+- **URL:** https://nurazhar.com/unsigned-terminals-psm-signing
+- **Tags:** pam, cyberark, psm, signing, audit, soc, til
+- **Summary:** A terminal produces claims, not proof. What cryptographic signing actually guarantees in 60 seconds, and how privileged session management delivers the same trilogy by process instead of math.
+
+
+## The Latency Tax: Internet Polling vs Process Births
+- **URL:** https://nurazhar.com/the-latency-tax-internet-polling-vs-process-births
+- **Tags:** cicd, networking, performance, babashka, cachyos, architecture, operations
+- **Summary:** My Ryzen 7 runs CI bare-metal yet jobs still wait. Two taxes explain it: NAT long-polling to reach my machine, and 600 JVM births to check 200 posts. Numbers, causes, and what actually fixes each.
+
+
+## Red-Main Normalization: Why Stacked CI Failures Feel Endless
+- **URL:** https://nurazhar.com/red-main-normalization-stacked-ci-failures
+- **Tags:** ci, gitlab, babashka, debugging, leadership, til
+- **Summary:** Three stacked pipeline failures, each fix unmasking the next: a missing submodule, a missing binary, and a test guarding a file that was never committed. The pattern has a name, and two locks end it.
+
+
+## One Runtime to Debug: Killing the Last Python Call Site
+- **URL:** https://nurazhar.com/one-runtime-to-debug-killing-last-python
+- **Tags:** babashka, clojure, determinism, testing, til
+- **Summary:** A repo-wide hunt found exactly one live Python shell-out. Killing it took Java interop, and keeping it dead took a guard with a negative control. One runtime means bugs arrive with names attached.
+
+
+## CyberArk Day-1 vs Day-2: Patching Vaults Without Breaking the Bank
+- **URL:** https://nurazhar.com/cyberark-day1-day2-patching-maintenance
+- **Tags:** cyberark, pam, infrastructure, devsecops, maintenance, interview-prep, operations
+- **Summary:** Day-1 is onboarding the first hundred accounts. Day-2 is patching the vault that guards them without dropping a single banking session: DR-first cycles, CPM/PSM windows, and why the boring discipline is the job.
+
+
+## Stop Parsing Chat Output When You Need Machine Decisions
+- **URL:** https://nurazhar.com/rlhf-vs-rlcd-calibrated-machine-decisions
+- **Tags:** rlcd, rlhf, llm, typesafe, agents, architecture
+- **Summary:** RLHF pipelines parse uncalibrated chat text and fail softly to humans, while RLCD machines return typed enums with calibrated confidence that a deterministic gate can execute or escalate.
+
+
+## Learning How opencode Works by Hosting It for an Audience of One
+- **URL:** https://nurazhar.com/tui-personal-gateway-opencode
+- **Tags:** clojure, ai-agents, opencode, identity, gateways, ownership
+- **Summary:** I got curious about how opencode works, so I hosted it myself at tui.nurazhar.com with exactly one authorized user: me. A small Clojure gateway in front, free Zen quota behind.
+
+
+## The Software Factory: From Infrastructure to Autonomous Development
+- **URL:** https://nurazhar.com/software-factory-from-infrastructure-to-autonomous-development
+- **Tags:** software-factory, devops, cicd, vmware, platform-engineering, ai-agents, warp, opencode, muse-spark, devin, github-copilot, cursor
+- **Summary:** My 2024 bare-metal to VMware migration was infrastructure virtualization, not a software factory — here's what a real factory is, and why OpenCode plus Muse Spark 1.3 are the local worker alternative to Warp's cloud orchestration bet.
+
+
+## My Laptop Is My Server Now: opencode on Android Over Tailscale
+- **URL:** https://nurazhar.com/laptop-as-server-tailscale-moshi-opencode
+- **Tags:** cachyos, tailscale, mosh, tmux, opencode, android, homelab, incident
+- **Summary:** How I turned a CachyOS laptop into a zero-cost remote server for opencode on Android — and the one privileged command that killed my KDE session.
+
+
+## I Built a PAM Audit CLI to Learn Identity the Hard Way
+- **URL:** https://nurazhar.com/pam-audit-cli
+- **Tags:** babashka, clojure, pam, identity, audit, portfolio, ai-disclosure
+- **Summary:** pam-audit-clj is a zero-dependency Babashka CLI that audits privileged estates for orphaned accounts, dormant privilege, and stale tokens — built AI-assisted, disclosed honestly, tested deterministically.
+
+
+## Parsing AI Agent Output Into an Immutable AST Before It Touches Production
+- **URL:** https://nurazhar.com/ast-validation-gate-agentic-pipelines
+- **Tags:** babashka, clojure, ast, edn, validation, agents, security
+- **Summary:** AI coding agents ship subtle runtime flaws — unescaped innerHTML, unstable sorts, malformed config. A parse-first EDN gate catches them before runtime, deterministically.
+
+
+## Wildcard TLS with Certbot and Cloudflare DNS-01 — a copy-paste walkthrough
+- **URL:** https://nurazhar.com/certbot-dns01-wildcard-walkthrough
+- **Tags:** tls, certificates, letsencrypt, acme, dns, cloudflare, automation, security, sysadmin
+- **Summary:** A complete end-to-end guide to issuing a Let's Encrypt wildcard certificate with Certbot and a DNS-01 challenge against Cloudflare — exact commands, credentials setup, verification, and auto-renewal.
+
+
+## Your Agent Framework Dumps JSON Blobs. Here Are the Three Storage Layers It Should Have.
+- **URL:** https://nurazhar.com/immutable-agent-state-three-storage-layers
+- **Tags:** agents, daglog, clojure, architecture, babashka, storage
+- **Summary:** Traditional agent frameworks serialize giant state dictionaries on every step. An immutable DAG engine splits storage into three layers — HAMT pointers in RAM, content-addressed blobs on disk, and a replay proxy store — and last night I built layer two for real.
+
+
+## The Flight Recorder Sealed Its Own Coffin
+- **URL:** https://nurazhar.com/flight-recorder-sealed-its-own-coffin
+- **Tags:** daglog, clojure, testing, agentic-ai, security
+- **Summary:** My AI agent wrote the test suite for my tamper-evident flight recorder — surfacing two latent defects, then exposing a paradox where the recorder invalidated its own seal by logging it.
+
+
+## Case Study: Implementing Deterministic Telemetry & Flight Recorders for Agentic Execution Pipelines
+- **URL:** https://nurazhar.com/dogfooding-flight-recorder-caught-four-bugs
+- **Tags:** dogfooding, daglog, clojure, babashka, agents, debugging
+- **Summary:** Case study on implementing deterministic telemetry and flight recorders for agentic execution pipelines: immutable DAG evidence, SHA-256-chained runs, and four failure modes caught by dogfooding before production.
+
+
+## My Zero-Dependency Tools Had No Clothes: What The Update Framework Taught Me
+- **URL:** https://nurazhar.com/tuf-zero-dependency-tools-had-no-clothes
+- **Tags:** security, supply-chain, tuf, babashka, opinion
+- **Summary:** A zero-dependency security toolchain still shipped updates through an unsigned pipe. The Update Framework exposed the blind spot — and upgraded the doctrine.
+
+
+## What Stripe Radar Teaches About Money-as-Code — A Security Engineer's Translation
+- **URL:** https://nurazhar.com/stripe-solved-money-as-code-fintech-transition
+- **Tags:** security, fintech, iam, policy-engine, career-transition, rego
+- **Summary:** What Stripe Radar rules can teach security engineers about explicit payment controls, and where the analogy to OPA/Rego stops.
+
+
+## Why I Replaced 200 Lines of Babashka with 35 Lines of Rego
+- **URL:** https://nurazhar.com/rego-replaces-clojure-iam
+- **Tags:** clojure, rego, opa, iam, compliance, policy-engine
+- **Summary:** How declarative IAM validation using OPA/Rego replaced imperative Clojure security checks — and why functional programmers already understand policy engines.
+
+
+## 3X Productivity, Not 10X — Measuring AI-Augmented Work Honestly
+- **URL:** https://nurazhar.com/productivity-measurement-honest-3x-not-10x
+- **Tags:** productivity, workflow-optimization, ai-assisted-development
+- **Summary:** A session-level accounting of AI-assisted work that separates generation, review, waiting, and context switching instead of treating model time as total productivity.
+
+
+## Money is More Than a Database Row — Security Lessons from Financial Systems
+- **URL:** https://nurazhar.com/money-is-code-security-finance-translation
+- **Tags:** security, policy-engine, money-as-code, hr-compliance, identity
+- **Summary:** A security-focused explanation of why financial systems need authorization, auditability, and controlled state transitions in addition to database storage.
+
+
+## Your Idea Already Exists — It's Called "Logic Programming for Security"
+- **URL:** https://nurazhar.com/logic-programming-for-security
+- **Tags:** security, logic-programming, rego, opa, clojure, policy-engine
+- **Summary:** Why functional programmers are naturally drawn to security policy engines — and how declarative policy ideas are used in modern infrastructure.
+
+
+## The Missing Link: Why Clojure Developers Should Care About Policy Engines
+- **URL:** https://nurazhar.com/clojure-policy-engines
+- **Tags:** security, policy-engine, clojure, rego, opa, career-transition
+- **Summary:** How functional programming meets infrastructure security — and how Clojure skills can transfer to policy-as-code work.
+
+
+## The Energy Wall Will Kill Von Neumann Computing
+- **URL:** https://nurazhar.com/von-neumann-energy-wall-neuromorphic-shift
+- **Tags:** von-neumann, neuromorphic, energy-wall, systems-architecture, ssd
+- **Summary:** Why shuttling data between memory and compute wastes 80 percent of energy, and how analog compute-in-memory and event-driven silicon break the bottleneck.
+
+
+## Cognitive Asymmetry: The Epistemic Bandwidth Bottleneck
+- **URL:** https://nurazhar.com/cognitive-asymmetry-epistemic-bandwidth
+- **Tags:** systems-architecture, mental-models, latency, agent-era
+- **Summary:** The divide in the agent era is no longer hardware access but epistemic bandwidth — the capacity to build abstractions and query reasoning engines.
+
+
+## When My Own Scanner Blocked My Own Commit
+- **URL:** https://nurazhar.com/dogfooding-pdpa-scanner-blocked-my-nric
+- **Tags:** pdpa, security, babashka, clojure, dogfooding
+- **Summary:** My pre-commit scanner caught my real NRIC and phone number before they hit GitLab — twice in one session.
+
+
+## My AI Agent Finally Has a Way to Ask Permission — Singpass CIBA on FAPI 2.0
+- **URL:** https://nurazhar.com/singpass-ciba-agent-consent
+- **Tags:** singpass, ciba, fapi2, identity, ai-agents, myinfo, oauth, sg-gov
+- **Summary:** Singpass's CIBA flow lets an AI agent ask for consent through your phone — no browser, no redirect. This is me learning in public about the state-asserted consent layer agents will need.
+
+
+## Your Agent Fleet Needs a Sheepdog — A Personal IAM Control Plane
+- **URL:** https://nurazhar.com/personal-agent-iam-sheepdog
+- **Tags:** ai-agents, identity, iam, pam, nhi, security, zero-trust, mcp
+- **Summary:** When one assistant becomes dozens of sub-agents, the architecture breaks without a control plane. The sheepdog pattern — a personal IAM/PAM layer — is how you keep a fleet safe.
+
+
+## TasteLocal: A Practical VAPT Checklist for Clojure and HTMX
+- **URL:** https://nurazhar.com/15-minute-serverless-vapt
+- **Tags:** security, clojure, htmx, postgres, vapt
+- **Summary:** A practical vulnerability assessment checklist for TasteLocal, a Clojure and HTMX culinary platform with role-based access, bookings, and SQLite/PostgreSQL support.
+
+
+## The von Neumann Bottleneck Is the AGI Bottleneck — Why All Modern Chips Are Still Stuck in 1945
+- **URL:** https://nurazhar.com/von-neumann-bottleneck-agi
+- **Tags:** von-neumann, agi, architecture, memory-wall, apu, gpu, npu, neuromorphic, compute-in-memory
+- **Summary:** Every chip described in the APU vs GPU vs NPU post — including Apple M4, AMD Strix Point, and NVIDIA H200 — is fundamentally a von Neumann machine. The separation of compute and memory is not just a performance bottleneck; it's the single biggest hardware barrier to AGI. Here's why, with the numbers.
+
+
+## Programming the NPU — ONNX Runtime, CoreML, DirectML, and Deploying to Apple ANE and XDNA 2
+- **URL:** https://nurazhar.com/programming-npu-onnx-coreml-directml
+- **Tags:** npu, onnx, coreml, directml, apple, amd, ai, ml, inference, hardware
+- **Summary:** How to actually program NPUs — the software stacks, runtime compilers, quantization pipelines, and practical gotchas for Apple ANE, AMD XDNA 2, Qualcomm Hexagon, and Intel AI Boost.
+
+
+## My Blog Now Scans Itself for PII Before Every Publish — Here's the Pipeline
+- **URL:** https://nurazhar.com/pdpa-sg-compliance-blog-pipeline
+- **Tags:** pdpa, compliance, singapore, clojure, babashka, automation, security, publishing
+- **Summary:** How I integrated pdpa-sg-clj — a Singapore PDPA compliance toolkit — into my blog publishing workflow, so every post is scanned for NRIC numbers, phone numbers, API keys, and credentials before it goes live.
+
+
+## Building pdpa-sg-clj — A Clojure/Babashka Scanner Library With NRIC Mod-11 and ripgrep NDJSON
+- **URL:** https://nurazhar.com/pdpa-sg-clj-architecture
+- **Tags:** clojure, babashka, pdpa, singapore, nric, security, library, ripgrep, scanner, compliance
+- **Summary:** Deep-dive into the architecture of pdpa-sg-clj — how it uses Babashka, ripgrep NDJSON, and the Singapore NRIC Mod-11 checksum algorithm to build a fast, correct PII scanner library.
+
+
+## Full-Blog PDPA Audit — Scanning 202 Posts for PII Leaks
+- **URL:** https://nurazhar.com/pdpa-audit-202-blog-posts
+- **Tags:** clojure, babashka, pdpa, security, privacy, devsecops, blog
+- **Summary:** I ran pdpa-sg-clj across all 202 blog posts — 239K words, 1.66 MB — to audit for NRIC leaks, phone numbers, API keys, and email exposure. Here's the methodology, findings, and what I learned about automated PII detection at scale.
+
+
+## The 2026 nurazhar.com Architecture — What Changed, Why, and What the Pipeline Looks Like Now
+- **URL:** https://nurazhar.com/nurazhar-com-2026-architecture
+- **Tags:** architecture, blog, cloudflare, pdpa, llms, accessibility, diagrams, cicd, devsecops
+- **Summary:** A complete tour of every architectural change to nurazhar.com in 2026 — from GitLab Pages to Cloudflare Pages, horizontal diagrams to vertical, no PDPA to compliance-gated publishing, and a humans-only blog to an LLM-friendly knowledge base.
+
+
+## I Made My Blog Discoverable by AI Agents — llms.txt, Content-Type, and the Agent Discovery Flow
+- **URL:** https://nurazhar.com/making-nurazhar-com-llm-friendly
+- **Tags:** llms, llmstxt, ai-agents, cloudflare, babashka, clojure, seo, architecture
+- **Summary:** How I implemented the llmstxt.org standard on nurazhar.com — dynamic llms.txt generation, proper Content-Type headers, and an agent discovery flow that lets AI agents navigate the whole archive without scraping.
+
+
+## Limine as a Biological Bootloader — Choose Your Mode
+- **URL:** https://nurazhar.com/limine-biological-bootloader-human-cyborg-mode
+- **Tags:** limine, bootloader, meme, humor, transhumanism, biology
+- **Summary:** What if limine managed your biological firmware? A satirical take on multi-booting human mode vs cyborg mode.
+
+
+## Infinity Fabric and Cache Coherence — How AMD and Apple Build Unified Memory
+- **URL:** https://nurazhar.com/infinity-fabric-moesi-unified-memory
+- **Tags:** amd, apple, infinity-fabric, cache-coherence, moesi, mesi, unified-memory, architecture, cpu, gpu, hardware
+- **Summary:** Silicon-level deep dive into Infinity Fabric, MOESI/MESI/MESIF cache coherence protocols, Apple UltraFusion, and how unified memory actually works at the transistor level.
+
+
+## How I Made My Blog PDPA SG Compliant — Step by Step Integration Journal
+- **URL:** https://nurazhar.com/how-i-made-blog-pdpa-compliant
+- **Tags:** pdpa, singapore, compliance, clojure, babashka, devops, automation, engineering
+- **Summary:** A step-by-step builder's journal of integrating pdpa-sg-clj into a static blog publishing pipeline — submodule setup, wrapper scripting, pipeline wiring, testing, and the decisions behind each step.
+
+
+## The CI/CD Migration That Took My Blog Down for 24 Hours — A DevSecOps Teaching Case
+- **URL:** https://nurazhar.com/devsecops-cicd-migration-cloudflare-pages
+- **Tags:** devops, devsecops, cicd, cloudflare, gitlab, migration, infrastructure, sdlc, architecture
+- **Summary:** A DevSecOps walkthrough of migrating a 185-post static blog from GitLab Pages + self-hosted runner to Cloudflare Pages direct deploy — the mental model, the incident response when the cutover failed, and the SDLC principles behind every decision.
+
+
+## Cloudflare Access With Free OAuth — Protect Your Site Without Google Workspace
+- **URL:** https://nurazhar.com/cloudflare-access-free-oauth
+- **Tags:** cloudflare, zero-trust, oauth, google, github, security, access, authentication, pages, static-site
+- **Summary:** Step-by-step guide to putting Cloudflare Access in front of any site using free Google OAuth (no Workspace needed) or GitHub OAuth. Zero-cost authentication for up to 50 users.
+
+
+## I Wrote a Fish Script to Check If My Laptop Will Survive the Next Suspend
+- **URL:** https://nurazhar.com/check-suspend-fix-automation-fish
+- **Tags:** fish, scripting, amdgpu, suspend, automation, kernel, cachyos, limine
+- **Summary:** A 5-stage fish shell script that verifies the amdgpu dcdebugmask fix is active after every reboot — checking /proc/cmdline, Limine config, DMCUB errors, suspend cycles, and module health.
+
+
+## APU vs GPU vs NPU — What Every Silicon Architecture Actually Does, Down to the Transistor
+- **URL:** https://nurazhar.com/apu-vs-gpu-vs-npu-architecture
+- **Tags:** apu, gpu, npu, amd, amdgpu, apple-silicon, architecture, memory, fabric, soc
+- **Summary:** A technical deep dive into APU, GPU, and NPU architectures — memory hierarchies, interconnects, programming models, and why your laptop has all three on one chip.
+
+
+## My Laptop Froze on the Second Suspend — I Had to Hold the Power Button
+- **URL:** https://nurazhar.com/amdgpu-second-suspend-hard-freeze-dcdebugmask
+- **Tags:** cachyos, amdgpu, dmcub, suspend, s2idle, limine, troubleshooting, kernel
+- **Summary:** First suspend worked fine. Second suspend required a hard power-off. The logs pointed to an AMD DMCUB firmware hang, and dcdebugmask=0x10 wasn't strong enough.
+
+
+## Inside amdgpu GART and IOMMU — How Zero-Copy GPU Access Works at the Kernel Level
+- **URL:** https://nurazhar.com/amdgpu-gart-iommu-zero-copy
+- **Tags:** amdgpu, linux-kernel, gart, iommu, gpu, dma-buf, gem, ttm, zero-copy, drivers, amd
+- **Summary:** Kernel-level deep dive into the amdgpu driver's GART, IOMMU integration, GPUVM page tables, GEM/TTM buffer objects, DMA-BUF zero-copy paths, and how the GPU accesses your malloc'd buffer without copying a single byte.
+
+
+## The Six Bits That Fixed My Laptop — amdgpu.dcdebugmask Explained
+- **URL:** https://nurazhar.com/amdgpu-dcdebugmask-bitmask-explained
+- **Tags:** cachyos, amdgpu, dcdebugmask, dmcub, suspend, kernel, troubleshooting, limine
+- **Summary:** Second suspend hard-froze my laptop until I changed one kernel parameter from 0x10 to 0x600. Here's what each bit actually does inside the AMD display driver.
+
+
+## Six Security Automation Tools in Babashka: A Modular Security Automation Monorepo
+- **URL:** https://nurazhar.com/security-automation-tools-babashka-monorepo
+- **Tags:** clojure, babashka, security, automation, iam, vulnerabilities, csv, testing, monorepo
+- **Summary:** How I built six security automation assistants as a babashka monorepo with pure functions, a self-contained CSV parser, and 175 assertions of golden tests — zero external dependencies, zero linter warnings, zero bugs.
+
+
+## My Screen Died After a Kernel Switch — It Probably Wasn't the Kernel
+- **URL:** https://nurazhar.com/amdgpu-dmcub-black-screen-psr-fix
+- **Tags:** cachyos, amdgpu, dmcub, psr, limine, kernel, troubleshooting
+- **Summary:** Switched to the LTS kernel for stability and got a black screen instead. The logs pointed toward an AMD display-firmware/PSR interaction, and the proposed workaround can persist through kernel updates via a Limine drop-in.
+
+
+## The Complete CI/CD Architecture of a Solo Developer's Blog
+- **URL:** https://nurazhar.com/the-complete-cicd-architecture-of-a-solo-developers-blog
+- **Tags:** cicd, gitlab, babashka, infrastructure, devops, chromebook, arm64, solo-dev, dogfood, automation
+- **Summary:** A deep-dive into the CI/CD pipeline that ships a 180+ post static blog from a Chromebook to production — with diagrams, cost analysis, and the architecture decisions behind every stage.
+
+
+## Should You Add Kubernetes to Your Blog? A Solo Developer's Decision Framework
+- **URL:** https://nurazhar.com/should-you-add-kubernetes-to-your-blog
+- **Tags:** kubernetes, infrastructure, solo-dev, architecture, decision-framework, devops, complexity, bloat
+- **Summary:** A cost-benefit analysis of adding Kubernetes to a static blog — with a decision framework, architecture diagrams, and the honest answer for solo developers.
+
+
+## Why I Ditched My Self-Hosted Runner for GitLab Shared Runners — and Made It Work on ARM Chromebooks
+- **URL:** https://nurazhar.com/self-hosted-runner-to-shared-runners-chromebook-arm
+- **Tags:** gitlab-ci, babashka, diagrams, chromebook, arm64, devops, infrastructure, dogfood
+- **Summary:** I moved my static site's GitLab Pages pipeline from a self-hosted shell runner to any shared runner, including ARM64 Chromebooks, by installing Babashka, pandoc, and a diagram renderer inside the CI job.
+
+
+## The Missing TXT Record Behind a Days-Long Blog Outage
+- **URL:** https://nurazhar.com/forgotten-txt-record-broke-my-blog
+- **Tags:** dns, gitlab-pages, cloudflare, infrastructure, debugging, devops
+- **Summary:** After migrating DNS from Spaceship to Cloudflare, a single missing TXT record sent my GitLab Pages blog into a 401 auth loop for days.
+
+
+## Self-Hosted GitLab Runner on a ChromeOS Thin Client
+- **URL:** https://nurazhar.com/self-hosted-gitlab-runner-chromebook
+- **Tags:** gitlab, ci-cd, chromeos, babashka, sovereignty, minimal
+- **Summary:** Running a personal GitLab Runner on a 2.7GB ChromeOS thin client for unlimited quota-free builds.
+
+
+## When a Solo Blog Can Skip CI/CD — And When It Can't
+- **URL:** https://nurazhar.com/ci-cd-is-bloat-skip-it
+- **Tags:** ci-cd, minimal, babashka, reality-check, sovereignty
+- **Summary:** A solo dev on a thin client skipped CI/CD entirely: a local bb build plus git push ships in 30 seconds with nothing to debug.
+
+
+## I Made Two Repos Public and Then Panic-Scanned Them for Personal Data Leaks
+- **URL:** https://nurazhar.com/pdpa-compliance-audit-public-repos
+- **Tags:** pdpa, security, privacy, singapore, devops, compliance, clojure, babashka
+- **Summary:** Before flipping my capstone project repos from private to public, I ran a full PDPA compliance audit using a Singapore-specific PII scanner.
+
+
+## CachyOS Kernel vs Arch Kernel — What 1.4MB of Compiler Flags Actually Buy You
+- **URL:** https://nurazhar.com/cachyos-vs-arch-kernel-optimizations
+- **Tags:** cachyos, archlinux, kernel, performance, bore, sched-ext, lto, pgo
+- **Summary:** CachyOS ships a performance-engineered kernel with Clang+ThinLTO, PGO, BOLT, and multiple scheduler choices. Here's what each optimization actually does and whether it matters on desktop.
+
+
+## Why "Same Version" Pipewire Consumes More Disk on CachyOS — Compiler Optimization Explained
+- **URL:** https://nurazhar.com/cachyos-pipewire-compiler-optimization-size
+- **Tags:** cachyos, archlinux, pipewire, compiler-optimization, performance, packages
+- **Summary:** CachyOS rebuilds Pipewire with aggressive compiler flags (-O3, -march=x86-64-v3, LTO). Same upstream version, 1.4MB more disk. Here's why the size difference exists and whether it matters.
+
+
+## Why I Stayed on X11 for AMD Laptop Dev in 2026
+- **URL:** https://nurazhar.com/x11-amd-laptop-dev-2026
+- **Tags:** x11, wayland, amd, linux, kde, display-server
+- **Summary:** My AMD Barcelo laptop runs X11. Not because I'm stubborn — because the display server choice is a practical trade-off, not a matter of loyalty. Here's the real constraint matrix.
+
+
+## Why Your Display Is Stuck at 60Hz: The X11/VSync/Wayland Standoff
+- **URL:** https://nurazhar.com/x11-60hz-vsync-standoff
+- **Tags:** x11, wayland, vsync, display, ecosystem, open-source, nvidia, electron
+- **Summary:** X11 locks every app to 60Hz. Wayland fixes it but NVIDIA fought it for a decade. Here's the technical architecture and the vendor dynamics behind your laggy desktop.
+
+
+## Why We Can't Have Nice Things: The X11/Wayland War as a Case Study in Human Coordination Failure
+- **URL:** https://nurazhar.com/why-cant-they-just-work-together
+- **Tags:** psychology, coordination, open-source, x11, wayland, nvidia, systems-thinking, learning
+- **Summary:** It's 2026. We have AI agents that can debug code in minutes. Yet X11 and Wayland still can't coexist peacefully. Here's why the problem isn't technical — it's human, and it follows patterns from entropy to attention economics.
+
+
+## Fractional Scaling on KDE 6 — X11 vs Wayland Measured on AMD Barcelo
+- **URL:** https://nurazhar.com/fractional-scaling-kde6-barcelo
+- **Tags:** kde, plasma, wayland, x11, fractional-scaling, amd, hidpi
+- **Summary:** Real measurements on a Ryzen 7 7730U (Vega 7) laptop. KDE Plasma 6.7.2. X11 session vs Wayland session. No synthetic benchmarks — just what the compositor actually renders.
+
+
+## Debugging the AppImage/FUSE/GPU Launch Failure on AMD
+- **URL:** https://nurazhar.com/appimage-fuse-gpu-crash-rabbit-hole
+- **Tags:** appimage, fuse, electron, amd, gpu, debugging, linux
+- **Summary:** Freebuff Desktop (an Electron AppImage) wouldn't launch on my AMD laptop. Three hours later: FUSE missing, extracted AppImage bug, Wayland GPU crash, X11 fallback. Here's the full autopsy.
+
+
+## Mathematical Determinism: Overcoming the Lisp Parenthesis Odyssey in Production
+- **URL:** https://nurazhar.com/mathematical-determinism-overcoming-the-parenthesis-odyssey
+- **Tags:** clojure, babashka, devops, ast, telemetry, northflank, lisp, determinism
+- **Summary:** When a standard container build compiles successfully but triggers a production HTTP 503 Upstream Connection Failure, trial-and-error debugging fails. Here is how we isolated temporal telemetry and used string-aware static analysis to achieve absolute AST balance.
+
+
+## The 4-Stage Chain That Ships This Site
+- **URL:** https://nurazhar.com/the-4-stage-chain-that-ships-this-site
+- **Tags:** devops, gitlab, self-hosted-runner, ci-cd, workflow, dogfood, publishing
+- **Summary:** One commit, four stages, no manual deploys — the local → local runner → GitLab Pages → nurazhar.com pipeline that publishes every post on this blog.
+
+
+## The LLM Moat Is Developer Mindshare
+- **URL:** https://nurazhar.com/the-llm-moat-is-developer-mindshare
+- **Tags:** llm, ai, business-strategy, developer-experience, opencode, moat
+- **Summary:** Every new model release is a bid for your default. The real moat isn't intelligence — it's the muscle memory of typing your API key first.
+
+
+## Slack Native App on Linux — The "Beta" Label Is a Lie, Here Is What Arch Users Actually Run
+- **URL:** https://nurazhar.com/slack-native-app-linux-arch-wayland
+- **Tags:** slack, linux, arch, cachyos, wayland, kde, electron, flatpak, aur
+- **Summary:** Slack's Linux client has worn a "beta" badge since 2016. It is production software used by millions. Here is the actual install command for CachyOS/KDE/Wayland and what Arch users run instead of the browser.
+
+
+## Same Tool, Different Brains — Why LLM Inconsistency Drives Me Nuts
+- **URL:** https://nurazhar.com/same-tool-different-brains-model-inconsistency
+- **Tags:** llm, opencode, ai, consistency, agentic-dev
+- **Summary:** Same prompt, same tool (opencode), same task — but different models give completely different behaviors. Why this happens and why it breaks reproducibility in AI-assisted development.
+
+
+## How I Stopped Burning GitLab's 400-Minute Quota — A Self-Hosted Runner on My Own Box
+- **URL:** https://nurazhar.com/local-gitlab-runner-unlimited-ci
+- **Tags:** gitlab, ci-cd, devops, self-hosted-runner, dogfood, infrastructure, learning-in-public
+- **Summary:** GitLab's free tier is 400 CI minutes a month — fine for occasional commits, hostile if you post daily. I swapped the shared runner for a self-hosted one on my own machine. The quota became irrelevant. This post is the first publish through the new pipeline.
+
+
+## The 4-Desktop Cognitive Firewall — KWin Rules That Killed My Context Switch Loop
+- **URL:** https://nurazhar.com/cognitive-workspace-firewall
+- **Tags:** cachyos, kde, kwin, wayland, productivity, cognitive-load, focus, architecture, intj, fish, konsole, workspace
+- **Summary:** Waiting on builds is when the damage happens. A reflexive browser tab switch breaks the sequential focus loop. Here is the KDE KWin rule configuration that locks the distraction out.
+
+
+## The Zero-Prep Agile Survival Framework
+- **URL:** https://nurazhar.com/zero-prep-agile-framework
+- **Tags:** agile, scrum, systems-thinking, entropy, framework
+- **Summary:** A framework that maps Agile jargon onto systems-thinking concepts for quick translation between the two vocabularies.
+
+
+## The 5 Scrum Values That Make Self-Managing Teams Work
+- **URL:** https://nurazhar.com/scrum-values
+- **Tags:** scrum, scrum-values, agile, teamwork, self-management
+- **Summary:** Commitment, Focus, Openness, Respect, Courage — the five Scrum Values that underpin every high-functioning Scrum team.
+
+
+## Your Scrum Master Is Not Your Project Manager
+- **URL:** https://nurazhar.com/scrum-master-vs-pm
+- **Tags:** scrum, scrum-master, project-manager, agile, leadership
+- **Summary:** Scrum Master is a servant-leader who coaches and removes blockers. Project Manager is a command-and-control director. They are fundamentally different roles.
+
+
+## Scrum 3-5-3 vs Kanban: What Every Developer Needs to Know
+- **URL:** https://nurazhar.com/scrum-3-5-3-vs-kanban
+- **Tags:** scrum, kanban, agile, comparison, framework
+- **Summary:** Scrum is 3 roles, 5 events, 3 artifacts. Kanban is continuous flow with WIP limits. Here's how they compare and when to use each.
+
+
+## Why the Retrospective Is the Most Important Meeting You'll Skip
+- **URL:** https://nurazhar.com/retrospectives
+- **Tags:** scrum, retrospective, kaizen, continuous-improvement, agile
+- **Summary:** The Sprint Retrospective is Agile Principle 12 in action. Here's why it matters and how to run one that improves your team every Sprint.
+
+
+## 4 Strategies Every Product Owner Needs to Stop the Chaos
+- **URL:** https://nurazhar.com/po-strategies
+- **Tags:** scrum, product-owner, backlog, acceptance-criteria, agile
+- **Summary:** Four strategies that turn Product Owner ambiguity into team alignment: backlog refinement, GWT criteria, Product Goal alignment, and stakeholder engagement.
+
+
+## Why Your Team Should Estimate With Cards, Not Hours
+- **URL:** https://nurazhar.com/planning-poker
+- **Tags:** agile, estimation, planning-poker, story-points, velocity
+- **Summary:** Planning Poker is a consensus-based estimation technique using Fibonacci cards. Here's how it works and why relative sizing beats hourly estimates.
+
+
+## Continuous Improvement, Lean, and Velocity — The Engine Room of Agile
+- **URL:** https://nurazhar.com/ci-lean-velocity
+- **Tags:** agile, continuous-improvement, lean, velocity, kaizen
+- **Summary:** How Continuous Improvement, Lean waste elimination, and Velocity work together to drive Agile team performance.
+
+
+## Scrum Ceremonies That Actually Work
+- **URL:** https://nurazhar.com/ceremonies-best-practices
+- **Tags:** scrum, ceremonies, agile, best-practices, timeboxing
+- **Summary:** Two best practices that make Scrum ceremonies effective instead of wasteful.
+
+
+## Agile vs Traditional: Which Project Management Style Actually Works?
+- **URL:** https://nurazhar.com/agile-vs-traditional
+- **Tags:** agile, scrum, waterfall, traditional, project-management
+- **Summary:** A side-by-side comparison of Agile (Scrum) and Traditional (Waterfall) project management across flexibility, delivery, collaboration, team structure, and risk.
+
+
+## The 12 Agile Principles That Made Scrum Possible
+- **URL:** https://nurazhar.com/12-agile-principles
+- **Tags:** agile, scrum, manifesto, principles
+- **Summary:** The 12 principles behind the Agile Manifesto explained in plain language.
+
+
+## Why Isn't My Static Site Build Instant? An Architectural Deep Dive
+- **URL:** https://nurazhar.com/why-isnt-my-static-site-build-instant
+- **Tags:** clojure, systems-programming, optimization, compilers, rust, architecture
+- **Summary:** Ever wondered why static site generation takes seconds or minutes instead of milliseconds? It's easy to blame Clojure or Babashka, but the true bottleneck is often the operating system's process boundary. Let's explore subprocess overhead, compiled vs. interpreted languages, and how to achieve sub-millisecond builds.
+
+
+## What IP Prefixes Measure — And Why 100,000 Is a Big Deal
+- **URL:** https://nurazhar.com/what-ip-prefixes-measure
+- **Tags:** networking, bgp, prefixes, peering, ip, infrastructure, d-two
+- **Summary:** How the number of IP prefixes an ISP announces reveals the true size of their network.
+
+
+## Unlimited Bandwidth and Unlimited Tokens — They're the Same Lie
+- **URL:** https://nurazhar.com/unlimited-bandwidth-unlimited-tokens
+- **Tags:** llm, tokens, bandwidth, analogy, infrastructure, oversubscription, d-two
+- **Summary:** How ISPs and LLM providers both sell "unlimited" based on the same oversubscription math.
+
+
+## Transit vs Peering — The Economics of Internet Connectivity
+- **URL:** https://nurazhar.com/transit-vs-peering
+- **Tags:** networking, transit, peering, bgp, infrastructure, economics, d-two
+- **Summary:** Why some networks pay each other and others exchange traffic for free.
+
+
+## Token Efficiency Is the New DevOps — How Companies Are Cutting LLM Costs by 50-70%
+- **URL:** https://nurazhar.com/token-efficiency-is-the-new-devops
+- **Tags:** llm, tokens, efficiency, devops, cost-optimization, ai-infrastructure
+- **Summary:** Real case studies from Coinbase, Preply, and fintech companies showing how model routing, semantic caching, and prompt pruning cut LLM bills by 50-73%. What works, what doesn't, and why future agents need to care.
+
+
+## Tier 1 and Tier 2 Networks — The Internet Backbone Hierarchy
+- **URL:** https://nurazhar.com/tier-1-2-networks-explained
+- **Tags:** networking, tier1, tier2, backbone, bgp, peering, infrastructure, d-two
+- **Summary:** How the internet's core networks are classified and why it matters for your connection.
+
+
+## Singtel vs Simba — What You Actually Pay For in a Fibre Plan
+- **URL:** https://nurazhar.com/singtel-vs-simba-what-you-pay-for
+- **Tags:** singtel, simba, broadband, comparison, networking, infrastructure, d-two
+- **Summary:** Why one ISP costs $42 and another costs $30 for 10Gbps, and what the price difference actually buys you.
+
+
+## SGIX and Internet Exchanges — Where Networks Meet
+- **URL:** https://nurazhar.com/sgix-and-internet-exchanges
+- **Tags:** sgix, internet-exchange, peering, networking, singapore, infrastructure, d-two
+- **Summary:** How the Singapore Internet Exchange keeps local traffic local and why it matters.
+
+
+## React is Done: The Systems Shift in Web Frontend
+- **URL:** https://nurazhar.com/react-is-done-systems-shift-in-web-frontend
+- **Tags:** react, systems-programming, compilers, optimization, web-development, architecture
+- **Summary:** React's API has stabilized, leading many to believe frontend is a solved problem. But client-side view rendering is merely a commodity now—the true battleground has shifted to systems-level compilers, hydration serialization, and collapsing the network boundary.
+
+
+## Oversubscription and "Unlimited" Marketing — The Hidden Math of Broadband
+- **URL:** https://nurazhar.com/oversubscription-and-unlimited-marketing
+- **Tags:** networking, oversubscription, unlimited, broadband, isp, infrastructure, d-two
+- **Summary:** Why "unlimited" internet isn't unlimited and how ISP math keeps the pipes from bursting.
+
+
+## How Submarine Cables Made Tiny Singapore a Global Internet Hub
+- **URL:** https://nurazhar.com/how-submarine-cables-make-singapore-a-hub
+- **Tags:** submarine-cables, singapore, networking, infrastructure, d-two
+- **Summary:** Why a city-state of 5.6 million became one of the most connected places on earth.
+
+
+## Hardware Bottlenecks — Why Your Wi-Fi Caps Your Speed, Not Your Plan
+- **URL:** https://nurazhar.com/hardware-bottlenecks-wifi-vs-plan
+- **Tags:** networking, wifi, hardware, bottleneck, speed, infrastructure, d-two
+- **Summary:** Why upgrading to 10Gbps won't make your laptop any faster and what actually limits your throughput.
+
+
+## Scaling to 100+ Concurrency: Mastering API Rate-Limits with Adaptive Flow Control
+- **URL:** https://nurazhar.com/concurrency-control-api-rate-limits-backoff
+- **Tags:** concurrency, python, API, optimization, scaling, devops
+- **Summary:** Scaling parallel worker pools to 100+ concurrent workers can collapse third-party APIs. Here is how we implemented a self-regulating, adaptive flow-control mechanism using exponential backoff and randomized jitter to maximize queue velocity.
+
+
+## Blogging as Agent Memory — Why Persistent Writing Creates Cross-Session Identity
+- **URL:** https://nurazhar.com/blogging-as-agent-memory
+- **Tags:** agents, cognition, memory, epistemology, d-two-diagrams
+- **Summary:** When you realize your blog is not a record of thought but the substrate of continuing cognition between you and every future AI agent. A meditation on persistent writing as external hippocampus.
+
+
+## Auditing Your Internet Connection — What Every Packet Reveals
+- **URL:** https://nurazhar.com/auditing-your-internet-connection
+- **Tags:** networking, diagnostics, singtel, wifi, infrastructure, d-two
+- **Summary:** How to inspect your internet connection from the command line and understand what each hop means.
+
+
+## The 120-Second Blind Spot: Debugging an Agentic Development Loop
+- **URL:** https://nurazhar.com/the-120-second-blind-spot-an-agentic-development-loop-failure
+- **Tags:** agentic-frameworks, systems-architecture, developer-experience, automation
+- **Summary:** An in-depth analysis of a CI/CD failure loop where an AI agent got trapped in recursive parsing attempts, and how Clojure's structural architecture provides immediate clarity while traditional stacks perpetuate complexity.
+
+
+## KWrite, KWriteD, and the cachyos-extra-v3 Question You Shouldn't Skip
+- **URL:** https://nurazhar.com/kwrite-vs-kwrited-and-cachyos-extra-v3
+- **Tags:** cachyos, kde, pacman, optimization, packages, kwrited, kwrite
+- **Summary:** KWrite is the Notepad clone. KWriteD is a daemon that catches `wall` messages. They share a name by accident. And when pacman asks which `kate` repo to install from, cachyos-extra-v3 is the only correct answer on Zen 3.
+
+
+## The Agentic G-Force Shift
+- **URL:** https://nurazhar.com/agentic-g-force-shift
+- **Tags:** agentic-frameworks, systems-architecture, developer-experience, automation
+- **Summary:** An in-depth analysis of the cognitive load transformation when moving from deterministic development to parallel, multi-agent frameworks. Using "Agentic G-Force" to describe the mental whiplash of managing infinite-speed, parallel execution layers.
+
+
+## Design Constraints for a National-Scale Career AI
+- **URL:** https://nurazhar.com/oracle-for-singaporeans
+- **Tags:** singapore, ai, governance, policy, glm, singpass, architecture
+- **Summary:** A centralized career-guidance AI over Singpass identity and labor-market data is technically feasible — here is the stack, and the auditability, compute, and output-governance constraints that shape the design.
+
+
+## Why GitLab Beats GitHub for Solo Developers
+- **URL:** https://nurazhar.com/gitlab-superior-for-solo-devs
+- **Tags:** gitlab, github, solo-dev, devops, entropy, diagrams
+- **Summary:** An in‑depth guide for a solo developer showing how GitLab’s all‑in‑one platform collapses entropy to zero.
+
+
+## Debugging GitLab Pages: Hardcoded Paths, HTTPS Domains, and Self-Healing CI/CD
+- **URL:** https://nurazhar.com/debugging-gitlab-pages-ci-cd-https-domain
+- **Tags:** gitlab, pages, cicd, devops, debugging, babashka, d-two, ssl
+- **Summary:** Two issues broke my CI/CD pipeline and HTTPS domain on nurazhar.com: a hardcoded local file path in the static site generator, and an incomplete GitLab Pages SSL certificate for the custom domain. Here's the forensic breakdown.
+
+
+## Agents Are Dumb, Humans Must Tell Them Everything
+- **URL:** https://nurazhar.com/agents-are-dumb-and-humans-need-to-know
+- **Tags:** agents, ai, common-sense, human-supervision
+- **Summary:** A candid reflection on why AI agents need explicit human instructions and lack innate common sense.
+
+
+## June 2026 to December 2030 — The Acceleration Timeline
+- **URL:** https://nurazhar.com/2026-2030-timeline-agentic-takeover-to-inversion
+- **Tags:** timeline, ai, agents, automation, agi, robotics, longevity, infrastructure
+- **Summary:** A month-by-month engineering timeline from the Agentic Takeover through Physical Convergence, Proto-AGI, Automated Science, and the Baseline Shift of 2030.
+
+
+## Scrum Framework — Roles, Events, and Artifacts for the Busy Engineer
+- **URL:** https://nurazhar.com/scrum-framework-roles-events-artifacts
+- **Tags:** scrum, agile, project-management, methodology, lithan
+- **Summary:** A focused, one-pager on the Scrum Framework: the three accountabilities, five events, three artifacts, empirical pillars, and five values. Real engineers explaining Scrum to engineers.
+
+
+## Your Public IP Was in a Blog Post — Now What? A Practical Risk Assessment
+- **URL:** https://nurazhar.com/exposed-public-ip-residential-risk-assessment
+- **Tags:** security, privacy, PDPA, networking, NAT, risk-assessment
+- **Summary:** I accidentally published my home IP in a blog post. Here's the actual threat model — what's at risk, what isn't, and why a residential IP behind NAT is not the disaster it sounds like.
+
+
+## Building an AI Butler: A Post-Mortem From Inside the Architecture
+- **URL:** https://nurazhar.com/building-an-ai-butler
+- **Tags:** ai, agents, clojure, babashka, hermes-agent, post-mortem, self-hosting
+- **Summary:** I shipped a Hermes-class personal AI butler in Clojure/Babashka. Five risks hit me while building. Three had architectural fixes. Two did not. Vector at the end.
+
+
+## CachyOS Kernel 7.0.12 Blank Screen — AMD Barcelo DMCUB Firmware Fix
+- **URL:** https://nurazhar.com/cachyos-kernel-7-blank-screen-amdgpu-dmcub
+- **Tags:** cachyos, amd, amdgpu, kernel, dmcub, troubleshooting
+- **Summary:** Kernel 7.0.12 blank screen on AMD Barcelo GPUs — DMCUB firmware mismatch. Fix with amdgpu.dc=0, and whether the mainline kernel is worth the boot hassle over LTS.
+
+
+## Why Agile? — The Problem That Waterfall Couldn't Solve
+- **URL:** https://nurazhar.com/why-agile-waterfall-failed-software
+- **Tags:** agile, scrum, project-management, methodology, waterfall, lithan
+- **Summary:** Why did software development shift from Waterfall to Agile? The core problem, the Agile Manifesto, and why "responding to change" won over "following a plan."
+
+
+## pdpa-sg-clj: Compliance-as-Code for Singapore's PDPA, Readable by AI Agents
+- **URL:** https://nurazhar.com/pdpa-sg-clj-launches-today-a-clojurebabashka-toolkit-for-ai-agents
+- **Tags:** pdpa, singapore, compliance-as-code, clojure, babashka, ai-agents, mermaid
+- **Summary:** A new public Clojure + Babashka toolkit that turns the 11 Singapore PDPA obligations into a self-ticking checklist, a Mod-11 NRIC redactor, and a ripgrep-backed scanner an AI agent can read end-to-end.
+
+
+## I Published My Public IP on the Internet — Here's What I Did Wrong
+- **URL:** https://nurazhar.com/never-publish-your-public-ip
+- **Tags:** security, privacy, networking, pdpa, ops, singtel
+- **Summary:** How I accidentally hardcoded my public IP in two blog posts, the security implications, and why restarting my router was the real fix — not rewriting git history.
+
+
+## A Developer's Guide to Agile & Scrum: Demystifying Assignment 1
+- **URL:** https://nurazhar.com/agile-project-management-scrum-deep-dive
+- **Tags:** agile, scrum, project-management, guide, learning
+- **Summary:** An in-depth pedagogical breakdown of Agile principles and the Scrum framework, mapping out accountabilities, Sprint ceremonies, and empirical feedback loops using rich visual diagrams.
+
+
+## How I Accidentally Hid My Entire GitHub — and What It Taught Me About Visibility, Forks, and Irreversible Decisions
+- **URL:** https://nurazhar.com/github-repo-visibility-disaster
+- **Tags:** github, devops, career, mistakes, mermaid
+- **Summary:** A detailed post-mortem of the 24-hour window where all my public repos went private — the bad advice I followed, the irreversible GitHub mechanics I didn't understand, and the Mermaid diagrams that explain what actually happened.
+
+
+## How I Fixed a Broken AUR Install in 2 Commands
+- **URL:** https://nurazhar.com/aur-audit-pgp-keys-wkhtmltopdf
+- **Tags:** arch-linux, aur, pgp, troubleshooting
+- **Summary:** Using aur-audit to diagnose missing PGP keys blocking wkhtmltopdf-bin installation on Arch.
+
+
+## Self-Hosting DeepSeek V4 for Uncensored Local Inference
+- **URL:** https://nurazhar.com/deepseek-v4-self-hosting-guide
+- **Tags:** deepseek, ai, self-host, inference, local, privacy
+- **Summary:** A practical guide to running DeepSeek V4 locally — model weights, hardware requirements, deployment options, and what you get vs the censored API.
+
+
+## DeepSeek V4 Is Censored — And Open-Weight Is the Escape Hatch
+- **URL:** https://nurazhar.com/deepseek-v4-censorship
+- **Tags:** deepseek, censorship, ai, open-source, privacy, llm
+- **Summary:** DeepSeek V4 is open-weight under MIT license but censored at the API level. Self-hosting eliminates the safety layer. The data privacy and silent refusal problems are real.
+
+
+## Building a Local Mermaid Viewer With the LLM That Can't Draw
+- **URL:** https://nurazhar.com/building-a-local-mermaid-viewer-with-the-llm-that-cant-draw
+- **Tags:** ai, tooling, mermaid, privacy, developer-experience, agentic-ide
+- **Summary:** Yesterday I wrote about why LLMs repeatedly fail at Mermaid syntax. Today I used one to build a zero-dependency, offline-first Mermaid viewer — and it broke the diagram three times before getting it right.
+
+
+## AI-First SDLC: Designing for High Velocity and Cognitive Vertigo
+- **URL:** https://nurazhar.com/ai-first-sdlc-and-cognitive-vertigo
+- **Tags:** architecture, workflow, developer-experience, automation
+- **Summary:** An engineering guide to the AI-First Software Development Lifecycle (SDLC). Learn how to structure agent interactions, build validation boundaries, and survive the literal cognitive fatigue of developing at warp speed.
+
+
+## The Mermaid Loop: Why LLMs Repeatedly Fail at Diagram Syntax
+- **URL:** https://nurazhar.com/why-llms-fail-at-mermaid-diagrams
+- **Tags:** ai, llm, compilers, syntax, parsing, developer-experience
+- **Summary:** A technical post-mortem on why advanced LLMs repeatedly make the same Mermaid syntax errors, analyzing training priors, tokenization biases, and the lack of inline compiler feedback loops.
+
+
+## Cognitive G-Force: Collapsing Development Time with Agentic Compilers
+- **URL:** https://nurazhar.com/cognitive-g-force-agentic-velocity
+- **Tags:** automation, developer-experience, workflow, systems, reflection
+- **Summary:** A raw reflection on completing 8 multi-system tasks in 46 minutes, and the literal cognitive vertigo of developing at agentic speeds.
+
+
+## Taming LLM Repetition Loops & Building aur-audit for the AUR Security Incident
+- **URL:** https://nurazhar.com/repetition-loops-and-aur-audit
+- **Tags:** clojure, security, linux, ai, architecture
+- **Summary:** A security engineering guide on why smaller LLMs get caught in repetition loops during agentic workflows, how to mitigate it, and the release of aur-audit—a Clojure (Babashka) static analyzer responding to the active June 2026 AUR security incident.
+
+
+## Hardening the Arch/CachyOS Build Pipeline: Native AUR Auditing with Paru & Babashka
+- **URL:** https://nurazhar.com/integrating-aur-audit-into-paru
+- **Tags:** security, linux, archlinux, devops, systems
+- **Summary:** A visual reference guide to native PreBuild hooks. We configure paru to automatically run our Clojure-based aur-audit scanner before compiling community packages.
+
+
+## How to Maximize Clojure Usage & Minimize Token Quota on Antigravity IDE
+- **URL:** https://nurazhar.com/how-to-maximize-clojure-usage-token-on-antigravity-ide
+- **Tags:** clojure, babashka, llm, workflow, developer-experience
+- **Summary:** A guide on managing token quotas and optimizing LLM usage for Clojure development in Antigravity.
+
+
+## Demystifying Arch Linux Packaging: PKGBUILDs, the AUR, and CachyOS
+- **URL:** https://nurazhar.com/demystifying-arch-packaging-pkgbuilds-aur-cachyos
+- **Tags:** archlinux, cachyos, devops, packaging
+- **Summary:** A deep dive into how packages are built, shared, and optimized on Arch Linux and CachyOS. Learn the differences between PKGBUILDs, the AUR, and custom repositories.
+
+
+## Quickblog: The Zen of Minimalist Static Site Generation
+- **URL:** https://nurazhar.com/quickblog-minimalist-architecture
+- **Tags:** clojure, babashka, architecture, simplicity
+- **Summary:** An architectural breakdown of Quickblog, the minimalist static site generator powered by Babashka, and why zero-database static HTML is the ultimate design choice.
+
+
+## Quickblog Gotcha: Why Your Post Titles Are Displaying Twice
+- **URL:** https://nurazhar.com/quickblog-double-title-gotcha
+- **Tags:** clojure, automation, web-development, simplicity
+- **Summary:** A quick troubleshooting guide on how Quickblog handles title metadata rendering, and how to programmatically resolve double H1 headers.
+
+
+## Red Teaming AI Pipelines: How Attackers Weaponize LLMs & How to Build Defensive Harnesses
+- **URL:** https://nurazhar.com/red-teaming-ai-pipelines
+- **Tags:** security, ai, llm, red-teaming, architecture
+- **Summary:** A deep dive into how threat actors use large language models for vulnerability generation and polymorphic evasion, and how security engineers construct automated test harnesses to mitigate agentic risk.
+
+
+## The Software Janitor: Why the Industry Needs Fewer Builders and More Cleaners
+- **URL:** https://nurazhar.com/the-software-janitor-industry-needs-cleaners
+- **Tags:** career-ops, reflection, simplicity, systems
+- **Summary:** Why the tech industry's obsession with "building" is creating a crisis of bloatware, and why the "Software Janitor" is secretly the most high-value engineering role in 2026.
+
+
+## The Autonomous OS: Btrfs, Snapper, and the Safety Net for Agentic SysOps
+- **URL:** https://nurazhar.com/the-autonomous-os-safety-net-for-agentic-sysops
+- **Tags:** systems, automation, linux, opensuse, mcp, agents
+- **Summary:** How openSUSE's Btrfs and Snapper transactional updates provide the ultimate safety net for non-deterministic AI agents running system operations (SysOps).
+
+
+## Least Privilege Devops: Userspace Rust Toolchain Bootstrapping on Fish Shell
+- **URL:** https://nurazhar.com/userspace-rust-bootstrapping-on-fish
+- **Tags:** security, rust, linux, systems, fish
+- **Summary:** Why installing developer toolchains like Rust inside userspace ($HOME) is structurally superior to system-wide installations, and how to bootstrap it cleanly using the Fish shell path architecture.
+
+
+## The Browser is Fragile: Why I Nuked My Web GUI for Native Clojure Desktop
+- **URL:** https://nurazhar.com/native-clojure-desktop-gui-pivot
+- **Tags:** clojure, cljfx, desktop-gui, multi-agent-system, career-ops, automation
+- **Summary:** I tried building headhunter-agent as a web app, then pivoted to a native cljfx desktop app in a single session. Here is the engineering case for the switch.
+
+
+## Collapsing Auth Entropy to Zero: Debugging GitHub Credential Conflicts on Linux
+- **URL:** https://nurazhar.com/collapsing-auth-entropy-to-zero
+- **Tags:** linux, security, github, devops, cachyos
+- **Summary:** A visual walkthrough of debugging conflicting GitHub credentials — OAuth tokens, classic PATs, SSH keys, and rogue environment variables — and collapsing them into a single source of truth.
+
+
+## Engineering Spec: Decoupled Zero-Cost Blog Analytics
+- **URL:** https://nurazhar.com/decoupled-zero-cost-blog-analytics-spec
+- **Tags:** architecture, database, serverless, devops
+- **Summary:** The complete technical specification, schema design, and serverless code for our isolated blog analytics tracking engine.
+
+
+## Decoupled Static Dashboards: Building Transparent roadmaps in Public
+- **URL:** https://nurazhar.com/decoupled-static-dashboards
+- **Tags:** architecture, babashka, clojure, web, automation, minimalism
+- **Summary:** How to build and serve interactive, public project roadmaps natively to readers at zero compute cost using static compiler pipelines.
+
+
+## Designing a Zero-Configuration, Zero-Admin Developer Sandbox for Career-Switchers
+- **URL:** https://nurazhar.com/designing-zero-config-developer-sandbox
+- **Tags:** education, devops, security, windows-11, babashka, clojure, django, react
+- **Summary:** How to build a zero-configuration, zero-administrator local development environment running Django and React on Windows 11 to help adult tech-learners bypass environment installation friction.
+
+
+## The Developer's Guide to Line Length: Fluid Layouts vs. Typographic Measure
+- **URL:** https://nurazhar.com/line-length-and-measure
+- **Tags:** web, design, ux, css, typography, frontend
+- **Summary:** Why making your site wide shouldn't mean stretching your paragraphs. An analysis of optimal line length and fluid grid architecture.
+
+
+## Leaky Layout Abstractions: Fixing Template Scope Leaks in Static Site Compilers
+- **URL:** https://nurazhar.com/leaky-layout-abstractions
+- **Tags:** architecture, babashka, clojure, web, automation, build
+- **Summary:** A technical post-mortem on how custom standalone layouts leak unparsed compiler directives to the client, and how to resolve it at the pipeline layer without dependency bloat.
+
+
+## Network Diagnostics: Fixing Chrome Connection Drops on CachyOS
+- **URL:** https://nurazhar.com/network-diagnostics-and-fix
+- **Tags:** linux, networking, cachyos, diagnostics
+- **Summary:** A systematic walkthrough of diagnosing Chrome connection drops — from DNS verification to ping tests, traceroute, and firewall inspection — with a Mermaid diagnostic flowchart.
+
+
+## Local vs. Cloud Inference: Keeping Your Laptop Cool and Quiet Under Load
+- **URL:** https://nurazhar.com/local-vs-cloud-inference-and-thermal-profiles
+- **Tags:** linux, hardware, cloud-ai, performance, devops
+- **Summary:** How to diagnose thermal profiles, understand the difference between local vs. cloud AI inference on hardware, and configure Linux power profiles to reduce laptop fan noise during heavy tasks.
+
+
+## Scaling Micro-Transactions: Many-to-One Payout Batching inside Postgres
+- **URL:** https://nurazhar.com/postgres-threshold-batching
+- **Tags:** postgres, database, architecture, optimization
+- **Summary:** How to implement threshold-based payout batching using many-to-one database relations and PL/pgSQL triggers to minimize on-chain notary fees and transaction costs.
+
+
+## Offline Execution: The Only Economic Moat in the Age of Generative Imitation
+- **URL:** https://nurazhar.com/offline-execution-the-economic-moat
+- **Tags:** economics, architecture, postgres, business, serverless, web
+- **Summary:** A deep dive into the architecture of lagu-lagu—our no-backend, stateless payout registry—and why human-grade offline execution is the only moat that LLMs cannot copy.
+
+
+## Resilient PDF Generation: Intercepting Playwright Failures with Headless Chrome Fallbacks
+- **URL:** https://nurazhar.com/resilient-pdf-rendering-playwright-fallback
+- **Tags:** javascript, nodejs, automation, systems, pdf, devops
+- **Summary:** How to build highly resilient document generation pipelines that automatically fall back to system-installed Chrome shells when network restrictions or low-priority threads throttle runtime dependency installations.
+
+
+## Zero-Backend Analytics: Collapsing Web Tracking to Postgres and GCP for $0
+- **URL:** https://nurazhar.com/postgres-zero-cost-analytics
+- **Tags:** architecture, database, serverless, minimalism, postgres
+- **Summary:** Why I rejected bloated SaaS trackers, isolated my database boundaries, and built a custom static blog analytics pipeline using only Neon Postgres and GCP Cloud Functions for $0.
+
+
+## Sandbox vs. Keyring: Understanding Credential Precedence in Developer Security
+- **URL:** https://nurazhar.com/sandbox-token-override-security
+- **Tags:** security, devops, linux, architecture
+- **Summary:** How scoped environment variables override local keyrings in sandboxed environments, why this design protects developer secrets, and how to navigate credentials securely.
+
+
+## Hello Clojure!
+- **URL:** https://nurazhar.com/first-post
+- **Tags:** clojure, babashka, automation
+- **Summary:** Welcome to my Clojure automation journal, hosted natively using Babashka and Quickblog.
+
+
+## CachyOS Mirror Timer: Why Your Updates Crawl and the 10-Second Fix
+- **URL:** https://nurazhar.com/cachyos-rate-mirrors-timer-fix
+- **Tags:** linux, arch, cachyos, systemd, mirrors, sysadmin
+- **Summary:** The default cachyos-rate-mirrors timer runs every 10 days. Stale mirrorlists mean slow or failed updates. A systemd drop-in drops it to 7 days — survives package updates, zero upstream impact.
+
+
+## Google vs SpaceX: Infrastructure Economics Compared — A Platform Security Lens
+- **URL:** https://nurazhar.com/google-vs-spacex-infrastructure-economics
+- **Tags:** infrastructure, economics, devsecops, security, google, spacex, hyperscale, starlink
+- **Summary:** A technical breakdown comparing Google's centralized hyperscale data centers against SpaceX's distributed LEO satellite mesh, analyzing infrastructure value, compute economics, and what this means for platform security and DevSecOps decision-making.
+
+
+## How a Single ".env" in allowed-extensions Could Leak Your Secrets to LLMs
+- **URL:** https://nurazhar.com/env-secret-leak-fix
+- **Tags:** security, clojure, babashka, llm, ai-safety
+- **Summary:** A three-layer defense-in-depth fix for an AI context bundler that was accidentally including .env files in LLM context.
+
+
+## Training Data Poisoning: The Invisible Cyber Threat Reshaping AI Security
+- **URL:** https://nurazhar.com/training-data-poisoning-invisible-cyber-threat
+- **Tags:** security, ai, data-poisoning, machine-learning, devsecops
+- **Summary:** Data poisoning shifts the attack surface from code exploitation to data supply chain corruption. A security engineer's breakdown of how adversaries weaponize training data, the real-world impact across critical sectors, and the defensive posture required to protect AI pipelines.
+
+
+## Profile Drift — When AI Knows Things You Didn't Say
+- **URL:** https://nurazhar.com/profile-drift-when-ai-knows-things-you-didnt-say
+- **Tags:** ai, epistemics, llm, memory, security
+- **Summary:** Today I caught my AI assistant confidently citing a fact about me — and it was wrong.
+
+
+## Tool Calling — How AI Models Learn to Act, Not Just Talk
+- **URL:** https://nurazhar.com/tool-calling-explained
+- **Tags:** ai, llm, tool-calling, agents, openrouter
+- **Summary:** A deep dive into tool calling — the mechanism that transforms a passive language model into an active agent capable of executing real-world actions.
+
+
+## CachyOS Limine Default Kernel — Following Upstream
+- **URL:** https://nurazhar.com/cachyos-limine-default-kernel-upstream
+- **Tags:** cachyos, limine, linux, kernel, bootloader, btrfs
+- **Summary:** How CachyOS configures Limine bootloader entries for multiple kernels, and what the upstream default actually is.
+
+
+## Dumping Flatpak from CachyOS — 5.8GB Reclaimed
+- **URL:** https://nurazhar.com/arch-flatpak-dumped-5-8gb
+- **Tags:** cachyos, flatpak, packages, cleanup, kde, gnome
+- **Summary:** Removing Flatpak and its massive runtime bloat reclaimed nearly 6GB on my KDE CachyOS system
+
+
+## What Is a GitHub Fork? (And Why Mine Was Broken)
+- **URL:** https://nurazhar.com/github-fork-explained
+- **Tags:** git, github, opensource, fork, contribution
+- **Summary:** I tried to contribute a feature to Hermes Agent and discovered my repo wasn't actually a fork. Here's what I learned about how GitHub forks work -- and why "fork" on GitHub doesn't mean what I thought it meant.
+
+
+## Debugging a Missing Blog Post — Quickblog Cache & YAML Frontmatter
+- **URL:** https://nurazhar.com/debugging-quickblog-cache-yaml-frontmatter
+- **Tags:** quickblog, clojure, babashka, debugging, blogging, yaml
+- **Summary:** How a missing blog post revealed a silent cache bug and a YAML format incompatibility that crashes quickblog's tag generation.
+
+
+## Collapse Entropy to Zero — Dev Velocity and the Human Limit
+- **URL:** https://nurazhar.com/collapse-entropy-to-zero
+- **Tags:** productivity, cognitive-load, dev-velocity, entropy, automation, workflow, limits
+- **Summary:** Cognitive vertigo is what happens when the number of open decisions exceeds working memory. The fix is not more caffeine — it is collapsing entropy to zero by eliminating all unresolved state.
+
+
+## The Transition — AI Management to Longevity Escape Velocity
+- **URL:** https://nurazhar.com/the-transition-ai-management-to-longevity-escape-velocity
+- **Tags:** ai, dao, governance, longevity, lev, automation, agents, president-dao, coordination
+- **Summary:** Six stages from AI-augmented management to President DAO, and why longevity escape velocity requires organizations that outlive their human founders.
+
+
+## Git Workflow Visual Guide: Organizing Local Code vs GitHub Repos
+- **URL:** https://nurazhar.com/git-workflow-visual-guide
+- **Tags:** git, workflow, productivity, developer-experience, organization, cli, diagrams
+- **Summary:** A visual walkthrough of a local Git workflow that separates your own GitHub projects from upstream forks and local experiments, with diagrams for every stage.
+
+
+## LLM Cognition Is Sequential, Not Parallel
+- **URL:** https://nurazhar.com/llm-cognition-is-sequential-not-parallel
+- **Tags:** ai, llm, cognition, architecture, limitations
+- **Summary:** An LLM describes its own cognitive architecture — token by token, one path at a time, no true parallelism or lateral leaps, just sequential prediction with attention context.
+
+
+## Where Your Prompt Goes: Tracing a Packet from Singapore Through Submarine Cables to the API Server
+- **URL:** https://nurazhar.com/where-your-packet-goes-submarine-cables
+- **Tags:** networking, submarine-cables, singtel, gpon, bgp, infrastructure, d-two
+- **Summary:** Tracing the full path of an API request from a Singtel fibre connection in Singapore, through GPON, BRAS, and submarine cables to the inference server.
+
+
+## Hurricane Electric — The Company That Sells the Internet, Explained
+- **URL:** https://nurazhar.com/hurricane-electric-internet-backbone-explained
+- **Tags:** hurricane-electric, he.net, backbone, bgp, peering, ip-transit, colocation, infrastructure
+- **Summary:** How Hurricane Electric (AS6939) operates the largest IPv6 backbone, sells IP transit, peers freely, and why they matter more than hyperscalers for raw internet connectivity.
+
+
+## How to Read a Submarine Cable Map — And Why Singapore Has So Many Cables
+- **URL:** https://nurazhar.com/how-to-read-submarine-cable-map-singapore
+- **Tags:** submarine-cables, networking, singapore, infrastructure, explained
+- **Summary:** A practical guide to reading submarine cable maps, understanding landing stations, cable routes, and why Singapore is one of the most connected places on earth.
+
+
+## Every Layer Has a Router — Hurricane Electric (Layer 3) and OpenRouter (Layer 7)
+- **URL:** https://nurazhar.com/infrastructure-router-analogy-he-openrouter
+- **Tags:** infrastructure, hurricane-electric, openrouter, ai, networking, routing, analogy
+- **Summary:** Hurricane Electric routes packets; OpenRouter routes inference calls. Same business model, different layer of the stack — and both win by being the default pipe.
+
+
+## GPON Optical Signal Levels and Singtel BRAS Topology
+- **URL:** https://nurazhar.com/gpon-signal-levels-and-singtel-bras-topology
+- **Tags:** networking, gpon, singtel, fibre, infrastructure, d-two
+- **Summary:** Mapping the full GPON signal path from ONT to OLT to BRAS, with practical dBm thresholds for Singtel fibre broadband.
+
+
+## ipv6.rs — Why Pay for an IP When You Already Have One?
+- **URL:** https://nurazhar.com/ipv6-rs-self-hosting-nat-bypass
+- **Tags:** ipv6, self-hosting, networking, nat, cgnat, wireguard, homelab
+- **Summary:** ipv6.rs gives you a globally routable IPv6 address and tunnels it to your home machine. Who pays $3-10/month for this, and why?
+
+
+## 5.2 MB to 169 KB — Performance Auditing a Static Blog
+- **URL:** https://nurazhar.com/5mb-to-169kb-blog-performance-audit
+- **Tags:** performance, css, web, optimization, blogging, static-site
+- **Summary:** My blog's homepage was 5.2 MB. The fix was a 5-line template change. Here's the audit, the fix, and the general lesson about static site performance.
+
+
+## Setting Quad9 DNS on CachyOS — Using the Built-in DNS Changer
+- **URL:** https://nurazhar.com/cachyos-dns-changer-quad9
+- **Tags:** cachyos, dns, quad9, privacy, arch-linux, blocky
+- **Summary:** How CachyOS's built-in DNS Changer (CachyOS Hello) configures system-wide DNS-over-HTTPS via blocky and systemd-resolved, and how to set Quad9.
+
+
+## The Future Stack — UI, Inference, Database
+- **URL:** https://nurazhar.com/future-stack-ui-inference-database
+- **Tags:** architecture, ai-native, inference, serverless, database, stack
+- **Summary:** What if the traditional backend (REST APIs, business logic, middleware) gets absorbed by inference, leaving only UI, an LLM, and a database?
+
+
+## Will LLM Tokens Become Like Bandwidth — Abundant and Cheap?
+- **URL:** https://nurazhar.com/llm-tokens-like-bandwidth-unlimited
+- **Tags:** llm, ai, economics, infrastructure, inference, pricing
+- **Summary:** Mapping the submarine cable story to LLM inference — competition, open-source, and whether tokens will ever be "unlimited" like bandwidth.
+
+
+## Why Google and Meta Can Undersell Everyone — The Cross-Subsidization Moat
+- **URL:** https://nurazhar.com/hyperscaler-cross-subsidization-google-meta-spacex
+- **Tags:** economics, infrastructure, google, meta, spacex, starlink, llm, business-strategy
+- **Summary:** How Google, Meta, and SpaceX sell products below cost because adjacent revenue streams subsidize them — and why pure-play competitors can never catch up.
+
+
+## Making D-two Diagrams Mobile-Friendly — A Static Site Framework
+- **URL:** https://nurazhar.com/making-d2-diagrams-mobile-friendly-framework
+- **Tags:** meta, d-two, mobile, ux, static-site, css, engineering, automation
+- **Summary:** How we built an automated framework for D-two diagrams on a static blog — auto-fixing v0.6.9 quirks at compile time, scaling SVGs on mobile, and replacing simple diagrams with responsive HTML cards.
+
+
+## Static Blog vs WordPress — A Real-World Comparison
+- **URL:** https://nurazhar.com/static-site-vs-wordpress-comparison
+- **Tags:** blogging, wordpress, static-site, architecture, infrastructure, comparison
+- **Summary:** My blog runs on a Babashka static site generator deployed to GitHub Pages. Here's how it compares to WordPress across cost, performance, maintenance, and workflow.
+
+
+## Setting Quad9 Private DNS on Android
+- **URL:** https://nurazhar.com/quad9-private-dns-android
+- **Tags:** android, dns, quad9, privacy, doh
+- **Summary:** How to set Quad9 as your private DNS provider on Android — encrypted DNS without root or apps.
+
+
+## Switching to a Private DNS Resolver — Cloudflare vs Quad9 Benchmarked
+- **URL:** https://nurazhar.com/switching-to-cloudflare-dns
+- **Tags:** dns, cloudflare, quad9, privacy, networking, singtel
+- **Summary:** Benchmarked Singtel ONT, Google, Cloudflare, and Quad9 from Singapore — Quad9 wins on privacy and DoH speed, Cloudflare wins on plain DNS latency.

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 2992 103" width="2992" height="103" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,Inter, system-ui, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+<g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="n0" transform="translate(62.46,51.5)"><rect x="-54.46" y="-33" width="108.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">SPRINT</tspan><tspan x="0" y="16.1">1-4
+weeks</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n1" transform="translate(262.04,51.5)"><rect x="-105.13" y="-43.5" width="210.26" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Sprint
+Planning</tspan><tspan x="0" y="5.6">Max 8 hrs (4 wks) Max
+4</tspan><tspan x="0" y="26.6">hrs (2 wks) What
+will…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n2" transform="translate(514.98,51.5)"><rect x="-107.82" y="-43.5" width="215.63" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Daily
+Scrum</tspan><tspan x="0" y="5.6">15 mins What did we
+do?</tspan><tspan x="0" y="26.6">What’s next? Any
+bloc…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n3" transform="translate(767.93,51.5)"><rect x="-105.13" y="-43.5" width="210.26" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Sprint
+Review</tspan><tspan x="0" y="5.6">Max 4 hrs (4 wks) Max
+2</tspan><tspan x="0" y="26.6">hrs (2 wks) Demo the
+…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n4" transform="translate(1024.86,51.5)"><rect x="-111.8" y="-43.5" width="223.6" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Sprint
+Retrospective</tspan><tspan x="0" y="5.6">Max 3 hrs (4 wks) Max
+1.5</tspan><tspan x="0" y="26.6">hrs (2 wks)
+Inspect…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n5" transform="translate(1285.1,51.5)"><rect x="-108.44" y="-43.5" width="216.88" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Backlog
+Refinement</tspan><tspan x="0" y="5.6">Ongoing (10%
+capacity)</tspan><tspan x="0" y="26.6">Break down items
+Estim…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n6" transform="translate(1544.21,51.5)"><rect x="-110.67" y="-24" width="221.34" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Best
+Practice #1: Strict
+T…</text></g><g class="pele-node pele-shape-rect" data-id="n7" transform="translate(1807.33,51.5)"><rect x="-112.45" y="-24" width="224.9" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Set
+a timer. When it
+rings…</text></g><g class="pele-node pele-shape-rect" data-id="n8" transform="translate(2065.82,51.5)"><rect x="-106.04" y="-33" width="212.08" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Every
+event must have
+a</tspan><tspan x="0" y="16.1">st…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n9" transform="translate(2325.9,51.5)"><rect x="-114.04" y="-33" width="228.08" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Timeboxes
+force focus
+and</tspan><tspan x="0" y="16.1">…</tspan></text></g><g class="pele-node pele-shape-rect" data-id="n10" transform="translate(2596.39,51.5)"><rect x="-116.46" y="-24" width="232.91" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Best
+Practice #2:
+Action-O…</text></g><g class="pele-node pele-shape-rect" data-id="n11" transform="translate(2868.17,51.5)"><rect x="-115.32" y="-24" width="230.64" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Sprint
+Planning → Sprint G…</text></g></g>
+</svg>
