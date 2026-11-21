@@ -4,6 +4,8 @@ Six deterministic security automation assistants, implemented entirely in
 Common Lisp and built for SBCL. The system has no third-party library
 dependencies: ASDF and UIOP come with SBCL.
 
+Release notes and migration history are recorded in [CHANGELOG.md](CHANGELOG.md).
+
 ## Requirements
 
 - [SBCL](https://www.sbcl.org/) with ASDF 3 and UIOP
