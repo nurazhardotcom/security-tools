@@ -57,5 +57,6 @@ All notable changes to this project are documented here. The project follows
 - Initial public release of the six security automation assistants. The tagged
   archive preserves the original implementation for reproducibility.
 
+[2.1.0]: https://github.com/nurazhardotcom/security-tools/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/nurazhardotcom/security-tools/compare/v0.1.0...v2.0.0
 [0.1.0]: https://github.com/nurazhardotcom/security-tools/releases/tag/v0.1.0
