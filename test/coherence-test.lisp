@@ -226,6 +226,23 @@ exist as directories; and nothing from another runtime is left behind."
          (heading (concatenate 'string "## [" security.registry:+version+ "]")))
     (is (search heading changelog))))
 
+(deftest changelog-links-every-version
+  (let* ((changelog (file-text "CHANGELOG.md"))
+         (headings '())
+         (start 0))
+    (loop for mark = (search "## [" changelog :start2 start)
+          while mark do
+      (let* ((name-start (+ mark 4))
+             (line-end (or (position #\Newline changelog :start name-start)
+                           (length changelog)))
+             (name-end (position #\] changelog :start name-start :end line-end)))
+        (when name-end
+          (push (subseq changelog name-start name-end) headings))
+        (setf start line-end)))
+    (is (plusp (length headings)))
+    (dolist (version headings)
+      (is (search (concatenate 'string "[" version "]:") changelog)))))
+
 (deftest version-agrees-everywhere
   (is-equal (asdf:component-version (asdf:find-system "security-tools"))
             security.registry:+version+)
