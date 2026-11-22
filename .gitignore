@@ -12,3 +12,6 @@ bin/*
 # Site: docs/ is COMMITTED (GitHub Pages publishes it).
 # Only the build marker is transient.
 docs/.incomplete
+
+# Throwaway explainers: commit the .archify.md recipe, not the rendered page.
+explainers/*.html
