@@ -139,8 +139,9 @@ Returns (values exit-code stdout stderr). Never signals on a non-zero exit."
    identical stamp and docs/ stays clean. Falls back to now without git."
   (handler-case
       (let ((secs (parse-integer (trim (sh-out "git" "log" "-1" "--format=%ct")))))
+        ;; git counts seconds from 1970-01-01, universal time from 1900-01-01.
         (multiple-value-bind (sec min hour day month year)
-            (decode-universal-time secs 0)
+            (decode-universal-time (+ secs (+ 2208988800)) 0)
           (format nil "~4,'0D-~2,'0D-~2,'0DT~2,'0D:~2,'0D:~2,'0D.000Z"
                   year month day hour min sec)))
     (error () (iso-timestamp))))
