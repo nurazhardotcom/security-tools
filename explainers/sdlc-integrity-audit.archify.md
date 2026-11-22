@@ -61,8 +61,9 @@ The tests close three of the four edges in both repos. The tag edge stays manual
 | `sbcl --script test/run-tests.lisp` (security-tools) | 98 tests, 1025 assertions, 0 failures |
 | `bin/site check` (security-tools) | check passed, exit 0 |
 | `sbcl --non-interactive --load lisp/test/test.lisp` (pdpa-sg) | checks=103 tests=16 failures=0 |
-| `git rev-parse v2.2.0^{commit}` | 31f42f9, equal to HEAD |
-| `git rev-parse v0.5.1^{commit}` | 4532594, two commits behind HEAD |
+| `git rev-parse 'v2.2.0^{commit}'` | 31f42f9, the release commit |
+| `git rev-parse 'v0.5.1^{commit}'` | 4532594, the release commit |
+| `git describe --tags` in both | names the release tag, then documentation commits |
 | `git status -sb` both repos | clean, tracking origin/main |
 
 ## What is still open {#open}
