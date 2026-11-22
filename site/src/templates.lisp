@@ -88,7 +88,7 @@
    noindexed and dropped from sitemap.xml.")
 
 (defparameter *og-image-alt*
-  "Nur Azhar — Systems Engineer, Platform/DevSecOps Track"
+  "Nur Azhar — IAM, PAM and NHI verification in Common Lisp on SBCL"
   "og:image:alt default; a page presenting another positioning binds it.")
 
 (defun common-head (title description url &optional robots)
@@ -756,66 +756,53 @@
                         (%el "p" nil "© 2026 nurazhar.com"))
                    (%el "script" nil +theme-toggle-script+))))))
 
-;;; ── Hire page ────────────────────────────────────────────────────────────
-;;; Conversion surface: offer + proof repos + paid-trial terms + contact.
-;;; Reuses index classes; no new CSS.
+;;; ── Hire page ───────────────────────────────────────────────────────────
+;;; The engagement surface, in the frontpage's own vocabulary: what is sold,
+;;; which repositories it ships from, the boundaries, the rail and contact.
+;;; No biography, no direction-of-travel copy, no second positioning.
 
 (defparameter +hire-offer+
   '((("n" . "01")
-     ("title" . "Privileged-access review sprint")
-     ("body" . "Account inventory, stale privilege findings, MFA/vaulting gaps, remediation tracker. Fixed scope, 3-5 days."))
+     ("title" . "Privileged access & boundary checks")
+     ("body" . "Privileged-account state, recertification evidence and access-boundary invariants, verified deterministically by an SBCL analyzer in security-tools. Fixed scope, 3-5 days."))
     (("n" . "02")
-     ("title" . "IAM operations runbook pack")
-     ("body" . "Joiner/mover/leaver, emergency access, recertification, evidence collection, escalation flow. Fixed scope, 3-7 days."))
+     ("title" . "Non-Human Identity (NHI) audit")
+     ("body" . "Token scope and audience, credential lifetime and expiry, rotation state and least-privilege drift across service accounts, automation identities and agents. Fixed scope, 3-7 days."))
     (("n" . "03")
-     ("title" . "VAPT remediation command centre")
-     ("body" . "Finding ownership, severity/SLA tracker, evidence standard, weekly closure report. Weekly retainer."))
+     ("title" . "Identity lifecycle & federation trust")
+     ("body" . "Joiner/mover/leaver and role matching, federation-trust and credential proofs, secret and lease hygiene — reproducible CLI output from one command registry. Fixed scope, 3-7 days."))
     (("n" . "04")
-     ("title" . "Access-review automation")
-     ("body" . "CSV/API ingestion, dormant-account rules, exception report, repeatable CLI. Paid discovery plus implementation."))
+     ("title" . "Access review & just-in-time privilege")
+     ("body" . "Recertification evidence, JIT privilege windows, dormant-account rules, exception report and repeatable CLI over CSV/API exports. Weekly retainer."))
     (("n" . "05")
-     ("title" . "PDPA pre-commit control")
-     ("body" . "Repository scan, rule tuning, CI gate, SARIF/audit output. Fixed-fee pilot."))))
-
-(defparameter +hire-proof+
-  '((("name" . "pdpa-sg")
-     ("desc" . "Singapore PDPA toolkit: NRIC Mod-11 scanning, PII redaction, obligation checklist.")
-     ("outcome" . "CI-green — audits every post on this site.")
-     ("url" . "https://github.com/nurazhardotcom/pdpa-sg"))
-    (("name" . "pam-audit")
-     ("desc" . "Access-review engine: joiner/mover/leaver evidence trails.")
-     ("outcome" . "CI-green, zero kondo warnings.")
-     ("url" . "https://github.com/nurazhardotcom/pam-audit"))
-    (("name" . "identity-control-plane")
-     ("desc" . "Enforcement API with fail-closed OPA authorization.")
-     ("outcome" . "CI-green, zero kondo warnings.")
-     ("url" . "https://github.com/nurazhardotcom/identity-control-plane"))
-    (("name" . "identity-policy-as-code")
-     ("desc" . "OPA/Rego gates for Terraform and access policy.")
-     ("outcome" . "CI-green, zero kondo warnings.")
-     ("url" . "https://github.com/nurazhardotcom/identity-policy-as-code"))))
+     ("title" . "PDPA Singapore data boundaries")
+     ("body" . "pdpa-sg gates: NRIC Mod-11 scanning, PII detection and redaction, SARIF/JSON/HTML output, CI enforcement. Fixed-fee pilot."))))
 
 (defun render-hire-html ()
-  "Render the standalone Hire page: offer, proof, trial terms, contact."
-  (let* ((title "Hire me — Platform/DevSecOps Track + PAM/IAM Operations | Nur Azhar")
-         (description "Fixed-scope sprints plus contract hire: privileged-access reviews, IAM runbooks, VAPT closure tracking, access-review automation, PDPA gates. Platform/DevSecOps retraining completed (Lithan diploma awarded 25 Jul 2026). Singapore citizen, available immediately for remote APAC/global or SG hybrid.")
+  "Render the engagement page: offer, proof repositories, boundaries, rail,
+   contact. Reuses index classes; no new CSS."
+  (let* ((title "Hire me — IAM, PAM and NHI Verification in Common Lisp | Nur Azhar")
+         (description "IAM, PAM, access-boundary and Non-Human Identity (NHI) verification work in 100% Common Lisp on SBCL: the security-tools analyzers and the pdpa-sg PDPA Singapore checks in one monolithic repository, backed by CyberArk PAM, Microsoft Entra ID and Active Directory operational experience. Remote-first and asynchronous, as an EOR engagement or a B2B contract through Nusantara LLC (New Mexico). Contact: career@nurazhar.com.")
          (url (cat *base-url* "/hire"))
-         (contact-cta "mailto:career@nurazhar.com?subject=Paid%20trial%20inquiry%20—%20IAM%20automation")
+         (contact-cta "mailto:career@nurazhar.com?subject=IAM%20%2F%20PAM%20%2F%20NHI%20engagement%20inquiry")
          (json-ld-data (list (cons "@context" "https://schema.org")
                              (cons "@type" "WebPage")
                              (cons "name" title)
                              (cons "description" description)
                              (cons "url" url)
-                             (cons "about" (list "PAM operations hiring"
-                                                 "Access reviews"
-                                                 "Policy-as-code"
-                                                 "VAPT closure"
-                                                 "PDPA compliance"
-                                                 "Contract sprints"
-                                                 "Platform/DevSecOps retraining")))))
+                             (cons "about" (list "Identity and Access Management"
+                               "Privileged Access Management"
+                              "Non-Human Identity"
+                              "Access Boundaries"
+                              "Common Lisp"
+                              "SBCL"
+                              "PDPA Singapore"
+                              "Contract engagement")))))
     (cat +doctype+
          (%el "html" '( ("lang" . "en"))
-              (common-head title description url)
+              (let ((*og-image-alt*
+                      "Nur Azhar — IAM, PAM and NHI verification in Common Lisp on SBCL"))
+                (common-head title description url))
               (%el "body" nil
                    (json-ld-script json-ld-data)
                    (%el "nav" '( ("class" . "nav"))
@@ -835,23 +822,33 @@
                              (%el "p" '( ("class" . "hero-prompt")) "$ cat hire.txt")
                              (%el "h1" '( ("class" . "hero-name")) "Hire me")
                              (%el "p" '( ("class" . "hero-sub"))
-                                  "Platform/DevSecOps retraining + PAM/IAM operations — sprints and contract, available immediately")
+                                  "IAM, PAM, access-boundary and Non-Human Identity (NHI) verification — 100% Common Lisp on SBCL")
+                             (%el "p" '( ("class" . "hero-focus"))
+                                  "security-tools (IAM/PAM/NHI analyzers) + pdpa-sg (PDPA Singapore checks) · one monolithic repository")
                              (%el "p" '( ("class" . "hero-bio"))
-                                  "Singapore citizen, available immediately. I run privileged-access operations — safe/vault access, session review, recertification, RSA MFA, AD administration — and close the loop with Tenable scans, Guardium, EDR triage and VAPT remediation tracking. For consultancies and teams: white-label sprint delivery with audit-ready evidence. Remote APAC/global contract with UTC+8 and EMEA overlap; Singapore hybrid considered. Retraining toward platform engineering — Kubernetes, Terraform/OpenTofu and CI/CD.")
+                                  "Delivered as deterministic identity code in Common Lisp on SBCL: privileged-access and boundary verification, machine and agent credential audits, and PDPA Singapore data-boundary checks. The operational context behind it is CyberArk PAM — safe and vault access, recorded-session review, privileged recertification — with Microsoft Entra ID and Active Directory access administration and MFA. Every command ships with its CLI entry, help text, report catalog and sample from a single registry; no third-party Lisp dependencies.")
+                             (%el "div" '( ("class" . "badges"))
+                                  (mapcar (lambda (badge)
+                                            (%el "span" '( ("class" . "badge")) badge))
+                                          +hero-badges+))
+                             (%el "p" '( ("class" . "hero-note"))
+                                  "career@nurazhar.com · remote-first / asynchronous / EOR / B2B")
                              (%el "div" '( ("class" . "hero-cta"))
                                   (%el "a" (list (cons "class" "cta-primary")
                                                   (cons "href" contact-cta))
-                                       "Start a trial conversation"
+                                       "Start an engagement"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))
                                   (%el "a" '( ("class" . "cta-secondary")
-                                              ("href" . "https://github.com/nurazhardotcom")
+                                              ("href" . "https://github.com/nurazhardotcom/security-tools")
                                               ("target" . "_blank")
                                               ("rel" . "noopener noreferrer"))
-                                       "Inspect the proof repos"
+                                       "security-tools — Common Lisp + SBCL"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))))
                         (%el "section" '( ("class" . "home-section"))
                              (%el "h2" '( ("class" . "section-title"))
-                                  "Contract sprints — fixed scope, evidence out")
+                                  "Engagement — what is sold, in what scope")
+                             (%el "p" '( ("class" . "section-lede"))
+                                  "Fixed-scope work; every item is backed by a command in security-tools or pdpa-sg, and hands over code, evidence and a repeatable CLI.")
                              (%el "div" '( ("class" . "focus-grid"))
                                   (mapcar (lambda (card)
                                             (%el "article" '( ("class" . "focus-card"))
@@ -864,9 +861,9 @@
                                           +hire-offer+)))
                         (%el "section" '( ("class" . "home-section"))
                              (%el "h2" '( ("class" . "section-title"))
-                                  "Proof — live code, not slides")
+                                  "Proof — the repositories the work ships from")
                              (%el "p" '( ("class" . "section-lede"))
-                                  "Every repo runs its test suite in CI on each push — check the badge on main. Portfolio labs are labelled as such; paid production experience and independent labs are kept separate.")
+                             "Two repositories: one monolith of IAM/PAM/NHI analyzers, one PDPA Singapore compliance engine. Check the build command on each; nothing here is a slide.")
                              (%el "div" '( ("class" . "project-grid"))
                                   (mapcar (lambda (project)
                                             (%el "a" (list (cons "href" (cdr (assoc "url" project :test #'string=)))
@@ -881,17 +878,23 @@
                                                       (cdr (assoc "outcome" project :test #'string=)))
                                                  (%el "span" '( ("class" . "project-link"))
                                                       "github ↗")))
-                                          +hire-proof+)))
+                                          +repositories+)))
+                        (%el "section" '( ("class" . "home-section"))
+                             (%el "h2" '( ("class" . "section-title")) "Scope boundaries")
+                             (%el "p" '( ("class" . "contact-lede"))
+                                  "Sold: deterministic verification of privilege, access boundaries and machine credentials, and PDPA Singapore data-boundary checks — implemented, tested and reviewed in Common Lisp on SBCL.")
+                             (%el "p" '( ("class" . "contact-lede"))
+                                  "Not sold: greenfield CyberArk component deployment (CPM, PSM, PVWA), Conjur in production, Vault HA/DR, or a directory and federation migration not personally executed. Adjacent work that is sold: operations, controls, evidence, reviews, scripting and remediation.")
+                             (%el "p" '( ("class" . "contact-lede"))
+                                  "Scope is fixed in a signed one-pager before work begins."))
                         (%el "section" '( ("class" . "home-section contact"))
-                             (%el "h2" '( ("class" . "section-title")) "Trial terms")
+                             (%el "h2" '( ("class" . "section-title")) "Engagement rail")
                              (%el "p" '( ("class" . "contact-lede"))
-                                  "S$5,000 fixed — two weeks, fixed scope, 50% deposit to start and 50% on delivery. Work starts within one week of deposit. You keep everything produced: code, docs, pipeline configs. This trial is not salary.")
+                                  "Remote-first and asynchronous: either an EOR engagement, or a B2B contract through Nusantara LLC (New Mexico).")
                              (%el "p" '( ("class" . "contact-lede"))
-                                  "Also open to PAM/IAM operations and SecOps contracts via SG payroll, employer-of-record, or B2B contractor agreement — remote APAC/global with UTC+8 and EMEA overlap, or Singapore hybrid. Clarify currency, payment cycle, tax responsibility, CPF treatment, equipment, data-residency and permitted work location before signing.")
+                                  "A fixed-scope trial is available — two weeks, 50% deposit to start and 50% on delivery; code, documentation and pipeline configuration stay with you. Fee, currency, payment cycle, data residency and permitted work location are fixed in the signed one-pager.")
                              (%el "p" '( ("class" . "contact-lede"))
-                                  "What I will not sell: greenfield Vault/DR deployment, CPM/PSM/PVWA administration, Conjur production, HA/DR, or platform migration I did not personally execute. Adjacent work I do sell: operations, controls, evidence, reviews, scripting and remediation.")
-                             (%el "p" '( ("class" . "contact-lede"))
-                                   "Scope is fixed in a signed one-pager before work begins.")
+                                  "Routing is by email: send the scope and the systems involved to career@nurazhar.com.")
                              (%el "div" '( ("class" . "contact-links"))
                                   (%el "a" (list (cons "href" contact-cta)
                                                   '("class" . "contact-email"))
@@ -909,6 +912,7 @@
                    (%el "footer" '( ("class" . "site-footer"))
                         (%el "p" nil "© 2026 nurazhar.com"))
                    (%el "script" nil +theme-toggle-script+))))))
+
 
 ;;; ── 404 page ─────────────────────────────────────────────────────────────
 
