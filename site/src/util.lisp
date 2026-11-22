@@ -110,10 +110,22 @@ Returns (values exit-code stdout stderr). Never signals on a non-zero exit."
 (defparameter *out-dir* "docs")
 (defparameter *css-dir* "site/assets")
 (defparameter *base-url* "https://nurazhar.com")
-(defvar *build-id* (princ-to-string (get-universal-time))
-  "Cache-buster stamped into every stylesheet URL for one build.")
+(defun %assets-fingerprint ()
+  "Cache-buster derived from the stylesheet the URLs point at, not from the
+   clock: a rebuild with unchanged assets writes byte-identical HTML, so
+   docs/ stays clean and a diff shows only what actually changed."
+  (handler-case
+    (let ((css (probe-file (pathname (cat *css-dir* "/styles.css")))))
+      (if css
+          (subseq (sha256-hex (uiop:read-file-string css)) 0 10)
+          "dev"))
+    (error () "dev")))
 
-(defun build-id () *build-id*)
+(defvar *build-id* nil
+  "Cache-buster stamped into every stylesheet URL. NIL asks the assets.")
+
+(defun build-id ()
+  (or *build-id* (setf *build-id* (%assets-fingerprint))))
 
 (defun iso-timestamp ()
   "UTC ISO-8601 stamp from SBCL itself, so no `date` process is spawned."
