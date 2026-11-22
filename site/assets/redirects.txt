@@ -12,25 +12,25 @@
 /evergreen-job-ad-detector  /mcf-evergreen-job-ad-detector  301
 # Unpublished posts: source removed, but Pages serves ever-deployed files,
 # so the edge must 301 them explicitly.
-/toilet-entropy-reset  /archive  301
-/toilet-entropy-reset.html  /archive  301
-/toilet-entropy-loop.svg  /archive  301
-/toilet-deviation-flow.svg  /archive  301
+/toilet-entropy-reset  /blog  301
+/toilet-entropy-reset.html  /blog  301
+/toilet-entropy-loop.svg  /blog  301
+/toilet-deviation-flow.svg  /blog  301
 # GovTech-dead 2026-09-19: anchor thesis void, off nurazhar.com.
-/sovereign-architecture-regional-mobility-2026-2030  /archive  301
+/sovereign-architecture-regional-mobility-2026-2030  /blog  301
 # Tracker-retired 2026-10-21: study log back to a local tool, off the site.
 /upskilling  /hire  301
 /upskilling/  /hire  301
-/sovereign-architecture-regional-mobility-2026-2030.html  /archive  301
+/sovereign-architecture-regional-mobility-2026-2030.html  /blog  301
 # Internal index files must never render as public pages (see discover-posts
 # excluded set); redirect stale copies from ever-deployed bundles.
-/INDEX.html  /archive  301
-/INDEX  /archive  301
-/TOPICS.html  /archive  301
-/TOPICS  /archive  301
+/INDEX.html  /blog  301
+/INDEX  /blog  301
+/TOPICS.html  /blog  301
+/TOPICS  /blog  301
 # Unpublished draft (Published: false) lingering in old bundles.
-/accidental-leak-air-gapped-pipeline  /archive  301
-/accidental-leak-air-gapped-pipeline.html  /archive  301
+/accidental-leak-air-gapped-pipeline  /blog  301
+/accidental-leak-air-gapped-pipeline.html  /blog  301
 # Neutrality renames 2026-09-17: slugs scrubbed of political framing.
 /cyberark-day1-operations-patching-maintenance-realpolitik  /cyberark-day1-day2-patching-maintenance  301
 /cyberark-day1-operations-patching-maintenance-realpolitik.html  /cyberark-day1-day2-patching-maintenance  301
@@ -40,17 +40,17 @@
 # 907c2ad / 637308f / 4fe61fa) + /kanban ghost slug — all to /archive per
 # operator decision. Both variants each (Pages 308 handles live .html, but
 # _redirects wins for missing files so legacy links resolve in one hop).
-/why-we-built-our-own-hermes-desktop-in-clojure  /archive  301
-/why-we-built-our-own-hermes-desktop-in-clojure.html  /archive  301
-/connecting-opencode-to-hermes  /archive  301
-/connecting-opencode-to-hermes.html  /archive  301
-/ai-audit-github-disaster  /archive  301
-/ai-audit-github-disaster.html  /archive  301
-/ai-audit-github-disaster.md  /archive  301
-/license-and-derivation-divergence-electrumsv-vs-yours-wallet  /archive  301
-/license-and-derivation-divergence-electrumsv-vs-yours-wallet.html  /archive  301
-/kanban  /archive  301
-/kanban.html  /archive  301
+/why-we-built-our-own-hermes-desktop-in-clojure  /blog  301
+/why-we-built-our-own-hermes-desktop-in-clojure.html  /blog  301
+/connecting-opencode-to-hermes  /blog  301
+/connecting-opencode-to-hermes.html  /blog  301
+/ai-audit-github-disaster  /blog  301
+/ai-audit-github-disaster.html  /blog  301
+/ai-audit-github-disaster.md  /blog  301
+/license-and-derivation-divergence-electrumsv-vs-yours-wallet  /blog  301
+/license-and-derivation-divergence-electrumsv-vs-yours-wallet.html  /blog  301
+/kanban  /blog  301
+/kanban.html  /blog  301
 # GSC 404 repair 2026-09-24: .md source URLs for LIVE posts never deploy
 # (source filenames, not public paths) — redirect to their canonicals.
 /local-gitlab-runner-unlimited-ci.md  /local-gitlab-runner-unlimited-ci  301
@@ -61,3 +61,8 @@
 # (Idira collides with Palo Alto/CyberArk product naming.)
 /idira-audit-pam-cli  /pam-audit-cli  301
 /idira-audit-pam-cli.html  /pam-audit-cli  301
+
+# Page renamed 2026-11-22: /archive is now /blog. Both URL forms,
+# so a legacy link resolves in one hop instead of two.
+/archive  /blog  301
+/archive.html  /blog  301

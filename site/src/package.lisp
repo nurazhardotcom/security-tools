@@ -18,7 +18,7 @@
    #:markdown->html
    ;; templates
    #:post-url #:post-guid #:tag-page-slug #:tag-page-path #:stamp-version!
-   #:render-post-html #:render-index-html #:render-archive-html
+   #:render-post-html #:render-index-html #:render-blog-html
    #:render-tag-html #:render-agentic-ai-security-html
    #:render-hire-html #:render-404-html #:common-head
    #:render-ve-specs! #:process-archify-blocks #:process-ve-blocks

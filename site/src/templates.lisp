@@ -323,8 +323,8 @@
               (list (cons "@type" "Answer") (cons "text" answer)))))
 
 (defun render-index-html (posts)
-  "Render the landing page: hero, core capabilities, repositories and archive,
-   contact. Full post index lives on /archive."
+  "Render the landing page: hero, core capabilities, repositories and blog,
+   contact. Full post index lives on /blog."
   (let* ((title "Nur Azhar — IAM, PAM and NHI Verification in Common Lisp")
          (description "IAM, PAM, access-boundary and Non-Human Identity (NHI) verification engineering in 100% Common Lisp on SBCL: the security-tools analyzer toolkit and the pdpa-sg PDPA Singapore checks in one monolithic repository, with CyberArk PAM, Microsoft Entra ID and Active Directory operational context. Remote-first / asynchronous work, EOR, or B2B via Nusantara LLC (New Mexico). Contact: career@nurazhar.com.")
          (url (cat *base-url* "/"))
@@ -379,10 +379,8 @@
                              (%el "a" '( ("href" . "/") ("class" . "brand-link"))
                                   "nurazhar")
                              (%el "div" '( ("class" . "nav-links"))
-                                  (%el "a" '( ("href" . "archive") ("class" . "nav-link"))
-                                       "Archive")
-                                  (%el "a" '( ("href" . "TOPICS") ("class" . "nav-link"))
-                                       "Topics")))
+                                  (%el "a" '( ("href" . "blog") ("class" . "nav-link"))
+                                       "Blog")))
                         (right-nav))
                    (%el "main" '( ("id" . "main") ("class" . "home"))
                         (%el "section" '( ("class" . "hero"))
@@ -411,8 +409,8 @@
                                               ("href" . "mailto:career@nurazhar.com?subject=IAM%20%2F%20PAM%20%2F%20NHI%20inquiry"))
                                        "career@nurazhar.com"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))
-                                  (%el "a" '( ("class" . "cta-secondary") ("href" . "archive"))
-                                       "Writing archive"
+                                  (%el "a" '( ("class" . "cta-secondary") ("href" . "blog"))
+                                       "Blog"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))))
                         (%el "section" '( ("class" . "home-section"))
                              (%el "h2" '( ("class" . "section-title"))
@@ -433,9 +431,9 @@
                                           +capability-areas+)))
                         (%el "section" '( ("class" . "home-section"))
                              (%el "h2" '( ("class" . "section-title"))
-                                  "Repositories & Archive")
+                                  "Repositories & Writing")
                              (%el "p" '( ("class" . "section-lede"))
-                                  "Two repositories, one monolith and one compliance engine; the post archive covers "
+                                  "Two repositories, one monolith and one compliance engine; the blog covers "
                                   (length posts)
                                   " notes.")
                              (%el "div" '( ("class" . "project-grid"))
@@ -454,10 +452,8 @@
                                                       "github ↗")))
                                           +repositories+))
                              (%el "div" '( ("class" . "contact-links"))
-                                  (%el "a" '( ("href" . "archive") ("class" . "contact-social"))
-                                       "archive")
-                                  (%el "a" '( ("href" . "TOPICS") ("class" . "contact-social"))
-                                       "TOPICS")))
+                                  (%el "a" '( ("href" . "blog") ("class" . "contact-social"))
+                                       "blog")))
                         (%el "section" '( ("class" . "home-section contact"))
                              (%el "h2" '( ("class" . "section-title"))
                                   "Engagement")
@@ -481,13 +477,13 @@
                         (%el "p" nil "© 2026 nurazhar.com"))
                    (%el "script" nil +theme-toggle-script+))))))
 
-;;; ── Archive page ─────────────────────────────────────────────────────────
+;;; ── Blog page ─────────────────────────────────────────────────────────
 
-(defun render-archive-html (posts)
-  "Render the full blog archive (all posts, newest first)."
-  (let* ((title "Archive — nurazhar.com")
-         (description "Full archive of every post on nurazhar.com.")
-         (url (cat *base-url* "/archive"))
+(defun render-blog-html (posts)
+  "Render the blog index (all posts, newest first)."
+  (let* ((title "Blog — nurazhar.com")
+         (description "Every post on nurazhar.com, newest first.")
+         (url (cat *base-url* "/blog"))
          (json-ld-data (list (cons "@context" "https://schema.org")
                              (cons "@type" "CollectionPage")
                              (cons "name" title)
@@ -506,7 +502,7 @@
                         (right-nav))
                    (%el "main" '( ("id" . "main") ("class" . "post-list archive-list"))
                         (%el "h2" '( ("class" . "archive-header"))
-                             "Archive — " (length posts) " posts")
+                             "Blog — " (length posts) " posts")
                         (mapcar (lambda (item)
                                   (%el "a" (list (cons "href" (post-slug item))
                                                   '("class" . "post-card"))
@@ -591,8 +587,8 @@
                              (%el "a" '( ("href" . "/") ("class" . "brand-link"))
                                   "nurazhar")
                              (%el "div" '( ("class" . "nav-links"))
-                                  (%el "a" '( ("href" . "archive") ("class" . "nav-link"))
-                                       "Archive")
+                                  (%el "a" '( ("href" . "blog") ("class" . "nav-link"))
+                                       "Blog")
                                   (%el "a" '( ("href" . "agentic-ai-security")
                                               ("class" . "nav-link")
                                               ("aria-current" . "page"))
@@ -613,7 +609,7 @@
                                        (%el "a" '( ("href" . "#approach")
                                                    ("class" . "agentic-primary"))
                                             "Read the approach")
-                                       (%el "a" '( ("href" . "archive")
+                                       (%el "a" '( ("href" . "blog")
                                                    ("class" . "agentic-secondary"))
                                             "View research")))
                              (%el "aside" '( ("class" . "agentic-signal"))
@@ -810,8 +806,8 @@
                              (%el "a" '( ("href" . "/") ("class" . "brand-link"))
                                   "nurazhar")
                              (%el "div" '( ("class" . "nav-links"))
-                                  (%el "a" '( ("href" . "archive") ("class" . "nav-link"))
-                                       "Archive")
+                                  (%el "a" '( ("href" . "blog") ("class" . "nav-link"))
+                                       "Blog")
                                   (%el "a" '( ("href" . "hire")
                                               ("class" . "nav-link")
                                               ("aria-current" . "page"))
@@ -933,8 +929,8 @@
                              (%el "a" '( ("href" . "/") ("class" . "brand-link"))
                                   "nurazhar")
                              (%el "div" '( ("class" . "nav-links"))
-                                  (%el "a" '( ("href" . "archive") ("class" . "nav-link"))
-                                       "Archive")
+                                  (%el "a" '( ("href" . "blog") ("class" . "nav-link"))
+                                       "Blog")
                                   (%el "a" '( ("href" . "hire") ("class" . "nav-link"))
                                        "Hire me")))
                         (right-nav))
@@ -943,11 +939,11 @@
                              (%el "h1" '( ("class" . "post-title"))
                                   "404 — nothing here")
                              (%el "p" nil
-                                  "That URL never existed, or the post was unpublished. Try the archive or the homepage."))
+                                  "That URL never existed, or the post was unpublished. Try the blog or the homepage."))
                         (%el "p" nil
                              (%el "a" '( ("href" . "/")) "← Home")
                              " · "
-                             (%el "a" '( ("href" . "archive")) "Archive")))
+                             (%el "a" '( ("href" . "blog")) "Blog")))
                    (%el "footer" '( ("class" . "site-footer"))
                         (%el "p" nil "© 2026 nurazhar.com"))
                    (%el "script" nil +theme-toggle-script+))))))

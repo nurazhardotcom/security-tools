@@ -34,7 +34,7 @@ Python, PowerShell/Bash, REST APIs, JSON, Git, CI/CD; Clojure/Babashka range; Cy
 
 ## Getting Started
 - [Homepage](https://nurazhar.com/): portfolio, focus areas, and featured tools.
-- [Archive](https://nurazhar.com/archive): complete post list (177 articles).
+- [Blog](https://nurazhar.com/blog): complete post list (177 articles).
 - [Hire me](https://nurazhar.com/hire): fixed-scope contract sprints, proof repos, and contact.
 - [Agentic AI Security](https://nurazhar.com/agentic-ai-security): active research and architecture covering prompt injection, RAG trust boundaries, MCP tool integrity, and contained execution.
 - [Full Index](https://nurazhar.com/llms-full.txt): every article with descriptions.

@@ -288,7 +288,7 @@
               ""
               "## Getting Started"
               "- [Homepage](https://nurazhar.com/): portfolio, focus areas, and featured tools."
-              (cat "- [Archive](https://nurazhar.com/archive): complete post list (" total " articles).")
+              (cat "- [Blog](https://nurazhar.com/blog): complete post list (" total " articles).")
               "- [Hire me](https://nurazhar.com/hire): fixed-scope contract sprints, proof repos, and contact."
               "- [Agentic AI Security](https://nurazhar.com/agentic-ai-security): active research and architecture covering prompt injection, RAG trust boundaries, MCP tool integrity, and contained execution."
               "- [Full Index](https://nurazhar.com/llms-full.txt): every article with descriptions."

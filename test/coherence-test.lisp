@@ -199,7 +199,7 @@ exist as directories; and nothing from another runtime is left behind."
     (is (uiop:directory-exists-p (merge-pathnames "docs/" *project-root*)))
     (dolist (banned '("package.json" "package-lock.json" "wrangler.jsonc"
                       "_headers" "_redirects" "node_modules" "public"
-                      "llms-full.txt" "index.html" "archive.html"))
+                      "llms-full.txt" "index.html" "blog.html"))
       (is (null (probe-file (merge-pathnames banned *project-root*)))))))
 
 (deftest readme-covers-every-command

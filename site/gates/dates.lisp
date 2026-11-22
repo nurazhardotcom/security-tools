@@ -87,7 +87,7 @@ Returns 0 when clean, 1 when any surface renders a date."
              (tag-pages (loop for file in (%dates-files-matching "^tag-.*\\.html\\z")
                               for text = (%dates-surface (file-namestring file))
                               when text collect text))
-             (archive (%dates-surface "archive.html"))
+             (archive (%dates-surface "blog.html"))
              (index (%dates-surface "index.html")))
         (check! "post pages exist" (plusp (length pages)))
         (check! "post page has no <time> element"
@@ -98,9 +98,9 @@ Returns 0 when clean, 1 when any surface renders a date."
                 (every (lambda (page) (no-markup-p (cdr page))) pages))
         (check! "post page still shows title"
                 (every (lambda (page) (ppcre:scan "class=\"post-title\"" (cdr page))) pages))
-        (check! "archive has no <time> element"
+        (check! "blog has no <time> element"
                 (and archive (not (ppcre:scan "<time" archive))))
-        (check! "archive hides post dates" (no-markup-p archive))
+        (check! "blog hides post dates" (no-markup-p archive))
         (check! "tag pages exist" (plusp (length tag-pages)))
         (check! "tag page has no <time> element"
                 (every (lambda (text) (not (ppcre:scan "<time" text))) tag-pages))

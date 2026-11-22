@@ -1,7 +1,7 @@
 ;;;; build.lisp — discover -> render -> spit. The entry point `site build` runs.
 (in-package #:nurazhar.site)
 
-(defparameter +non-post-html+ '("index" "archive" "agentic-ai-security"))
+(defparameter +non-post-html+ '("index" "blog" "agentic-ai-security"))
 
 (defparameter +excluded-markdown+
   '("CHANGELOG.md" "AGENTS.md" "README.md" "PAUSE-POINT.md" "INDEX.md"
@@ -15,7 +15,7 @@
 (defmacro with-print-lock (&body body)
   `(sb-thread:with-mutex (*print-lock*) ,@body))
 
-;;; ─── Archive / llms-full sync guard ─────────────────────────────────────
+;;; ─── Blog / llms-full sync guard ─────────────────────────────────────
 
 (defun %href-slugs (path pattern rejected)
   "Distinct captured slugs in PATH matching PATTERN, minus REJECTED."
@@ -31,8 +31,8 @@
     seen))
 
 (defun assert-listings-in-sync! ()
-  "Fail hard when archive.html and llms-full.txt cover different post sets."
-  (let* ((archive-html (read-text (repo-file "docs/archive.html")))
+  "Fail hard when blog.html and llms-full.txt cover different post sets."
+  (let* ((archive-html (read-text (repo-file "docs/blog.html")))
          (llms (read-text (repo-file "docs/llms-full.txt")))
          (arch '())
          (full '()))
@@ -49,9 +49,9 @@
     (let ((only-arch (set-difference arch full :test #'string=))
           (only-full (set-difference full arch :test #'string=)))
       (if (and (null only-arch) (null only-full))
-          (format t "   🔒 Listings in sync: ~D posts in archive + llms-full.~%" (length arch))
+          (format t "   🔒 Listings in sync: ~D posts in blog + llms-full.~%" (length arch))
           (progn
-            (format t "   ❌ archive.html <-> llms-full.txt DIVERGED:~%")
+            (format t "   ❌ blog.html <-> llms-full.txt DIVERGED:~%")
             (dolist (s (sort only-arch #'string<)) (format t "      archive-only: ~A~%" s))
             (dolist (s (sort only-full #'string<)) (format t "      llms-only: ~A~%" s))
             (uiop:quit 1))))))
@@ -59,7 +59,7 @@
 ;;; ─── Tag pages ──────────────────────────────────────────────────────────
 
 (defun generate-tag-pages (posts)
-  "One archive page per tag. Returns the sorted tag list."
+  "One page per tag. Returns the sorted tag list."
   (let ((tag-map (make-hash-table :test #'equal)))
     (dolist (p posts)
       (let ((tags (post-tags p)))
@@ -212,8 +212,8 @@ the tree is incomplete so an aborted build never looks finished."
     (let ((tags (generate-tag-pages posts)))
       (format t "   📋 Generating index...~%")
       (write-text (repo-file "docs/index.html") (render-index-html posts))
-      (format t "   📚 Generating archive...~%")
-      (write-text (repo-file "docs/archive.html") (render-archive-html posts))
+      (format t "   📚 Generating blog...~%")
+      (write-text (repo-file "docs/blog.html") (render-blog-html posts))
       (format t "   🛡️  Generating Agentic AI Security page...~%")
       (write-text (repo-file "docs/agentic-ai-security.html")
                   (render-agentic-ai-security-html))
