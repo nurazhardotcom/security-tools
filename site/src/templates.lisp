@@ -59,10 +59,13 @@
   (let* ((rev (sh-out "git" "rev-parse" "--short" "HEAD"))
          (dirty (plusp (length (sh-out "git" "status" "--short"))))
          (built-at (iso-timestamp)))
-    (write-text (repo-file (cat *out-dir* "/build.json"))
-                (cat "{\"commit\":\"" rev "\",\"dirty\":"
-                     (if dirty "true" "false")
-                     ",\"built_at\":\"" built-at "\"}"))
+    (let ((stamp (cat "{\"commit\":\"" rev "\",\"dirty\":"
+                      (if dirty "true" "false")
+                      ",\"built_at\":\"" built-at "\"}")))
+      ;; docs/version.json is the name gate-test and the live doctor probe
+      ;; read; it is the identical stamp under the published path.
+      (dolist (name '("build.json" "version.json"))
+        (write-text (repo-file (cat *out-dir* "/" name)) stamp)))
     (format t "   🏷️  build.json stamped at ~A~@[ (DIRTY TREE)~]~%"
             rev (and dirty " (DIRTY TREE)"))))
 
@@ -83,6 +86,10 @@
 (defparameter +min-indexed-tag-posts+ 3
   "Tag pages with fewer posts than this are crawl-budget thin content:
    noindexed and dropped from sitemap.xml.")
+
+(defparameter *og-image-alt*
+  "Nur Azhar — Systems Engineer, Platform/DevSecOps Track"
+  "og:image:alt default; a page presenting another positioning binds it.")
 
 (defun common-head (title description url &optional robots)
   "Common <head> elements shared between index and post pages."
@@ -124,7 +131,7 @@
        (void-elem "meta" '("property" . "og:image:width") '("content" . "1200"))
        (void-elem "meta" '("property" . "og:image:height") '("content" . "630"))
        (void-elem "meta" '("property" . "og:image:alt")
-                  '("content" . "Nur Azhar — Systems Engineer, Platform/DevSecOps Track"))
+                  (cons "content" *og-image-alt*))
        ;; Twitter Card
        (void-elem "meta" '("name" . "twitter:card")
                   '("content" . "summary_large_image"))
@@ -274,68 +281,39 @@
                           (%el "script" nil +theme-toggle-script+))))))
     (%splice-raw page-html body-html)))
 
-;;; ── Index page (portfolio landing) ───────────────────────────────────────
+;;; ── Index page (technical + engagement surface) ─────────────────────────
+;;;
+;;; Matter-of-fact surface: what is engineered, in what language, in which
+;;; repository, and how to engage. No biography, no direction-of-travel copy.
 
 (defparameter +hero-badges+
-  '("Singapore Citizen · Available Immediately"
-    "Remote APAC / Global Contract · UTC+8 with EMEA Overlap"
-    "SG Hybrid Contracts Considered"))
+  '("100% Common Lisp + SBCL"
+    "security-tools + pdpa-sg — one monolithic repository"
+    "Remote-first · Asynchronous · EOR or Nusantara LLC (New Mexico) B2B"))
 
-(defparameter +expertise-areas+
+(defparameter +capability-areas+
   '((("n" . "01")
-     ("title" . "Privileged Access Operations")
-     ("meta" . "CyberArk safes/vault · session review · recertification · RSA SecurID")
-     ("body" . "Privileged access run as operations: CyberArk safe/vault access, recorded-session review and periodic privileged-access recertification in regulated government environments, RSA SecurID MFA, monthly privilege reviews and weekly 90-day inactive-account reviews across provisioning, recertification and deprovisioning workflows."))
+     ("title" . "Privileged Access & Boundary Checks")
+     ("meta" . "CyberArk PAM · Microsoft Entra ID · Active Directory · SBCL")
+     ("body" . "Operational context — safe and vault access, recorded-session review, privileged recertification, MFA and directory access administration — expressed as deterministic checks: privileged-account state, recertification evidence, and access-boundary invariants verified by an SBCL analyzer in security-tools."))
     (("n" . "02")
-     ("title" . "Access Governance & Automation")
-     ("meta" . "JML controls · RBAC least-privilege · audit evidence · Python/Babashka")
-     ("body" . "Joiner-mover-leaver controls, RBAC with least privilege, and deterministic audit evidence. Python and Babashka automation for access audits, dormant-account rules, MFA-gap reports and CI policy gates — operations first, automation where it removes manual review effort."))
+     ("title" . "Non-Human Identity (NHI) & Access Audits")
+     ("meta" . "service accounts · agent identities · tokens · scopes · lifetimes")
+     ("body" . "Machine and agent credentials audited in Common Lisp on SBCL: token scope and audience, credential lifetime and expiry, rotation state, and least-privilege drift across service accounts, automation identities and agents."))
     (("n" . "03")
-     ("title" . "SecOps & Vulnerability Operations")
-     ("meta" . "Carbon Black · SOC advisories · Tenable scans · VAPT closure")
-     ("body" . "24/7 security operations: Carbon Black EDR triage, HTSOC/GCSOC/IOC advisory handling with SLA evidence, Tenable credentialed scans with target onboarding and audit reviews, IBM Guardium administration, and 125 VAPT findings across 29 systems driven to validated closure."))))
+     ("title" . "Compliance & Data Boundaries")
+     ("meta" . "pdpa-sg · PDPA Singapore · NRIC and PII checks")
+     ("body" . "pdpa-sg runs PDPA Singapore data-boundary checks — NRIC Mod-11 validation, PII detection and redaction — integrated into the monolithic security-tools repository and run as a build gate, so compliance evidence and identity evidence come from one source tree."))))
 
-(defparameter +focus-areas+
-  '((("n" . "01")
-     ("title" . "PAM Operations")
-     ("body" . "CyberArk safe/vault access, recorded-session review, privileged-access recertification, RSA SecurID, and AD access administration — reliable operations with audit-ready evidence."))
-    (("n" . "02")
-     ("title" . "Access Governance + Automation")
-     ("body" . "Joiner/mover/leaver evidence, dormant-account and MFA-gap detection, OPA/Rego least-privilege gates in CI/CD. Deterministic CLI tooling (pam-audit, identity-policy-as-code) that cuts audit prep from weeks to hours."))
-    (("n" . "03")
-     ("title" . "SecOps & Vulnerability Operations")
-     ("body" . "EDR triage, SOC advisory handling, Tenable credentialed scanning, Guardium administration, and VAPT remediation tracking to validated closure — the second lane behind IAM/PAM."))))
-
-(defparameter +featured-projects+
-  '((("name" . "pam-audit")
-     ("desc" . "PAM / SCIM audit CLI — detects dormant accounts, missing MFA and unvaulted privilege; exports deterministic audit evidence. Portfolio lab — not a production CyberArk integration.")
-     ("outcome" . "Outcome: evidence-ready access reviews that cut audit prep from weeks to hours.")
-     ("url" . "https://github.com/nurazhardotcom/pam-audit"))
-    (("name" . "identity-policy-as-code")
-     ("desc" . "Identity policy-as-code — OPA/Rego deny rules evaluate Terraform/OpenTofu plans before deployment.")
-     ("outcome" . "Outcome: least-privilege enforced pre-deploy; blocks risky IAM before it ships.")
-     ("url" . "https://github.com/nurazhardotcom/identity-policy-as-code"))
+(defparameter +repositories+
+  '((("name" . "security-tools")
+     ("desc" . "Monolithic IAM / PAM / NHI toolkit: deterministic analyzers in Common Lisp on SBCL — identity lifecycle, federation trust, credential proofs, secret and lease hygiene, mesh ACL boundaries, just-in-time privilege, access review, finding triage, policy tickets and role matching. One command registry defines the CLI, help text, report catalog and sample for every command.")
+     ("outcome" . "Build: sbcl --script bin/security-tools · zero third-party Lisp dependencies.")
+     ("url" . "https://github.com/nurazhardotcom/security-tools"))
     (("name" . "pdpa-sg")
-     ("desc" . "Singapore PDPA compliance-as-code toolkit — NRIC Mod-11 static scanning, PII redaction, SARIF/JSON/HTML output, CI gate.")
-     ("outcome" . "Outcome: PDPA-safe pipelines that pass regulatory review. Audits every post on this site.")
-     ("url" . "https://github.com/nurazhardotcom/pdpa-sg"))
-    (("name" . "identity-control-plane")
-     ("desc" . "Workload identity control plane — enforcement API with fail-closed OPA authorization. Portfolio lab.")
-     ("outcome" . "Outcome: repeatable access-decision evidence with no ambient authority.")
-     ("url" . "https://github.com/nurazhardotcom/identity-control-plane"))))
-
-(defparameter +curated-posts+
-  '("dogfooding-flight-recorder-caught-four-bugs"
-    "immutable-agent-state-three-storage-layers"
-    "pdpa-sg-clj-architecture"
-    "security-automation-tools-babashka-monorepo"
-    "making-nurazhar-com-llm-friendly"))
-
-;;; Editorial display titles for the homepage cards. The linked posts keep
-;;; their own frontmatter titles; these overrides affect the landing page only.
-(defparameter +curated-title-overrides+
-  '(("immutable-agent-state-three-storage-layers"
-     . "Architectural Patterns: Multi-Tiered State Storage for Immutable Systems")))
+     ("desc" . "PDPA Singapore compliance checks for data boundaries: NRIC Mod-11 scanning, PII detection and redaction, SARIF/JSON/HTML output, CI gate. Integrated with the security-tools repository rather than a separate pipeline.")
+     ("outcome" . "Runs as a gate over this site and over security-tools artifacts.")
+     ("url" . "https://github.com/nurazhardotcom/pdpa-sg"))))
 
 (defun %faq-entity (question answer)
   "One FAQPage mainEntity entry."
@@ -345,40 +323,31 @@
               (list (cons "@type" "Answer") (cons "text" answer)))))
 
 (defun render-index-html (posts)
-  "Render the portfolio landing page: hero, focus areas, projects, curated
-   research, and contact. The full archive lives on /archive."
-  (let* ((title "Nur Azhar — Systems Engineer, Platform/DevSecOps Track")
-         (description "Systems engineer retraining toward platform/DevSecOps — Kubernetes, Terraform/OpenTofu, CI/CD and OPA — on a CyberArk PAM / IAM operations background: vault operations, session review, recertification, RSA MFA, AD administration, Tenable scans and SecOps to closure. Singapore citizen, available immediately for remote APAC/global contract, SG hybrid considered.")
+  "Render the landing page: hero, core capabilities, repositories and archive,
+   contact. Full post index lives on /archive."
+  (let* ((title "Nur Azhar — IAM, PAM and NHI Verification in Common Lisp")
+         (description "IAM, PAM, access-boundary and Non-Human Identity (NHI) verification engineering in 100% Common Lisp on SBCL: the security-tools analyzer toolkit and the pdpa-sg PDPA Singapore checks in one monolithic repository, with CyberArk PAM, Microsoft Entra ID and Active Directory operational context. Remote-first / asynchronous work, EOR, or B2B via Nusantara LLC (New Mexico). Contact: career@nurazhar.com.")
          (url (cat *base-url* "/"))
-         (curated (loop for slug in +curated-posts+
-                        for found = (find slug posts :key #'post-slug :test #'string=)
-                        when found
-                          collect (let ((override (cdr (assoc slug +curated-title-overrides+
-                                                              :test #'string=))))
-                                    (if override
-                                        (let ((copy (copy-post found)))
-                                          (setf (post-title copy) override)
-                                          copy)
-                                        found))))
          (json-ld-data
-           (list
-            (list (cons "@context" "https://schema.org")
+   (list
+    (list (cons "@context" "https://schema.org")
                   (cons "@type" "Person")
                   (cons "name" "Nur Azhar")
-                  (cons "jobTitle" "Systems Engineer — Platform/DevSecOps Track")
+                  (cons "jobTitle" "IAM / PAM / NHI Verification Engineer — Common Lisp, SBCL")
                   (cons "description" description)
                   (cons "url" url)
+                  (cons "email" "career@nurazhar.com")
                   (cons "sameAs" (list "https://github.com/nurazhardotcom"
                                         "https://www.linkedin.com/in/nur-azhar"))
                   (cons "knowsAbout"
-                        (list "PAM" "CyberArk" "Access Governance" "Active Directory"
-                              "RSA SecurID" "IBM Guardium" "Tenable" "Carbon Black"
-                              "Vulnerability Management" "OPA" "Rego" "Python"
-                              "PowerShell" "Bash" "REST APIs" "CI/CD" "Kubernetes"
-                              "Terraform/OpenTofu")))
+                        (list "Identity and Access Management" "Privileged Access Management"
+                              "Non-Human Identity" "Access Boundaries"
+                              "Common Lisp" "SBCL" "CyberArk PAM" "Microsoft Entra ID"
+                              "Active Directory" "OIDC" "SCIM" "SPIFFE"
+                              "PDPA Singapore" "Deterministic Verification")))
             (list (cons "@context" "https://schema.org")
                   (cons "@type" "Blog")
-                  (cons "name" "Nur Azhar — Systems Engineer, Platform/DevSecOps Track")
+                  (cons "name" title)
                   (cons "description" description)
                   (cons "url" url))
             (list (cons "@context" "https://schema.org")
@@ -386,20 +355,22 @@
                   (cons "mainEntity"
                         (list
                          (%faq-entity
-                          "What is Nur Azhar's technical focus?"
-                          "Systems engineer retraining toward platform/DevSecOps — Kubernetes, Terraform/OpenTofu, CI/CD and OPA — on a CyberArk PAM and IAM operations background: safe/vault operations, recorded-session review, access recertification, RSA MFA, AD access administration, Tenable credentialed scanning and 24/7 security operations in regulated environments.")
+                          "What does the engineering cover?"
+                          "IAM, PAM, access-boundary and Non-Human Identity (NHI) verification: privileged-access and boundary checks, machine and agent credential audits (scope, lifetime, rotation, least privilege), and PDPA Singapore data-boundary checks — implemented in Common Lisp on SBCL in the security-tools repository, alongside pdpa-sg.")
                          (%faq-entity
-                          "Which CyberArk components were owned in production?"
-                          "Production ownership was operations — safe/vault access, session review and recertification — not greenfield Vault/DR deployment.")
+                          "What is in security-tools?"
+                          "A single monolithic repository of deterministic IAM, PAM and NHI analyzers written in Common Lisp for SBCL: identity lifecycle, federation trust, credential proofs, secret and lease hygiene, mesh ACL boundaries, just-in-time privilege, access review, finding triage, policy tickets and role matching. One command registry defines the CLI, help text, report catalog and sample for every command, with no third-party Lisp dependencies.")
                          (%faq-entity
-                          "What is the enterprise hands-on background?"
-                          "Hands-on across CyberArk PAM operations, RSA SecurID 2FA with monthly privilege and weekly 90-day recertification, Active Directory and M365 access administration, IBM Guardium administration, Tenable Nessus scans, Carbon Black EDR triage, and delivery of CSA CyberTrust Mark remediation with 125 VAPT findings to validated closure. ")
+                          "What operational background supports the code?"
+                          "CyberArk PAM operations — safe/vault access, recorded-session review and privileged recertification — with Microsoft Entra ID and Active Directory access administration and MFA. The code formalises those checks so they run deterministically rather than by manual review.")
                          (%faq-entity
-                          "How do I start a hiring conversation?"
-                           "Email career@nurazhar.com about platform/DevSecOps, PAM/IAM operations or SecOps contracts, or see sprint terms at https://nurazhar.com/hire. Singapore citizen, available immediately, remote APAC/global contract with UTC+8 and EMEA overlap; Singapore hybrid considered.")))))))
+                          "How do engagements work?"
+                          "Remote-first and asynchronous, either as an EOR engagement or a B2B contract through Nusantara LLC (New Mexico). Email career@nurazhar.com with the scope and the systems involved.")))))))
     (cat +doctype+
          (%el "html" '( ("lang" . "en"))
-              (common-head title description url)
+              (let ((*og-image-alt*
+                      "Nur Azhar — IAM, PAM and NHI verification in Common Lisp on SBCL"))
+                (common-head title description url))
               (%el "body" nil
                    ;; JSON-LD sits in the body so the document stays valid.
                    (json-ld-script json-ld-data)
@@ -410,57 +381,44 @@
                              (%el "div" '( ("class" . "nav-links"))
                                   (%el "a" '( ("href" . "archive") ("class" . "nav-link"))
                                        "Archive")
-                                  (%el "a" '( ("href" . "hire") ("class" . "nav-link"))
-                                       "Hire me")))
+                                  (%el "a" '( ("href" . "TOPICS") ("class" . "nav-link"))
+                                       "Topics")))
                         (right-nav))
                    (%el "main" '( ("id" . "main") ("class" . "home"))
                         (%el "section" '( ("class" . "hero"))
                              (%el "p" '( ("class" . "hero-prompt")) "$ whoami")
                              (%el "h1" '( ("class" . "hero-name")) "Nur Azhar")
                              (%el "p" '( ("class" . "hero-sub"))
-                                  "Systems engineer retraining toward platform / DevSecOps")
+                             "IAM, PAM, access-boundary and Non-Human Identity (NHI) verification engineering — 100% Common Lisp on SBCL")
                              (%el "p" '( ("class" . "hero-focus"))
-                                  "Kubernetes — Terraform/OpenTofu — CI/CD — OPA · IAM/PAM operations background")
+                                  "security-tools (IAM/PAM/NHI analyzers) + pdpa-sg (PDPA Singapore checks) · one monolithic repository")
                              (%el "p" '( ("class" . "hero-bio"))
-                                   "CyberArk PAM and IAM Operations Engineer with 8 years across regulated government, critical-infrastructure and enterprise environments. Safe/vault operations, session review, access recertification, RSA MFA, Active Directory, Tenable credentialed scanning and 24/7 security operations to closure — including 125 VAPT findings to validated closure. Builds Python and Babashka automation for access audits and policy gates. Available immediately from Singapore for remote APAC/global contracts or Singapore hybrid engagements. Production ownership was operations, not greenfield deployment. Now retraining toward platform engineering — Kubernetes, Terraform/OpenTofu, CI/CD and policy gates.")
+                                  "Deterministic identity code in Common Lisp on SBCL: privileged-access and boundary verification, machine and agent credential audits, and PDPA Singapore data-boundary checks. Built on CyberArk PAM, Microsoft Entra ID and Active Directory operational experience — safe and vault access, recorded-session review, privileged recertification, MFA and directory access administration. Every command ships with its CLI entry, help text, report catalog and sample from a single registry; no third-party Lisp dependencies.")
                              (%el "div" '( ("class" . "badges"))
                                   (mapcar (lambda (badge)
                                             (%el "span" '( ("class" . "badge")) badge))
                                           +hero-badges+))
                              (%el "p" '( ("class" . "hero-note"))
-                                  "Singapore Citizen · Available Immediately · Remote APAC/Global · UTC+8 with EMEA Overlap")
+                                  "career@nurazhar.com · UTC+8 (Singapore) · remote / asynchronous / EOR / B2B")
                              (%el "div" '( ("class" . "hero-cta"))
                                   (%el "a" '( ("class" . "cta-primary")
-                                              ("href" . "https://github.com/nurazhardotcom")
+                                              ("href" . "https://github.com/nurazhardotcom/security-tools")
                                               ("target" . "_blank")
                                               ("rel" . "noopener noreferrer"))
-                                       "View Open-Source Security Automation Repositories"
+                                       "security-tools — Common Lisp + SBCL"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))
                                   (%el "a" '( ("class" . "cta-secondary")
-                                              ("href" . "mailto:career@nurazhar.com?subject=Platform%20%2F%20DevSecOps%20Role%20—%20Inquiry"))
-                                       "Contact for Platform / DevSecOps Roles"
+                                              ("href" . "mailto:career@nurazhar.com?subject=IAM%20%2F%20PAM%20%2F%20NHI%20inquiry"))
+                                       "career@nurazhar.com"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))
-                                  (%el "a" '( ("class" . "cta-secondary") ("href" . "hire"))
-                                       "Fixed-scope paid trial — see terms"
+                                  (%el "a" '( ("class" . "cta-secondary") ("href" . "archive"))
+                                       "Writing archive"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))))
                         (%el "section" '( ("class" . "home-section"))
                              (%el "h2" '( ("class" . "section-title"))
-                                  "Hiring Lanes — Operations Background, Platform Direction")
-                             (%el "div" '( ("class" . "focus-grid"))
-                                  (mapcar (lambda (card)
-                                            (%el "article" '( ("class" . "focus-card"))
-                                                 (%el "span" '( ("class" . "card-index"))
-                                                      (cdr (assoc "n" card :test #'string=)))
-                                                 (%el "h3" '( ("class" . "focus-card-title"))
-                                                      (cdr (assoc "title" card :test #'string=)))
-                                                 (%el "p" '( ("class" . "focus-card-body"))
-                                                      (cdr (assoc "body" card :test #'string=)))))
-                                          +focus-areas+)))
-                        (%el "section" '( ("class" . "home-section"))
-                             (%el "h2" '( ("class" . "section-title"))
-                                  "Operations Evidence, Not Architecture Slides")
+                                  "Core Capabilities")
                              (%el "p" '( ("class" . "section-lede"))
-                                  "Three hiring lanes, one operating principle: reliable operations, audit-ready evidence, and automation where it removes manual review effort. Direction of travel: platform engineering — Kubernetes, Terraform/OpenTofu, CI/CD.")
+                            "Three verification surfaces, one codebase and one toolchain: Common Lisp on SBCL, deterministic output, no ambient authority.")
                              (%el "div" '( ("class" . "focus-grid"))
                                   (mapcar (lambda (card)
                                             (%el "article" '( ("class" . "focus-card"))
@@ -472,19 +430,14 @@
                                                       (cdr (assoc "meta" card :test #'string=)))
                                                  (%el "p" '( ("class" . "focus-card-body"))
                                                       (cdr (assoc "body" card :test #'string=)))))
-                                          +expertise-areas+)))
+                                          +capability-areas+)))
                         (%el "section" '( ("class" . "home-section"))
                              (%el "h2" '( ("class" . "section-title"))
-                                  "Availability — Contract Sprints")
+                                  "Repositories & Archive")
                              (%el "p" '( ("class" . "section-lede"))
-                                  "Available immediately from Singapore for remote APAC/global contracts (UTC+8 with EMEA overlap); Singapore hybrid considered. Adjacent billable work I already do: privileged-access review sprints, IAM runbook packs, VAPT closure tracking, access-review automation, PDPA pre-commit gates.")
-                             (%el "a" '( ("href" . "hire") ("class" . "agentic-promo-link"))
-                                  "See sprint terms"))
-                        (%el "section" '( ("class" . "home-section"))
-                             (%el "h2" '( ("class" . "section-title"))
-                                  "Proof — PAM Audit, Policy Gates, PDPA Scanner")
-                             (%el "p" '( ("class" . "section-lede"))
-                                  "Auditable, deterministic access-review and policy tooling. Portfolio labs — not production CyberArk integrations — with tests and CI badges on main.")
+                                  "Two repositories, one monolith and one compliance engine; the post archive covers "
+                                  (length posts)
+                                  " notes.")
                              (%el "div" '( ("class" . "project-grid"))
                                   (mapcar (lambda (project)
                                             (%el "a" (list (cons "href" (cdr (assoc "url" project :test #'string=)))
@@ -499,30 +452,17 @@
                                                       (cdr (assoc "outcome" project :test #'string=)))
                                                  (%el "span" '( ("class" . "project-link"))
                                                       "github ↗")))
-                                          +featured-projects+)))
-                        (%el "section" '( ("class" . "home-section"))
-                             (%el "h2" '( ("class" . "section-title"))
-                                  "Research & Writing")
-                             (%el "p" '( ("class" . "section-lede"))
-                                  "Selected deep-dives on operations, platform retraining, and vulnerability closure. Full archive of "
-                                  (length posts)
-                                  " posts on "
-                                  (%el "a" '( ("href" . "archive")) "the archive page."))
-                             (%el "div" '( ("class" . "post-list home-posts"))
-                                  (mapcar (lambda (item)
-                                            (%el "a" (list (cons "href" (post-slug item))
-                                                            '("class" . "post-card"))
-                                                 (%el "h3" '( ("class" . "post-card-title"))
-                                                      (post-title item))
-                                                 (when (post-description item)
-                                                   (%el "p" '( ("class" . "post-card-description"))
-                                                        (post-description item)))))
-                                          curated)))
+                                          +repositories+))
+                             (%el "div" '( ("class" . "contact-links"))
+                                  (%el "a" '( ("href" . "archive") ("class" . "contact-social"))
+                                       "archive")
+                                  (%el "a" '( ("href" . "TOPICS") ("class" . "contact-social"))
+                                       "TOPICS")))
                         (%el "section" '( ("class" . "home-section contact"))
                              (%el "h2" '( ("class" . "section-title"))
-                                  "Open Source & Platform / Operations Contracts")
+                                  "Engagement")
                              (%el "p" '( ("class" . "contact-lede"))
-                                  "Explore the proof repos, or reach out about platform/DevSecOps, PAM/IAM operations, or SecOps contracts — remote APAC/global or Singapore hybrid. Singapore citizen, available immediately. Direct contact:")
+                                  "Remote-first, asynchronous work: as an EOR engagement, or as a B2B contract through Nusantara LLC (New Mexico). Scope is IAM, PAM, access-boundary and NHI verification engineering, deterministic credential and privilege audits, and PDPA Singapore data-boundary checks — Common Lisp on SBCL throughout.")
                              (%el "div" '( ("class" . "contact-links"))
                                   (%el "a" '( ("href" . "mailto:career@nurazhar.com")
                                               ("class" . "contact-email"))
@@ -536,9 +476,7 @@
                                               ("class" . "contact-social")
                                               ("target" . "_blank")
                                               ("rel" . "noopener noreferrer"))
-                                       "LinkedIn")
-                                  (%el "a" '( ("href" . "hire") ("class" . "contact-social"))
-                                       "Trial terms"))))
+                                       "LinkedIn"))))
                    (%el "footer" '( ("class" . "site-footer"))
                         (%el "p" nil "© 2026 nurazhar.com"))
                    (%el "script" nil +theme-toggle-script+))))))
