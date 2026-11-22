@@ -134,6 +134,17 @@ Returns (values exit-code stdout stderr). Never signals on a non-zero exit."
     (format nil "~4,'0D-~2,'0D-~2,'0DT~2,'0D:~2,'0D:~2,'0D.000Z"
             year month day hour min sec)))
 
+(defun head-commit-timestamp ()
+  "The HEAD commit's own UTC time, so a rebuild on one commit writes one
+   identical stamp and docs/ stays clean. Falls back to now without git."
+  (handler-case
+      (let ((secs (parse-integer (trim (sh-out "git" "log" "-1" "--format=%ct")))))
+        (multiple-value-bind (sec min hour day month year)
+            (decode-universal-time secs 0)
+          (format nil "~4,'0D-~2,'0D-~2,'0DT~2,'0D:~2,'0D:~2,'0D.000Z"
+                  year month day hour min sec)))
+    (error () (iso-timestamp))))
+
 ;;; ── Hashing ───────────────────────────────────────────────────────────
 
 (defun sha256-hex (text)

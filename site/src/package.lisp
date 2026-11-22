@@ -7,7 +7,7 @@
    #:*root* #:repo-file #:read-text #:write-text #:trim #:blankp
    #:split-lines #:join #:replace-all #:slugify #:run #:sh-out #:sha256-hex
    #:walk-files #:file-exists-p #:delete-file-if-exists #:json-parse
-   #:*src-dir* #:*out-dir* #:*css-dir* #:*base-url* #:*build-id* #:build-id #:iso-timestamp
+   #:*src-dir* #:*out-dir* #:*css-dir* #:*base-url* #:*build-id* #:build-id #:iso-timestamp #:head-commit-timestamp
    ;; html
    #:esc #:attr #:cat #:elem #:void-elem #:+void-elements+
    ;; frontmatter

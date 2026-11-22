@@ -58,7 +58,7 @@
    publish commit."
   (let* ((rev (sh-out "git" "rev-parse" "--short" "HEAD"))
          (dirty (plusp (length (sh-out "git" "status" "--short"))))
-         (built-at (iso-timestamp)))
+         (built-at (head-commit-timestamp)))
     (let ((stamp (cat "{\"commit\":\"" rev "\",\"dirty\":"
                       (if dirty "true" "false")
                       ",\"built_at\":\"" built-at "\"}")))
