@@ -30,13 +30,12 @@ The site is already lean — the homepage is **4.5 KB gzip** — so the remainin
 
 | # | Proposal | Evidence | Effort | Payoff |
 | --- | --- | --- | --- | --- |
-| 1 | Real 301s and long-lived asset caching behind Cloudflare | `_redirects` is dead on Pages; `/archive` returns 200 | medium | {good:link equity + repeat-visit speed} |
-| 2 | Static site search over a JSON index | 177 posts, 506 tags, zero `<form>` on any page | medium | {good:biggest UX gap} |
-| 3 | Paginate or year-group `/blog` | 71 KB single scroll, 177 cards | low | {good:shorter path to old posts} |
-| 4 | Self-host the two font families | render-blocking CSS from `fonts.googleapis.com` | low | {good:one origin less, privacy} |
-| 5 | Keep or replace htmx | 16.5 KB gzip for `hx-boost` only | low | {caution:decide by measuring} |
-| 6 | Accessibility pass | no skip link, no `aria-current`, no nav label | low | {good:cheap and real} |
-| 7 | Drop the `Cache-Control` meta tag | contradicts `max-age=600`, ignored by browsers | trivial | {good:less noise} |
+| 1 | Static site search over a JSON index | 177 posts, 506 tags, zero `<form>` on any page | medium | {good:biggest UX gap} |
+| 2 | Paginate or year-group `/blog` | 71 KB single scroll, 177 cards | low | {good:shorter path to old posts} |
+| 3 | Self-host the two font families | render-blocking CSS from `fonts.googleapis.com` | low | {good:one origin less, privacy} |
+| 4 | Keep or replace htmx | 16.5 KB gzip for `hx-boost` only | low | {caution:decide by measuring} |
+| 5 | Accessibility pass | no skip link, no `aria-current`, no nav label | low | {good:cheap and real} |
+| 6 | Drop the `Cache-Control` meta tag | contradicts `max-age=600`, ignored by browsers | trivial | {good:less noise} |
 
 ## Why is caching the weakest link? {#caching}
 
@@ -46,9 +45,9 @@ content-type: text/html;charset=utf-8
 cache-control: max-age=600
 ```
 
-The same header comes back for `styles.css?v=3c164d57af`, `htmx.min.js` and `og.png`. GitHub Pages gives no way to change it; a Cloudflare proxy in front would let you set `immutable` on the hashed assets, serve real 301s, and keep the 600-second HTML revalidation.
+The same header comes back for `styles.css?v=3c164d57af`, `htmx.min.js` and `og.png`, and GitHub Pages offers no way to change it. The hash query is doing cache-busting work against a ten-minute TTL it could ignore, so the remaining lever is on the build side: fewer and larger files, not a different header.
 
-@callout id=caching-note level=warning title="Redirect stubs are not redirects" text="Every legacy path in `site/assets/redirects.txt` becomes an HTML page with a meta refresh, so the browser reports a 200 and a crawler sees a soft redirect. Moving the same 40 rules to Cloudflare rules restores the 301 the file already claims."
+@callout id=caching-note level=warning title="Redirect stubs are not redirects" text="Every legacy path in `site/assets/redirects.txt` becomes an HTML page with a meta refresh, so the browser reports a 200 and a crawler sees a soft redirect. GitHub Pages has no rule engine, so this is the host's tradeoff rather than a bug in the build."
 
 ## Which accessibility gaps are cheapest? {#a11y}
 
