@@ -47,7 +47,20 @@
   (handler-case (progn (assert-listings-in-sync!) t)
     (error (e) (format t "~A~%" e) nil)))
 
+(defun %artifacts-only-range-p (rev-range)
+  "True when every file REV-RANGE touches is a build artifact, i.e. lives
+   under docs/. Such a commit only restamps what the build writes."
+  (let ((names (sh-out "git" "diff" "--name-only" rev-range)))
+    (and (not (string= (trim names) ""))
+         (loop for line in (uiop:split-string names :separator '(#\Newline))
+             for name = (trim line)
+             always (or (string= name "")
+                        (uiop:string-prefix-p "docs/" name))))))
+
 (defun %stamp-matches-head-p ()
+  "The stamp is written before it can be committed, so a restamp commit always
+   records its parent. Accept the stamp when it names HEAD, or when every
+   commit since the stamp only rewrote build artifacts under docs/."
   (let* ((path (repo-file "docs/version.json"))
          (head (trim (sh-out "git" "rev-parse" "--short" "HEAD"))))
     (cond
@@ -55,10 +68,16 @@
        (format t "docs/version.json is missing~%") nil)
       (t
        (let* ((data (json-parse (uiop:read-file-string path)))
-              (commit (gethash "commit" data)))
-         (if (string= (or commit "") head)
-             (progn (format t "stamp commit ~A matches HEAD~%" head) t)
-             (progn (format t "stamp commit ~A does not match HEAD ~A~%" commit head) nil)))))))
+              (commit (or (gethash "commit" data) "")))
+         (cond
+           ((string= commit head)
+            (format t "stamp commit ~A matches HEAD~%" head) t)
+           ((and (plusp (length commit))
+                 (handler-case (%artifacts-only-range-p (cat commit ".." head))
+               (error () nil)))
+            (format t "stamp commit ~A, HEAD ~A is its restamp commit (docs/ only)~%" commit head) t)
+           (t
+            (format t "stamp commit ~A does not match HEAD ~A~%" commit head) nil)))))))
 
 (defun gate-test ()
   "Structural assertions over the built tree plus the corpus gates."
