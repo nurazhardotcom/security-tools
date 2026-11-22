@@ -14,4 +14,5 @@ bin/*
 docs/.incomplete
 
 # Throwaway explainers: commit the .archify.md recipe, not the rendered page.
-explainers/*.html
+explainers/*
+!explainers/*.archify.md
