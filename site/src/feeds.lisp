@@ -94,6 +94,15 @@
         (let ((name (file-namestring f)))
           (%copy-bytes f (%out-file name))
           (format t "   📄 Copied ~A~%" name)))))
+  ;; Self-hosted fonts: site/assets/fonts/ mirrors to docs/fonts/.
+  (let ((font-dir (repo-file (cat *css-dir* "/fonts/"))))
+    (when (uiop:directory-exists-p font-dir)
+      (dolist (f (uiop:directory-files font-dir))
+        (when (equal "woff2" (pathname-type f))
+          (let ((out (repo-file (cat "docs/fonts/" (file-namestring f)))))
+    (ensure-directories-exist out)
+    (%copy-bytes f out)
+    (format t "   FONT copied ~A~%" (file-namestring f)))))))
   ;; Standalone SVGs beside the posts, top level only.
   (let ((root (repo-file (cat *src-dir* "/"))))
     (when (uiop:directory-exists-p root)

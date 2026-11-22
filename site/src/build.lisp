@@ -1,7 +1,7 @@
 ;;;; build.lisp — discover -> render -> spit. The entry point `site build` runs.
 (in-package #:nurazhar.site)
 
-(defparameter +non-post-html+ '("index" "blog" "agentic-ai-security"))
+(defparameter +non-post-html+ '("index" "blog" "agentic-ai-security" "hire"))
 
 (defparameter +excluded-markdown+
   '("CHANGELOG.md" "AGENTS.md" "README.md" "PAUSE-POINT.md" "INDEX.md"
@@ -14,6 +14,36 @@
 
 (defmacro with-print-lock (&body body)
   `(sb-thread:with-mutex (*print-lock*) ,@body))
+
+;;; ─── Search index ───────────────────────────────────────────────────────
+
+(defun %json-string (s)
+  "S as a JSON string literal, escaping only what JSON requires."
+  (let ((out (make-string-output-stream)))
+    (write-string "\"" out)
+    (loop for ch across s
+          do (case ch
+               (#\" (write-string "\\\"" out))
+               (#\\ (write-string "\\\\" out))
+               (#\Newline (write-string "\\n" out))
+               (#\Return (write-string "\\r" out))
+               (#\Tab (write-string "\\t" out))
+               (t (write-char ch out))))
+    (write-string "\"" out)
+    (get-output-stream-string out)))
+
+(defun write-search-index (posts)
+  "Emit docs/search-index.json: the fields the in-page search filters on.
+   Serving the index statically keeps search a client concern, with no API."
+  (let ((rows (mapcar (lambda (post)
+                         (cat "{\"t\":" (%json-string (or (post-title post) (post-slug post)))
+                              ",\"s\":" (%json-string (post-slug post))
+                              ",\"d\":" (%json-string (or (post-description post) ""))
+                              ",\"g\":" (%json-string (or (post-tags post) "")) "}"))
+                       posts)))
+    (write-text (repo-file "docs/search-index.json")
+                (cat "[" (format nil "~{~A~^,~}" rows) "]"))
+    (format t "   🔎 Search index: ~D posts~%" (length posts))))
 
 ;;; ─── Blog / llms-full sync guard ─────────────────────────────────────
 
@@ -214,6 +244,8 @@ the tree is incomplete so an aborted build never looks finished."
       (write-text (repo-file "docs/index.html") (render-index-html posts))
       (format t "   📚 Generating blog...~%")
       (write-text (repo-file "docs/blog.html") (render-blog-html posts))
+      (format t "   🔎 Generating search index...~%")
+      (write-search-index posts)
       (format t "   🛡️  Generating Agentic AI Security page...~%")
       (write-text (repo-file "docs/agentic-ai-security.html")
                   (render-agentic-ai-security-html))
@@ -382,23 +414,56 @@ the tree is incomplete so an aborted build never looks finished."
                (incf n)))
     (format t "   HTMX fragments: ~D~%" n)))
 
+;;; ─── Shared page shell: boost, a11y, deferred htmx, search ──────────────
+
+(defparameter +htmx-loader+
+  "<script>!function(){var l=0;function b(){if(!l){l=1;var s=document.createElement('script');s.src='/htmx.min.js';s.defer=1;document.head.appendChild(s)}}['pointerover','focusin','touchstart','keydown'].forEach(function(e){document.addEventListener(e,b,{once:true,passive:true})});setTimeout(b,1500)}()</script>"
+  "Loads the vendored htmx on first navigation intent, so a first paint never
+   pays 16 KB of gzip for a boost that may not happen.")
+
+(defun %nav-current-for (name)
+  "Nav href that page NAME should mark aria-current on, or NIL."
+  (cond ((equal name "blog.html") "blog")
+        ((equal name "hire.html") "hire")
+        ((equal name "agentic-ai-security.html") "agentic-ai-security")
+        (t nil)))
+
+(defun %shellify (html name)
+  "One page through the shared shell: boost, skip link, nav label, current
+   page marker, deferred htmx, search script. Idempotent on rebuilt trees."
+  (let* ((h (if (search "<body hx-boost" html)
+                html
+                (replace-all "<body>" html "<body hx-boost=\"true\">")))
+         (h (if (search "skip-link" h)
+                h
+                (replace-all "<body hx-boost=\"true\">" h
+                             "<body hx-boost=\"true\"><a class=\"skip-link\" href=\"#main\">Skip to content</a>")))
+         (h (replace-all "<nav class=\"nav\">" h "<nav class=\"nav\" aria-label=\"Main\">"))
+         (h (let ((cur (when (and name) (%nav-current-for name))))
+              (if cur
+                  (replace-all (cat "<a class=\"nav-link\" href=\"" cur "\">") h
+                               (cat "<a class=\"nav-link\" href=\"" cur "\" aria-current=\"page\">"))
+                  h)))
+         (h (replace-all "<script src=\"/htmx.min.js\" defer></script>" h +htmx-loader+))
+         (h (if (search "htmx.min.js" h)
+                h
+                (replace-all "</body>" h (cat +htmx-loader+ "</body>"))))
+         (h (if (search "search.js" h)
+                h
+                (replace-all "</body>" h "<script src=\"/search.js\" defer></script></body>"))))
+    h))
+
 (defun apply-htmx-shell ()
-  "Add hx-boost to every page and load the vendored HTMX. No CDN, no cookies."
+  "Pass every rendered page through the shared shell."
   (let ((n 0))
     (dolist (f (uiop:directory-files (repo-file (cat *out-dir* "/"))))
       (when (equal "html" (pathname-type f))
         (let* ((html (read-text f))
-               (boosted (if (search "<body hx-boost" html)
-                           html
-                           (replace-all "<body>" html "<body hx-boost=\"true\">")))
-               (tag "<script src=\"/htmx.min.js\" defer></script>")
-               (final (if (search "htmx.min.js" boosted)
-                          boosted
-                          (replace-all "</body>" boosted (cat tag "</body>")))))
+               (final (%shellify html (file-namestring f))))
           (unless (string= html final)
             (write-text f final)
             (incf n)))))
-    (format t "   HTMX shell applied to ~D page(s)~%" n)))
+    (format t "   Shell applied to ~D page(s)~%" n)))
 
 (defun generate-post-dir-stubs (posts)
   "Serve /slug/ as well as /slug: one index.html per post, a meta refresh."

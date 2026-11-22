@@ -125,9 +125,9 @@ The match is the whole attribute (`href="x"`), so the value is what sits
 between the two quote characters."
   (let ((refs '()))
     (dolist (match (ppcre:all-matches-as-strings regex content) (nreverse refs))
-      (let ((eq (position #\= match)))
-        (when eq
-          (push (subseq match (+ eq 2) (1- (length match))) refs))))))
+      (let ((pos (position #\= match)))
+        (when pos
+          (push (subseq match (+ pos 2) (1- (length match))) refs))))))
 
 (defun links-existing-files (out-path files)
   "Hash set of every regular file under OUT-PATH, keyed by its relative path."
