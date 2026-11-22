@@ -107,6 +107,10 @@ Returns (values exit-code stdout stderr). Never signals on a non-zero exit."
 ;;; ── Site configuration ────────────────────────────────────────────────
 
 (defparameter *src-dir* "site/posts")
+(defparameter +blog-pagesize+ 25
+  "Posts per blog page. Twenty-five keeps an index page near 10 KB gzip while
+   staying long enough that the year groups still read as a year.")
+
 (defparameter *out-dir* "docs")
 (defparameter *css-dir* "site/assets")
 (defparameter *base-url* "https://nurazhar.com")

@@ -37,8 +37,9 @@
   "Document prologue: a real newline follows it, and no other whitespace
    separates the elements of a page.")
 (defparameter +theme-toggle-script+
-  "function toggleTheme(){var e=document.documentElement.getAttribute('data-theme');var n=e==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateThemeToggleAria(n)}function updateThemeToggleAria(t){var btn=document.getElementById('theme-toggle');if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}updateThemeToggleAria(document.documentElement.getAttribute('data-theme'));"
-  "Inline theme script carried by every page: toggle plus aria upkeep.")
+  "(function(){var m=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;function stored(){try{return localStorage.getItem('theme')}catch(e){return null}}function apply(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('theme-toggle');if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')}}function os(){return m&&m.matches?'light':'dark'}window.toggleTheme=function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';apply(t);try{localStorage.setItem('theme',t)}catch(e){}};apply(stored()||os());if(m){var on=function(e){if(!stored())apply(e.matches?'light':'dark')};m.addEventListener?m.addEventListener('change',on):m.addListener(on)}})();"
+  "Theme script: an explicit stored choice wins, otherwise the OS preference
+   decides, and the first paint already has it (the shell puts this in <head>).")
 
 ;;; ── Tag pages and canonical URLs ─────────────────────────────────────────
 
@@ -137,7 +138,7 @@
                   (cons "content" description))
        ;; CSS with a build-specific query string to bust the edge cache.
          (void-elem "link" '("rel" . "stylesheet")
-                    (cons "href" (cat "styles.css?v=" (build-id))))
+                    (cons "href" (cat "/styles.css?v=" (build-id))))
        ;; Immediate theme initialisation (no FOUC), dark-first.
        (%el "script" nil
             "var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)")
@@ -221,11 +222,11 @@
             (%el "a" '( ("href" . "/") ("class" . "brand-link"))
                  "nurazhar")
             (%el "div" '( ("class" . "nav-links"))
-                 (%el "a" '( ("href" . "blog") ("class" . "nav-link"))
+                 (%el "a" '( ("href" . "/blog") ("class" . "nav-link"))
                       "Blog")
-                 (%el "a" '( ("href" . "hire") ("class" . "nav-link"))
+                 (%el "a" '( ("href" . "/hire") ("class" . "nav-link"))
                       "Hire me")
-                 (%el "a" '( ("href" . "agentic-ai-security") ("class" . "nav-link"))
+                 (%el "a" '( ("href" . "/agentic-ai-security") ("class" . "nav-link"))
                       "Agentic AI")))
        (right-nav)))
 
@@ -410,7 +411,7 @@
                                               ("href" . "mailto:career@nurazhar.com?subject=IAM%20%2F%20PAM%20%2F%20NHI%20inquiry"))
                                        "career@nurazhar.com"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))
-                                  (%el "a" '( ("class" . "cta-secondary") ("href" . "blog"))
+                                  (%el "a" '( ("class" . "cta-secondary") ("href" . "/blog"))
                                        "Blog"
                                        (%el "span" '( ("class" . "cta-arrow")) "→"))))
                         (%el "section" '( ("class" . "home-section"))
@@ -453,7 +454,7 @@
                                                       "github ↗")))
                                           +repositories+))
                              (%el "div" '( ("class" . "contact-links"))
-                                  (%el "a" '( ("href" . "blog") ("class" . "contact-social"))
+                                  (%el "a" '( ("href" . "/blog") ("class" . "contact-social"))
                                        "blog")))
                         (%el "section" '( ("class" . "home-section contact"))
                              (%el "h2" '( ("class" . "section-title"))
@@ -508,11 +509,32 @@
 
 ;;; ── Blog page ─────────────────────────────────────────────────────────
 
-(defun render-blog-html (posts)
-  "Render the blog index (all posts, newest first)."
-  (let* ((title "Blog — nurazhar.com")
-         (description "Every post on nurazhar.com, newest first.")
-         (url (cat *base-url* "/blog"))
+(defun %blog-pager (page pages)
+  "Newer / older links plus the position, when there is more than one page."
+  (when (< 1 pages)
+    (%el "nav" '( ("class" . "pager") ("aria-label" . "Blog pages"))
+         (if (< 1 page)
+             (%el "a" (list (cons "href" (if (= 2 page) "/blog" (cat "/blog/" (1- page))))
+                              '("class" . "pager-link") '("rel" . "prev"))
+                  "← Newer")
+             (%el "span" '( ("class" . "pager-gap")) ""))
+         (%el "span" '( ("class" . "pager-where"))
+              "Page " page " of " pages)
+         (if (< page pages)
+             (%el "a" (list (cons "href" (cat "/blog/" (1+ page)))
+                              '("class" . "pager-link") '("rel" . "next"))
+                  "Older →")
+             (%el "span" '( ("class" . "pager-gap")) "")))))
+
+(defun render-blog-html (posts &key (page 1) (pages 1) (total (length posts)))
+  "Render one page of the blog listing: posts for this page, newest first."
+  (let* ((title (if (= 1 page)
+                 "Blog — nurazhar.com"
+                 (format nil "Blog, page ~D of ~D — nurazhar.com" page pages)))
+         (description (if (= 1 page)
+                 "Every post on nurazhar.com, newest first."
+                 (format nil "Page ~D of ~D of the nurazhar.com blog, newest first." page pages)))
+         (url (if (= 1 page) (cat *base-url* "/blog") (cat *base-url* "/blog/" page)))
          (json-ld-data (list (cons "@context" "https://schema.org")
                              (cons "@type" "CollectionPage")
                              (cons "name" title)
@@ -527,23 +549,26 @@
                    (main-nav)
                    (%el "main" '( ("id" . "main") ("class" . "post-list archive-list"))
                         (%el "h2" '( ("class" . "archive-header"))
-                             "Blog — " (length posts) " posts")
+                             (if (= 1 page)
+                                 (cat "Blog — " total " posts")
+                                 (cat "Blog — page " page " of " pages)))
                         (%year-nav posts)
                         (mapcar (lambda (group)
                                   (%el "section" '( ("class" . "year-group"))
-                                       (%el "h3" (list (cons "id" (cat "y" (car group)))
-                                                         '("class" . "year-heading"))
-                                            (car group))
-                                       (mapcar (lambda (item)
-                                                 (%el "a" (list (cons "href" (post-slug item))
-                                                                 '("class" . "post-card"))
-                                                      (%el "h3" '( ("class" . "post-card-title"))
-                                                           (post-title item))
-                                                      (when (post-description item)
-                                                        (%el "p" '( ("class" . "post-card-description"))
-                                                             (post-description item)))))
-                                               (cdr group))))
-                                (%blog-groups posts)))
+       (%el "h3" (list (cons "id" (cat "y" (car group)))
+       '("class" . "year-heading"))
+       (car group))
+       (mapcar (lambda (item)
+       (%el "a" (list (cons "href" (cat "/" (post-slug item)))
+       '("class" . "post-card"))
+       (%el "h3" '( ("class" . "post-card-title"))
+       (post-title item))
+       (when (post-description item)
+       (%el "p" '( ("class" . "post-card-description"))
+       (post-description item)))))
+       (cdr group))))
+                                (%blog-groups posts))
+                        (%blog-pager page pages))
                    (%el "footer" '( ("class" . "site-footer"))
                         (%el "p" nil "© 2026 nurazhar.com"))
                    (%el "script" nil +theme-toggle-script+))))))
@@ -628,7 +653,7 @@
                                        (%el "a" '( ("href" . "#approach")
                                                    ("class" . "agentic-primary"))
                                             "Read the approach")
-                                       (%el "a" '( ("href" . "blog")
+                                       (%el "a" '( ("href" . "/blog")
                                                    ("class" . "agentic-secondary"))
                                             "View research")))
                              (%el "aside" '( ("class" . "agentic-signal"))
@@ -939,7 +964,7 @@
                         (%el "p" nil
                              (%el "a" '( ("href" . "/")) "← Home")
                              " · "
-                             (%el "a" '( ("href" . "blog")) "Blog")))
+                             (%el "a" '( ("href" . "/blog")) "Blog")))
                    (%el "footer" '( ("class" . "site-footer"))
                         (%el "p" nil "© 2026 nurazhar.com"))
                    (%el "script" nil +theme-toggle-script+))))))

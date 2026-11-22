@@ -15,6 +15,44 @@
 (defmacro with-print-lock (&body body)
   `(sb-thread:with-mutex (*print-lock*) ,@body))
 
+;;; ─── Blog pagination ───────────────────────────────────────────────────
+
+(defun %blog-chunks (posts)
+  "POSTS sliced into page-sized lists, newest page first."
+  (let ((out '()) (rest posts))
+    (loop while rest
+          do (push (subseq rest 0 (min +blog-pagesize+ (length rest))) out)
+             (setf rest (nthcdr +blog-pagesize+ rest)))
+    (nreverse out)))
+
+(defun %blog-page-stub (page total)
+  "Serve /blog/PAGE/ as well as /blog/PAGE, the way posts serve /slug/."
+  (let ((idx (repo-file (cat "docs/blog/" page "/index.html"))))
+    (ensure-directories-exist idx)
+    (write-text idx
+        (cat "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\" />"
+             "<title>Blog, page " page " of " total "</title>"
+             "<link rel=\"canonical\" href=\"" *base-url* "/blog/" page "\" />"
+             "<meta http-equiv=\"refresh\" content=\"0; url=" *base-url* "/blog/" page "\" />"
+             "</head><body><p><a href=\"/blog/" page "\">Blog, page " page " of " total
+             "</a></p></body></html>"))))
+
+(defun generate-blog-pages (posts)
+  "Write /blog plus /blog/N for however many pages POSTS need."
+  (let* ((chunks (%blog-chunks posts))
+         (pages (length chunks))
+         (total (length posts)))
+    (write-text (repo-file "docs/blog.html")
+                (render-blog-html (first chunks) :page 1 :pages pages :total total))
+    (loop for chunk in (rest chunks)
+          for page from 2
+          do (let ((out (repo-file (cat "docs/blog/" page ".html"))))
+               (ensure-directories-exist out)
+               (write-text out (render-blog-html chunk :page page :pages pages :total total))
+               (%blog-page-stub page pages)))
+    (format t "   📚 Blog: ~D posts over ~D page(s)~%" total pages)))
+
+
 ;;; ─── Search index ───────────────────────────────────────────────────────
 
 (defun %json-string (s)
@@ -62,13 +100,18 @@
 
 (defun assert-listings-in-sync! ()
   "Fail hard when blog.html and llms-full.txt cover different post sets."
-  (let* ((archive-html (read-text (repo-file "docs/blog.html")))
+  (let* ((blog-dir (repo-file "docs/blog/"))
+         (extra (when (uiop:directory-exists-p blog-dir)
+                  (mapcar #'read-text
+                    (remove-if-not (lambda (f) (equal "html" (pathname-type f)))
+                                   (uiop:directory-files blog-dir)))))
+         (archive-html (apply #'cat (read-text (repo-file "docs/blog.html")) extra))
          (llms (read-text (repo-file "docs/llms-full.txt")))
          (arch '())
          (full '()))
-    (ppcre:do-scans (ms me rs re "href=\"([A-Za-z0-9][A-Za-z0-9-]*)\"" archive-html)
+    (ppcre:do-scans (ms me rs re "href=\"(/?)([A-Za-z0-9][A-Za-z0-9-]*)\"" archive-html)
       (declare (ignore ms me))
-      (pushnew (subseq archive-html (aref rs 0) (aref re 0)) arch :test #'string=))
+      (pushnew (subseq archive-html (aref rs 1) (aref re 1)) arch :test #'string=))
     (ppcre:do-scans (ms me rs re "https://nurazhar\\.com/([A-Za-z0-9][A-Za-z0-9-]*)(\\)|\\s)" llms)
       (declare (ignore ms me))
       (pushnew (subseq llms (aref rs 0) (aref re 0)) full :test #'string=))
@@ -243,7 +286,7 @@ the tree is incomplete so an aborted build never looks finished."
       (format t "   📋 Generating index...~%")
       (write-text (repo-file "docs/index.html") (render-index-html posts))
       (format t "   📚 Generating blog...~%")
-      (write-text (repo-file "docs/blog.html") (render-blog-html posts))
+      (generate-blog-pages posts)
       (format t "   🔎 Generating search index...~%")
       (write-search-index posts)
       (format t "   🛡️  Generating Agentic AI Security page...~%")
@@ -423,17 +466,31 @@ the tree is incomplete so an aborted build never looks finished."
 
 (defun %nav-current-for (name)
   "Nav href that page NAME should mark aria-current on, or NIL."
-  (cond ((equal name "blog.html") "blog")
-        ((equal name "hire.html") "hire")
-        ((equal name "agentic-ai-security.html") "agentic-ai-security")
+  (cond ((equal name "blog.html") "/blog")
+        ((equal name "hire.html") "/hire")
+        ((equal name "agentic-ai-security.html") "/agentic-ai-security")
         (t nil)))
 
+(defun %theme-head (html)
+  "Put the theme script in <head> so a light-preferring reader never sees the
+   dark default flash while the body parses."
+  (if (search "prefers-color-scheme" html)
+      html
+      (let ((at (search "<head>" html)))
+        (if at
+            (concatenate 'string (subseq html 0 (+ at 6))
+                         "<script>" +theme-toggle-script+ "</script>"
+                         (subseq html (+ at 6)))
+            html))))
+
 (defun %shellify (html name)
-  "One page through the shared shell: boost, skip link, nav label, current
-   page marker, deferred htmx, search script. Idempotent on rebuilt trees."
-  (let* ((h (if (search "<body hx-boost" html)
-                html
-                (replace-all "<body>" html "<body hx-boost=\"true\">")))
+  "One page through the shared shell: theme in head, boost, skip link, nav
+   label, current page marker, deferred htmx, versioned search script."
+  (let* ((html html)
+         (h (%theme-head html))
+         (h (if (search "<body hx-boost" h)
+                h
+                (replace-all "<body>" h "<body hx-boost=\"true\">")))
          (h (if (search "skip-link" h)
                 h
                 (replace-all "<body hx-boost=\"true\">" h
@@ -450,8 +507,10 @@ the tree is incomplete so an aborted build never looks finished."
                 (replace-all "</body>" h (cat +htmx-loader+ "</body>"))))
          (h (if (search "search.js" h)
                 h
-                (replace-all "</body>" h "<script src=\"/search.js\" defer></script></body>"))))
+                (replace-all "</body>" h
+                             (cat "<script src=\"/search.js?v=" (build-id) "\" defer></script></body>")))))
     h))
+
 
 (defun apply-htmx-shell ()
   "Pass every rendered page through the shared shell."
@@ -463,6 +522,16 @@ the tree is incomplete so an aborted build never looks finished."
           (unless (string= html final)
             (write-text f final)
             (incf n)))))
+    ;; The blog lives one level down: same shell, same current-page marker.
+    (let ((blog-dir (repo-file "docs/blog/")))
+      (when (uiop:directory-exists-p blog-dir)
+        (dolist (f (remove-if-not (lambda (p) (equal "html" (pathname-type p)))
+                                 (uiop:directory-files blog-dir)))
+          (let* ((html (read-text f))
+                 (final (%shellify html "blog.html")))
+            (unless (string= html final)
+              (write-text f final)
+              (incf n))))))
     (format t "   Shell applied to ~D page(s)~%" n)))
 
 (defun generate-post-dir-stubs (posts)

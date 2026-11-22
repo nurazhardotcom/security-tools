@@ -100,9 +100,23 @@
       (dolist (f (uiop:directory-files font-dir))
         (when (equal "woff2" (pathname-type f))
           (let ((out (repo-file (cat "docs/fonts/" (file-namestring f)))))
-    (ensure-directories-exist out)
-    (%copy-bytes f out)
-    (format t "   FONT copied ~A~%" (file-namestring f)))))))
+            (ensure-directories-exist out)
+            (%copy-bytes f out)
+            (format t "   FONT copied ~A~%" (file-namestring f)))))))
+(defun %version-font-urls ()
+  "Add ?v=<sha> to every /fonts/*.woff2 reference in the copied stylesheet, so a
+   longer edge TTL would be safe without hand-editing the source CSS."
+  (let ((css (repo-file "docs/styles.css"))
+        (font-dir (repo-file (cat *css-dir* "/fonts/"))))
+    (when (and (file-exists-p css) (uiop:directory-exists-p font-dir))
+      (let ((out (uiop:read-file-string css)))
+        (dolist (f (uiop:directory-files font-dir))
+          (let* ((name (file-namestring f))
+                 (v (subseq (trim (run "sha256sum" (list (namestring f)))) 0 10))
+                 (bare (cat "/fonts/" name)))
+            (setf out (replace-all (cat bare "'") out (cat bare "?v=" v "'")))))
+        (write-text css out)))))
+
   ;; Standalone SVGs beside the posts, top level only.
   (let ((root (repo-file (cat *src-dir* "/"))))
     (when (uiop:directory-exists-p root)
@@ -115,6 +129,7 @@
     (when (file-exists-p license-file)
       (%copy-bytes license-file (%out-file "LICENSE"))
       (format t "   📜 Copied LICENSE~%")))
+  (%version-font-urls)
   ;; _headers and _redirects live at the repo root and deploy to the docs/ root.
   (let ((headers-file (repo-file "_headers"))
         (redirects-file (repo-file "_redirects")))
@@ -175,7 +190,11 @@
                           collect (cat "  <url><loc>" (post-url (post-slug post)) "</loc>"
                                         (or (post-lastmod (post-date post)) "")
                                         "<priority>0.8</priority></url>" +newline+)))
-         (content (cat xml-header homepage-url agentic-url hire-url
+         (blog-pages (loop for n from 1 to (ceiling (length posts) +blog-pagesize+)
+                           collect (cat "  <url><loc>" *base-url*
+                                        (if (= n 1) "/blog" (cat "/blog/" n))
+                                        "</loc><priority>0.7</priority></url>" +newline+)))
+         (content (cat xml-header homepage-url agentic-url hire-url (apply #'cat blog-pages)
                        (apply #'cat post-urls) (apply #'cat tag-urls) xml-footer)))
     (write-text (%out-file "sitemap.xml") content)
     (format t "   🗺️  Sitemap generated~%")))
