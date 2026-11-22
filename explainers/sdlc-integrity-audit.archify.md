@@ -1,12 +1,12 @@
 # Is the version chain coherent in both repositories? {#sdlc-coherence}
 
-Yes, after this pass: **security-tools** now has the `v2.2.0` tag its changelog promised, and **pdpa-sg** no longer advertises `v0.5.0` while its code says `0.5.1`. Both suites are green at the counts their docs quote, and both fixes are pushed.
+Yes, after this pass: **security-tools** has the `v2.2.0` tag its changelog promised, and **pdpa-sg**'s README no longer advertises `v0.5.0` while its code says `0.5.1` — the correction shipped as `v0.5.2`, leaving the published `v0.5.1` untouched. All three tags now carry a matching GitHub release, both suites are green at the counts their docs quote, and both trees are merged and pushed.
 
 - `security-tools`: tag `v2.2.0` was missing; suite was 97 tests / 1020 assertions while `CHANGELOG.md` said 92 / 589.
 - `pdpa-sg`: `README.md` said `v0.5.0` under a `VERSION` of `0.5.1`, and the `0.5.1` heading had no compare link.
 - New guards: `changelog-links-every-version` (security-tools) and `release-version-coherent` (pdpa-sg).
 
-@answer scope="security-tools 31f42f9 · pdpa-sg d477252 · SBCL 2.6.6 · offline"
+@answer scope="security-tools 4eb4562 · pdpa-sg cd8d7df · SBCL 2.6.6 · offline"
 @meta locale=en
 
 ## What disagreed before the edits {#before}
@@ -63,11 +63,16 @@ The tests close three of the four edges in both repos. The tag edge stays manual
 | `sbcl --non-interactive --load lisp/test/test.lisp` (pdpa-sg) | checks=103 tests=16 failures=0 |
 | `git rev-parse 'v2.2.0^{commit}'` | 31f42f9, the release commit |
 | `git rev-parse 'v0.5.1^{commit}'` | 4532594, the release commit |
-| `git describe --tags` in both | names the release tag, then documentation commits |
-| `git status -sb` both repos | clean, tracking origin/main |
+| `git describe --tags` both repos | `v2.2.0-2-g4eb4562`, `v0.5.2` — each names the tag, then documentation commits |
+| `git rev-parse 'v0.5.2^{commit}'` | cd8d7df, the release commit |
+| `gh release list` both repos | `v2.2.0`, `v0.5.1`, `v0.5.2` present; `v0.5.1` points where it always did |
+| `bin/pdpa-sg --format sarif` after rebuild | `"version":"0.5.2"`, the ignored local image rebuilt |
+| `git status -sb` both repos | clean, tracking origin/main, nothing untracked |
 
-## What is still open {#open}
+## The tag choice, resolved {#tag}
 
-`pdpa-sg`'s `v0.5.1` tag points at the release commit 4532594, whose README still says `v0.5.0`. The fix landed in d477252, after the tag. Moving a published tag rewrites history for anyone who fetched it, so it was left in place; the tagged tree keeps the old stamp and `main` is coherent.
+`pdpa-sg`'s `v0.5.1` tag points at 4532594, whose README still says `v0.5.0`. The fix landed after it. Rather than force-push a published ref, the stamp ships in `v0.5.2` (cd8d7df), which carries the README correction and the guard that would have caught it. `v0.5.1` still resolves to 4532594, so anyone holding it sees exactly the tree they had before.
 
-@callout level=open-question title="Move the v0.5.1 tag or cut v0.5.2?" text="Moving the tag makes `git checkout v0.5.1` produce a coherent tree at the cost of a force-push on a published ref. Cutting v0.5.2 records the doc fix honestly but bumps a version for a prose change. Both satisfy the rule; the choice belongs to the release owner."
+The tagged history now reads: `v0.5.1` is the verified release with a stale header line, `v0.5.2` is the same code with a truthful header and five-surface guard.
+
+@callout level=note title="Cost of the chosen path" text="`v0.5.2` is a version bump for a documentation correction plus one guard test, which the changelog states plainly under Fixed and Added. The alternative — moving `v0.5.1` — would have kept the version number and broken every fetch that already had the old tag."
