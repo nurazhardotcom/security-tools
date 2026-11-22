@@ -63,7 +63,7 @@ The tests close three of the four edges in both repos. The tag edge stays manual
 | `sbcl --non-interactive --load lisp/test/test.lisp` (pdpa-sg) | checks=103 tests=16 failures=0 |
 | `git rev-parse 'v2.2.0^{commit}'` | 31f42f9, the release commit |
 | `git rev-parse 'v0.5.1^{commit}'` | 4532594, the release commit |
-| `git describe --tags` both repos | `v2.2.0-2-g4eb4562`, `v0.5.2` — each names the tag, then documentation commits |
+| `git describe --tags` both repos | each names its release tag, with documentation commits after it |
 | `git rev-parse 'v0.5.2^{commit}'` | cd8d7df, the release commit |
 | `gh release list` both repos | `v2.2.0`, `v0.5.1`, `v0.5.2` present; `v0.5.1` points where it always did |
 | `bin/pdpa-sg --format sarif` after rebuild | `"version":"0.5.2"`, the ignored local image rebuilt |
